@@ -43,8 +43,7 @@ button:hover {
 h1,
 h2,
 h3,
-.logo,
-.numbers strong {
+.logo {
   font-family: "Manrope Variable", sans-serif;
   line-height: 1.16;
   letter-spacing: -0.046em;
@@ -346,34 +345,7 @@ nav a[data-current="true"]:after {
   height: 9px;
   border-radius: 50%;
 }
-.numbers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 31px 0;
-  border-block: 1px solid var(--line);
-}
-.numbers > div {
-  display: flex;
-  align-items: center;
-  gap: 19px;
-  justify-content: center;
-}
-.numbers > div + div {
-  border-left: 1px solid var(--line);
-}
-.numbers span {
-  color: var(--accent);
-  background: #f1edff;
-  padding: 15px;
-  border-radius: 15px;
-}
-.numbers strong {
-  font-size: 34px;
-}
-.numbers p {
-  font-size: 14px;
-  margin-top: 3px;
-}
+
 section,
 footer {
   padding-block: 88px;
@@ -585,15 +557,7 @@ article h2 {
   .hero {
     gap: 4%;
   }
-  .numbers > div {
-    gap: 12px;
-  }
-  .numbers p {
-    font-size: 13px;
-  }
-  .numbers span {
-    padding: 10px;
-  }
+
   .actions .button {
     padding: 0 16px;
   }
@@ -622,21 +586,7 @@ article h2 {
   .wrap {
     max-width: 630px;
   }
-  .numbers > div {
-    flex-direction: column;
-    text-align: center;
-    padding: 0 8px;
-    justify-content: flex-start;
-  }
-  .numbers strong {
-    font-size: 26px;
-  }
-  .numbers p {
-    line-height: 1.4;
-  }
-  .numbers span {
-    display: none;
-  }
+
   .heading {
     align-items: start;
     flex-direction: column;
@@ -718,15 +668,7 @@ article h2 {
   .legend {
     font-size: 11px;
   }
-  .numbers {
-    padding: 24px 0;
-  }
-  .numbers strong {
-    font-size: 22px;
-  }
-  .numbers p {
-    font-size: 11px;
-  }
+
   .output {
     padding: 19px;
   }
@@ -765,5 +707,193 @@ article h2 {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+.process {
+  padding: 25px 28px;
+  box-shadow:
+    0 24px 48px -16px #38238026,
+    0 4px 12px #25145b06;
+}
+.processTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+}
+.processTitle svg {
+  color: var(--accent);
+}
+.processTitle span {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  background: #f2effd;
+  border-radius: 20px;
+  color: #6246b9;
+}
+.process h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+.process .metrics {
+  margin: 18px 0;
+}
+.process p {
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 4.65em;
+  margin-bottom: 14px;
+}
+.diagram {
+  position: relative;
+  height: 178px;
+  background:
+    radial-gradient(#dcd9f2 0.85px, transparent 1px) 0 0/13px 13px,
+    #faf9ff;
+  border-radius: 13px;
+  margin: 14px 0;
+}
+.diagram > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.node {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #464862;
+  font-size: 11px;
+  gap: 4px;
+  font-weight: 600;
+}
+.node span,
+.roleGrid span {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  width: 39px;
+  height: 39px;
+  color: var(--accent);
+  background: white;
+  border: 1px solid #dfdcf1;
+  box-shadow: 0 3px 7px #36297a0d;
+}
+.n0,
+.n1 {
+  left: 16.25%;
+}
+.n3,
+.n4 {
+  left: 83.75%;
+}
+.n0,
+.n3 {
+  top: calc(24% + 9px);
+}
+.n1,
+.n4 {
+  top: calc(76% + 9px);
+}
+.n2 {
+  left: 50%;
+  top: calc(50% + 9px);
+  color: var(--accent);
+}
+.n2 span {
+  width: 57px;
+  height: 57px;
+  background: linear-gradient(135deg, #8963fa, #5232cc);
+  color: white;
+  border-radius: 17px;
+  box-shadow: 0 6px 12px #6647cc36;
+}
+.n3 span {
+  background: #e3faf1;
+  color: #087655;
+  border-color: #bcead7;
+}
+.n4 span {
+  background: #fff4e3;
+  color: #995205;
+  border-color: #f7dfbf;
+}
+.roles,
+.labLink {
+  border-top: 1px solid var(--line);
+  padding-top: 55px;
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-top: 36px;
+}
+.roleGrid span {
+  width: 48px;
+  height: 48px;
+  background: #f1edff;
+  border: 0;
+  box-shadow: none;
+  margin-bottom: 18px;
+}
+.roleGrid p,
+.split p + p,
+.method > p {
+  margin-top: 15px;
+  font-size: 15px;
+}
+.method > p {
+  max-width: 720px;
+}
+.dashboard {
+  max-width: 740px;
+}
+.dashboard p {
+  margin: 20px 0;
+}
+@media (max-width: 1040px) {
+  .process {
+    padding: 19px;
+  }
+  .process .metrics {
+    gap: 14px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 850px) {
+  .roleGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .process p {
+    min-height: 0;
+  }
+}
+@media (max-width: 560px) {
+  .process {
+    padding: 15px;
+  }
+  .processTitle {
+    font-size: 14px;
+  }
+  .process .metrics {
+    gap: 0;
+    justify-content: space-between;
+    font-size: clamp(10px, 3.1vw, 13px);
+  }
+  .process h3 {
+    font-size: 17px;
+  }
+  .node {
+    font-size: 10px;
+  }
+  .processTitle span {
+    font-size: 10px;
+    padding: 4px 7px;
   }
 }

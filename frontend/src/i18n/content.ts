@@ -58,9 +58,9 @@ export function content(en: boolean) {
       ? ["Understand", "Diagnose", "Design", "Build", "Validate"]
       : ["Comprender", "Diagnosticar", "Diseñar", "Construir", "Validar"],
     tools: en
-      ? ["Pricing and reporting", "Data integration", "Process automation"]
+      ? ["Analysis and reporting", "Data integration", "Process automation"]
       : [
-          "Pricing y reportes",
+          "Análisis y reportes",
           "Integración de datos",
           "Automatización de procesos",
         ],

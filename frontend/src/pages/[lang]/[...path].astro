@@ -1,6 +1,7 @@
 ---
 import Site from "../../layouts/Site.astro";
 import Projects from "../../components/Projects.astro";
+import Sales from "../../demos/Sales";
 import Pricing from "../../demos/Pricing";
 import { languages, content } from "../../i18n/content";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -10,6 +11,7 @@ export function getStaticPaths() {
       "projects",
       "lab",
       "lab/pricing",
+      "lab/dashboard",
       ...content(false).projects.map((p) => "projects/" + p.slug),
     ].map((path) => ({ params: { lang, path } })),
   );
@@ -21,14 +23,29 @@ const root = import.meta.env.BASE_URL + lang + "/";
 const item = projects.find((p) => path === "projects/" + p.slug);
 const demo = path === "lab/pricing";
 const pricing = en ? "Pricing simulator" : "Simulador de rentabilidad";
-const title = item?.name ?? (demo ? pricing : path === "lab" ? nav[3] : nav[2]);
+const dashboard = en ? "Sales overview" : "Panel comercial";
+const title =
+  path === "lab/dashboard"
+    ? dashboard
+    : (item?.name ??
+      (demo || path === "lab/dashboard"
+        ? pricing
+        : path === "lab"
+          ? nav[3]
+          : nav[2]));
 ---
 
 <Site lang={lang} title={title}>
   <section class="wrap detail">
-    <a class="back" href={root + (item ? "projects/" : demo ? "lab/" : "")}>
+    <a
+      class="back"
+      href={
+        root +
+        (item ? "projects/" : demo || path === "lab/dashboard" ? "lab/" : "")
+      }
+    >
       <ArrowLeft size={18} />
-      {item ? nav[2] : demo ? nav[3] : nav[0]}
+      {item ? nav[2] : demo || path === "lab/dashboard" ? nav[3] : nav[0]}
     </a>
     <h1>{title}</h1>
     {path === "projects" && <Projects en={en} root={root} />}
@@ -47,6 +64,16 @@ const title = item?.name ?? (demo ? pricing : path === "lab" ? nav[3] : nav[2]);
         )}
       </article>
     )}
+    {path === "lab/dashboard" && (
+      <div class="dashboard">
+        <p>
+          {en
+            ? "Compare the selected days in June with the preceding period of equal length. These fictional ARS figures illustrate a retail business, not client results. Contribution deducts 14% of sales and $5,800 per order."
+            : "Compará los días seleccionados de junio con el período anterior de igual duración. Son datos ficticios en ARS de un comercio de ejemplo. Para calcular la contribución se descuenta el 14 % de las ventas y $5.800 por pedido."}
+        </p>
+        <Sales en={en} client:load />
+      </div>
+    )}
     {demo && (
       <>
         <p>
@@ -63,16 +90,14 @@ const title = item?.name ?? (demo ? pricing : path === "lab" ? nav[3] : nav[2]);
           {pricing}
           <ArrowRight />
         </a>
-        <a class="row" href={root}>
-          {en
-            ? "Sales overview · Home preview"
-            : "Panel comercial · Muestra en Inicio"}
+        <a class="row" href={root + "lab/dashboard/"}>
+          {dashboard}
           <ArrowRight />
         </a>
         <p>
           {en
-            ? "Planned demos include the full sales dashboard and invoice review."
-            : "Quedan pendientes el dashboard comercial completo y la demo de revisión de facturas."}
+            ? "Both demos use fictional inputs. Invoice review is planned."
+            : "Ambas demos usan datos ficticios. La revisión de facturas está prevista para otra versión."}
         </p>
       </>
     )}

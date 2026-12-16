@@ -1,16 +1,15 @@
 ---
 import Site from "../../layouts/Site.astro";
 import Projects from "../../components/Projects.astro";
-import Sales from "../../demos/Sales";
-import Pricing from "../../demos/Pricing";
+import ProcessExplorer from "../../components/ProcessExplorer";
 import { languages, content } from "../../i18n/content";
 import {
   ArrowRight,
   ArrowUpRight,
-  FlaskConical,
-  Layers,
+  MessagesSquare,
   Workflow,
-  Boxes,
+  CodeXml,
+  ArrowDown,
   MapPin,
 } from "lucide-react";
 export function getStaticPaths() {
@@ -20,14 +19,28 @@ const { lang } = Astro.params;
 const en = lang === "en";
 const root = import.meta.env.BASE_URL + lang + "/";
 const { nav, steps, tools } = content(en);
-const stats = [
-  [Layers, "2", en ? "Companies in my career" : "Empresas en mi trayectoria"],
+const roles = [
+  [
+    MessagesSquare,
+    en ? "Business analysis" : "Análisis de negocio",
+    en
+      ? "I ask the people doing the work to walk me through a recent case. That shows me where they wait, repeat a task or have to guess."
+      : "Le pido a quien hace la tarea que me muestre un caso reciente. Así encuentro dónde tiene que esperar, repetir un paso o decidir sin información.",
+  ],
   [
     Workflow,
-    "2",
-    en ? "APIs connected in pricing" : "APIs conectadas en pricing",
+    en ? "Solution design" : "Diseño de soluciones",
+    en
+      ? "I map the rules, the exceptions and who needs to act. Sometimes a shared record solves the problem. Other times two systems need to talk."
+      : "Defino las reglas, las excepciones y quién interviene. A veces alcanza con un registro compartido. Otras veces hay que conectar dos sistemas.",
   ],
-  [Boxes, "3", en ? "Featured projects" : "Proyectos destacados"],
+  [
+    CodeXml,
+    en ? "Implementation" : "Implementación",
+    en
+      ? "I write scripts, connect APIs and build prototypes with AI assistance. I check the output against examples from the team."
+      : "Programo scripts, conecto sistemas por API y construyo prototipos con ayuda de IA. Contrasto los resultados con ejemplos del equipo.",
+  ],
 ] as const;
 ---
 
@@ -51,78 +64,68 @@ const stats = [
         </h2>
         <p>
           {en
-            ? "I help ecommerce teams set prices, track profitability and automate operations, with a focus on Mercado Libre."
-            : "Ayudo a equipos de ecommerce a definir precios, analizar la rentabilidad y automatizar operaciones, con foco en Mercado Libre."}
+            ? "I work with teams to find out where work gets stuck. Then I build tools that connect systems, automate repetitive tasks and make decisions easier."
+            : "Trabajo con los equipos para entender qué les complica el día a día. A partir de ahí, diseño y programo herramientas que conectan sistemas, automatizan tareas y ayudan a tomar decisiones."}
         </p>
         <div class="actions">
           <a class="button primary" href={root + "projects/"}>
             {en ? "View projects" : "Ver proyectos"}
             <ArrowRight size={19} />
           </a>
-          <a class="button" href="#explore">
-            <FlaskConical size={18} />
-            {en ? "Explore Lab" : "Explorar Lab"}
+          <a class="button" href="#solutions">
+            <ArrowDown size={18} />
+            {en ? "How I work" : "Cómo trabajo"}
           </a>
         </div>
       </div>
       <div class="plot">
-        <Sales client:load en={en} />
+        <ProcessExplorer client:load en={en} root={root} />
       </div>
     </div>
   </div>
-  <div
-    class="wrap numbers"
-    aria-label={en ? "Experience in numbers" : "Experiencia en números"}
-  >
-    {stats.map(([Icon, n, label]) => (
-      <div>
-        <span>
-          <Icon size={25} />
-        </span>
+  <section id="solutions" class="wrap roles">
+    <small>{en ? "Working together" : "Cómo trabajo"}</small>
+    <h2>{en ? "What I bring to your team" : "Qué aporto a tu equipo"}</h2>
+    <div class="roleGrid">
+      {roles.map(([Icon, title, copy]) => (
         <div>
-          <strong>{n}</strong>
-          <p>{label}</p>
+          <span>
+            <Icon size={24} />
+          </span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
         </div>
-      </div>
-    ))}
-  </div>
-  <section id="explore" class="wrap">
-    <small>Interactive Lab</small>
-    <div class="heading">
-      <h2>
-        {en ? "What’s left after a sale?" : "¿Cuánto queda de cada venta?"}
-      </h2>
-      <a href={root + "lab/pricing/"}>
-        {en ? "Open simulator" : "Abrir simulador"} <ArrowUpRight size={18} />
-      </a>
-    </div>
-    <Pricing client:visible en={en} />
-  </section>
-  <section class="tint" id="solutions">
-    <div class="wrap">
-      <small>{nav[1]}</small>
-      <h2>{en ? "Business problems I work on" : "Problemas que resuelvo"}</h2>
-      {(en
-        ? [
-            "Setting a competitive price without losing sight of costs",
-            "Reducing repetitive invoice entry",
-            "Coordinating returns across teams",
-          ]
-        : [
-            "Definir un precio competitivo sin perder de vista los costos",
-            "Reducir la carga repetitiva de facturas",
-            "Coordinar devoluciones entre áreas",
-          ]
-      ).map((t, i) => (
-        <a
-          class="row"
-          href={root + "projects/" + content(en).projects[i].slug + "/"}
-        >
-          <span>0{i + 1}</span>
-          {t}
-          <ArrowUpRight />
-        </a>
       ))}
+    </div>
+  </section>
+  <section class="tint">
+    <div class="wrap split">
+      <div>
+        <small>
+          {en ? "An example from my work" : "Una decisión de diseño"}
+        </small>
+        <h2>
+          {en
+            ? "A closed claim can still mean unfinished work."
+            : "Un reclamo cerrado puede dejar trabajo pendiente."}
+        </h2>
+      </div>
+      <div>
+        <p>
+          {en
+            ? "Handling returns taught me that losing a claim doesn’t always mean losing the product. It may still be on its way back or awaiting repair."
+            : "Gestionando devoluciones aprendí que perder un reclamo no siempre significa perder el producto. Puede estar en viaje de vuelta o pendiente de reparación."}
+        </p>
+        <p>
+          {en
+            ? "That shaped my tracking system. I kept the claim outcome separate from the item’s status so the team could follow the return through to recovery."
+            : "Por eso, al diseñar el seguimiento, separé el resultado del reclamo del estado del producto. Así el equipo podía seguir el retorno, la revisión y la recuperación económica."}
+        </p>
+        <a class="back mt-6" href={root + "projects/logistica-inversa/"}>
+          {en ? "Explore the returns case" : "Ver el caso de logística inversa"}
+          <ArrowUpRight size={17} />
+        </a>
+      </div>
     </div>
   </section>
   <section class="wrap">
@@ -136,29 +139,40 @@ const stats = [
     <Projects en={en} root={root} />
   </section>
   <section class="wrap method">
-    <small>{en ? "How I work" : "Cómo trabajo"}</small>
-    <h2>{en ? "From observation to testing" : "Del problema a la prueba"}</h2>
+    <small>
+      {en ? "AI-assisted development" : "Desarrollo asistido por IA"}
+    </small>
+    <h2>
+      {en
+        ? "How I use AI to build a tool"
+        : "Cómo uso la IA para construir una herramienta"}
+    </h2>
+    <p>
+      {en
+        ? "For Job Radar, a personal project, I built a Codex skill to find job openings and log them in Google Sheets. Here’s how I approach that kind of work."
+        : "En Job Radar, un proyecto personal, armé una herramienta con Codex para encontrar oportunidades laborales y registrarlas en Google Sheets. Así encaro un proyecto de este tipo."}
+    </p>
     <ol>
-      {steps.map((s, i) => (
+      {steps.map((step, i) => (
         <li>
           <span>0{i + 1}</span>
-          <h3>{s}</h3>
+          <h3>{step}</h3>
           <p>
             {
               (en
                 ? [
-                    "Listen to the team.",
-                    "Locate bottlenecks.",
-                    "Define rules and exceptions.",
-                    "Build a working prototype.",
-                    "Try real scenarios with users.",
+                    "Define what makes a job relevant.",
+                    "Identify the repetitive parts of the search.",
+                    "Specify what to record and when to skip a listing.",
+                    "Use AI to draft code in small steps and review errors.",
+                    "Check suggested matches before recording them.",
                   ]
                 : [
-                    "Escucho al equipo.",
-                    "Ubico los puntos de fricción.",
-                    "Defino reglas y excepciones.",
-                    "Armo un prototipo funcional.",
-                    "Pruebo escenarios con usuarios.",
+                    "Defino qué hace relevante una oferta.",
+                    "Identifico qué parte de la búsqueda repito.",
+                    "Decido qué datos guardar y cuándo descartar una oferta.",
+                    "Le pido a la IA código por partes y reviso los errores.",
+                    "Comparo las propuestas con mis criterios antes de registrarlas.",
                   ])[i]
             }
           </p>
@@ -207,6 +221,19 @@ const stats = [
           }
         </div>
       ))}
+    </div>
+  </section>
+  <section class="wrap labLink">
+    <small>Interactive Lab</small>
+    <div class="heading">
+      <h2>
+        {en
+          ? "Try the tools with sample data"
+          : "Probá las herramientas con datos de ejemplo"}
+      </h2>
+      <a href={root + "lab/"}>
+        {en ? "Explore Lab" : "Explorar Lab"} <ArrowRight size={18} />
+      </a>
     </div>
   </section>
 </Site>

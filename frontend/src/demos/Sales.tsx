@@ -10,11 +10,68 @@ import {
   YAxis,
 } from "recharts";
 
+// Fixed fictional order counts and average baskets in ARS for two comparable periods.
 const daily = [
-  28, 30, 36, 32, 29, 38, 39, 35, 37, 40, 43, 38, 34, 42, 44, 49, 45, 44, 48,
-  50, 46, 42, 49, 51, 54, 48, 52, 57, 53, 51, 24, 31, 29, 38, 35, 43, 48, 41,
-  39, 44, 49, 53, 48, 51, 61, 65, 58, 53, 56, 63, 60, 69, 76, 70, 64, 68, 75,
-  73, 81, 86,
+  [34, 18700],
+  [32, 19300],
+  [41, 17100],
+  [45, 16600],
+  [29, 20900],
+  [18, 18400],
+  [23, 17600],
+  [37, 19150],
+  [39, 18800],
+  [32, 22200],
+  [43, 17400],
+  [38, 18200],
+  [16, 19700],
+  [21, 23900],
+  [31, 16500],
+  [42, 18900],
+  [30, 20400],
+  [34, 21800],
+  [44, 17400],
+  [21, 19900],
+  [19, 17500],
+  [39, 19200],
+  [41, 16900],
+  [49, 21200],
+  [46, 18300],
+  [38, 20500],
+  [25, 19200],
+  [20, 17900],
+  [32, 20400],
+  [35, 18900],
+  [44, 17200],
+  [39, 18200],
+  [42, 19500],
+  [23, 20100],
+  [18, 21500],
+  [35, 17500],
+  [39, 19800],
+  [41, 19600],
+  [34, 20700],
+  [48, 18100],
+  [21, 20600],
+  [19, 17700],
+  [42, 21100],
+  [38, 19600],
+  [37, 19100],
+  [52, 16100],
+  [43, 19400],
+  [27, 18100],
+  [23, 21600],
+  [40, 19800],
+  [36, 20500],
+  [39, 21600],
+  [45, 17800],
+  [48, 19700],
+  [22, 19200],
+  [25, 16800],
+  [37, 18700],
+  [41, 21500],
+  [46, 19500],
+  [39, 20300],
 ];
 export default function Sales({ en }: { en: boolean }) {
   const [days, setDays] = useState(30);
@@ -22,9 +79,8 @@ export default function Sales({ en }: { en: boolean }) {
   const names = en
     ? ["Sales", "Orders", "Contribution"]
     : ["Ventas", "Pedidos", "Contribución"];
-  const rows = daily.map((amount, i) => {
-    const orders = amount + ((i * 7) % 11) - 4;
-    const sales = amount * 10000;
+  const rows = daily.map(([orders, basket], i) => {
+    const sales = orders * basket;
     return {
       day: i - 29,
       values: [sales, orders, sales * 0.86 - orders * 5800],
@@ -161,7 +217,7 @@ export default function Sales({ en }: { en: boolean }) {
         </ResponsiveContainer>
       </div>
       <div className="legend">
-        <span>Mercado Libre</span>
+        <span>Retail</span>
         {en ? "Simulated data" : "Datos simulados"}
       </div>
     </div>
