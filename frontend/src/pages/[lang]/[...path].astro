@@ -1,0 +1,80 @@
+---
+import Site from "../../layouts/Site.astro";
+import Projects from "../../components/Projects.astro";
+import Pricing from "../../demos/Pricing";
+import { languages, content } from "../../i18n/content";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    [
+      "projects",
+      "lab",
+      "lab/pricing",
+      ...content(false).projects.map((p) => "projects/" + p.slug),
+    ].map((path) => ({ params: { lang, path } })),
+  );
+}
+const { lang, path } = Astro.params;
+const en = lang === "en";
+const { projects, nav } = content(en);
+const root = import.meta.env.BASE_URL + lang + "/";
+const item = projects.find((p) => path === "projects/" + p.slug);
+const demo = path === "lab/pricing";
+const pricing = en ? "Pricing simulator" : "Simulador de rentabilidad";
+const title = item?.name ?? (demo ? pricing : path === "lab" ? nav[3] : nav[2]);
+---
+
+<Site lang={lang} title={title}>
+  <section class="wrap detail">
+    <a class="back" href={root + (item ? "projects/" : demo ? "lab/" : "")}>
+      <ArrowLeft size={18} />
+      {item ? nav[2] : demo ? nav[3] : nav[0]}
+    </a>
+    <h1>{title}</h1>
+    {path === "projects" && <Projects en={en} root={root} />}
+    {item && (
+      <article>
+        <small>
+          {en ? "Real project" : "Caso real"} · {item.tag}
+        </small>
+        <h2>{item.question}</h2>
+        <p>{item.story}</p>
+        {item === projects[0] && (
+          <a href={root + "lab/pricing/"} class="button primary">
+            {pricing}
+            <ArrowRight size={18} />
+          </a>
+        )}
+      </article>
+    )}
+    {demo && (
+      <>
+        <p>
+          {en
+            ? "A simplified model with fictional data. These are not official marketplace rates."
+            : "Modelo simplificado con datos ficticios. Las tasas son ilustrativas y no corresponden a tarifas oficiales."}
+        </p>
+        <Pricing en={en} client:load />
+      </>
+    )}
+    {path === "lab" && (
+      <>
+        <a class="row" href={root + "lab/pricing/"}>
+          {pricing}
+          <ArrowRight />
+        </a>
+        <a class="row" href={root}>
+          {en
+            ? "Sales overview · Home preview"
+            : "Panel comercial · Muestra en Inicio"}
+          <ArrowRight />
+        </a>
+        <p>
+          {en
+            ? "Planned demos include the full sales dashboard and invoice review."
+            : "Quedan pendientes el dashboard comercial completo y la demo de revisión de facturas."}
+        </p>
+      </>
+    )}
+  </section>
+</Site>

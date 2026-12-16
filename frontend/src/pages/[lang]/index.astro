@@ -1,0 +1,212 @@
+---
+import Site from "../../layouts/Site.astro";
+import Projects from "../../components/Projects.astro";
+import Sales from "../../demos/Sales";
+import Pricing from "../../demos/Pricing";
+import { languages, content } from "../../i18n/content";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  FlaskConical,
+  Layers,
+  Workflow,
+  Boxes,
+  MapPin,
+} from "lucide-react";
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params;
+const en = lang === "en";
+const root = import.meta.env.BASE_URL + lang + "/";
+const { nav, steps, tools } = content(en);
+const stats = [
+  [Layers, "2", en ? "Companies in my career" : "Empresas en mi trayectoria"],
+  [
+    Workflow,
+    "2",
+    en ? "APIs connected in pricing" : "APIs conectadas en pricing",
+  ],
+  [Boxes, "3", en ? "Featured projects" : "Proyectos destacados"],
+] as const;
+---
+
+<Site lang={lang} title={nav[0]}>
+  <div class="intro">
+    <div class="wrap hero">
+      <div class="bio">
+        <div class="status">
+          <i></i>
+          {en
+            ? "Open to remote work and projects"
+            : "Disponible para trabajo remoto y proyectos"}
+        </div>
+        <h1>
+          Lisandro Islas<span>.</span>
+        </h1>
+        <h2>
+          {en
+            ? "Business analyst & technology solutions designer"
+            : "Analista de negocio y diseñador de soluciones tecnológicas"}
+        </h2>
+        <p>
+          {en
+            ? "I help ecommerce teams set prices, track profitability and automate operations, with a focus on Mercado Libre."
+            : "Ayudo a equipos de ecommerce a definir precios, analizar la rentabilidad y automatizar operaciones, con foco en Mercado Libre."}
+        </p>
+        <div class="actions">
+          <a class="button primary" href={root + "projects/"}>
+            {en ? "View projects" : "Ver proyectos"}
+            <ArrowRight size={19} />
+          </a>
+          <a class="button" href="#explore">
+            <FlaskConical size={18} />
+            {en ? "Explore Lab" : "Explorar Lab"}
+          </a>
+        </div>
+      </div>
+      <div class="plot">
+        <Sales client:load en={en} />
+      </div>
+    </div>
+  </div>
+  <div
+    class="wrap numbers"
+    aria-label={en ? "Experience in numbers" : "Experiencia en números"}
+  >
+    {stats.map(([Icon, n, label]) => (
+      <div>
+        <span>
+          <Icon size={25} />
+        </span>
+        <div>
+          <strong>{n}</strong>
+          <p>{label}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+  <section id="explore" class="wrap">
+    <small>Interactive Lab</small>
+    <div class="heading">
+      <h2>
+        {en ? "What’s left after a sale?" : "¿Cuánto queda de cada venta?"}
+      </h2>
+      <a href={root + "lab/pricing/"}>
+        {en ? "Open simulator" : "Abrir simulador"} <ArrowUpRight size={18} />
+      </a>
+    </div>
+    <Pricing client:visible en={en} />
+  </section>
+  <section class="tint" id="solutions">
+    <div class="wrap">
+      <small>{nav[1]}</small>
+      <h2>{en ? "Business problems I work on" : "Problemas que resuelvo"}</h2>
+      {(en
+        ? [
+            "Setting a competitive price without losing sight of costs",
+            "Reducing repetitive invoice entry",
+            "Coordinating returns across teams",
+          ]
+        : [
+            "Definir un precio competitivo sin perder de vista los costos",
+            "Reducir la carga repetitiva de facturas",
+            "Coordinar devoluciones entre áreas",
+          ]
+      ).map((t, i) => (
+        <a
+          class="row"
+          href={root + "projects/" + content(en).projects[i].slug + "/"}
+        >
+          <span>0{i + 1}</span>
+          {t}
+          <ArrowUpRight />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap">
+    <small>{en ? "Real work" : "Casos reales"}</small>
+    <div class="heading">
+      <h2>{en ? "Selected projects" : "Proyectos destacados"}</h2>
+      <a href={root + "projects/"}>
+        {en ? "View all" : "Ver todos"} <ArrowRight size={18} />
+      </a>
+    </div>
+    <Projects en={en} root={root} />
+  </section>
+  <section class="wrap method">
+    <small>{en ? "How I work" : "Cómo trabajo"}</small>
+    <h2>{en ? "From observation to testing" : "Del problema a la prueba"}</h2>
+    <ol>
+      {steps.map((s, i) => (
+        <li>
+          <span>0{i + 1}</span>
+          <h3>{s}</h3>
+          <p>
+            {
+              (en
+                ? [
+                    "Listen to the team.",
+                    "Locate bottlenecks.",
+                    "Define rules and exceptions.",
+                    "Build a working prototype.",
+                    "Try real scenarios with users.",
+                  ]
+                : [
+                    "Escucho al equipo.",
+                    "Ubico los puntos de fricción.",
+                    "Defino reglas y excepciones.",
+                    "Armo un prototipo funcional.",
+                    "Pruebo escenarios con usuarios.",
+                  ])[i]
+            }
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <section class="tint" id="about">
+    <div class="wrap split">
+      <div>
+        <small>{nav[4]}</small>
+        <h2>{en ? "My experience" : "Trayectoria"}</h2>
+        <div class="flex gap-2 items-center">
+          <MapPin size={18} />
+          Argentina · {en ? "Remote" : "Remoto"}
+        </div>
+      </div>
+      <div>
+        <h3>{en ? "Ecommerce and returns" : "Ecommerce y devoluciones"}</h3>
+        <p>
+          {en
+            ? "I started in Mercado Libre operations and took on returns and claims. I developed pricing tools that connected the marketplace with the ERP."
+            : "Empecé operando el canal de Mercado Libre y después asumí devoluciones y reclamos. Desarrollé herramientas de pricing que conectaban el marketplace con el ERP."}
+        </p>
+        <h3>{en ? "Retail operations" : "Operaciones de retail"}</h3>
+        <p>
+          {en
+            ? "I worked on supplier invoice review and price rounding rules for ERP imports."
+            : "Trabajé en la revisión de facturas de proveedores y en reglas de redondeo de precios para importar al ERP."}
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap split">
+    <h2>{en ? "Tools in practice" : "Ecosistema tecnológico"}</h2>
+    <div>
+      {tools.map((t, i) => (
+        <div class="tool">
+          <b>{t}</b>
+          {
+            [
+              "Google Sheets · SQL",
+              "APIs REST · JSON · ERP",
+              "Apps Script · Python",
+            ][i]
+          }
+        </div>
+      ))}
+    </div>
+  </section>
+</Site>

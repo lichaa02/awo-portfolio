@@ -1,0 +1,23 @@
+---
+import { content } from "../i18n/content";
+import { ArrowUpRight, ChartSpline, Files, PackageCheck } from "lucide-react";
+const { en, root } = Astro.props;
+const icons = [ChartSpline, Files, PackageCheck];
+---
+
+<div class="cards">
+  {content(en).projects.map((project, i) => {
+    const Icon = icons[i];
+    return (
+      <a href={root + "projects/" + project.slug + "/"} class="panel card">
+        <div class="flex justify-between items-center">
+          <Icon size={30} />
+          <ArrowUpRight />
+        </div>
+        <small>{project.tag}</small>
+        <h3>{project.name}</h3>
+        <p>{project.question}</p>
+      </a>
+    );
+  })}
+</div>
