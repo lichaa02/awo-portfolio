@@ -62,8 +62,7 @@ p {
   line-height: 1.7;
 }
 small,
-.row span,
-li span {
+.row span {
   display: block;
   color: var(--accent);
   font-size: 12px;
@@ -101,7 +100,6 @@ nav,
 .back,
 .reset,
 .row,
-.tool,
 .legend,
 .gain {
   display: flex;
@@ -109,7 +107,6 @@ nav,
 }
 .top,
 .heading,
-.tool,
 .legend {
   justify-content: space-between;
 }
@@ -466,8 +463,7 @@ footer {
   margin-top: 48px;
 }
 .card p,
-.split p,
-li p {
+.split p {
   margin-top: 13px;
   font-size: 15px;
 }
@@ -478,29 +474,10 @@ li p {
 .card:first-child :is(small, p, svg) {
   color: #e4deff;
 }
-.method {
-  padding-top: 10px;
-}
-ol {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 22px;
-}
-li {
-  border-top: 2px solid #d8cdfc;
-  padding-top: 18px;
-}
 .split h3:not(:first-child) {
   margin-top: 30px;
 }
-.tool {
-  gap: 12px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  flex-wrap: wrap;
-}
+
 footer {
   background: var(--ink);
   color: white;
@@ -595,9 +572,7 @@ article h2 {
   footer {
     padding-block: 55px;
   }
-  ol {
-    grid-template-columns: repeat(2, 1fr);
-  }
+
   .calculator {
     padding: 22px;
   }
@@ -676,7 +651,7 @@ article h2 {
     padding: 15px;
   }
   .calculator h3,
-  li h3 {
+  .roleGrid h3 {
     font-size: 17px;
   }
   .output div {
@@ -839,17 +814,13 @@ article h2 {
   background: #f1edff;
   border: 0;
   box-shadow: none;
-  margin-bottom: 18px;
 }
 .roleGrid p,
-.split p + p,
-.method > p {
+.split p + p {
   margin-top: 15px;
   font-size: 15px;
 }
-.method > p {
-  max-width: 720px;
-}
+
 .dashboard {
   max-width: 740px;
 }
@@ -896,4 +867,52 @@ article h2 {
     font-size: 10px;
     padding: 4px 7px;
   }
+}
+
+.phaseHead,
+.choice summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.phaseHead {
+  margin-bottom: 18px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.phaseHead:after {
+  content: "";
+  height: 1px;
+  background: #e5defa;
+  flex: 1;
+}
+.choice {
+  border-bottom: 1px solid var(--line);
+}
+.choice summary {
+  cursor: pointer;
+  justify-content: space-between;
+  padding: 17px 0;
+  font-weight: 650;
+  list-style: none;
+}
+.choice summary::-webkit-details-marker {
+  display: none;
+}
+.choice summary span {
+  font-size: 23px;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1;
+}
+.choice[open] summary span {
+  transform: rotate(45deg);
+}
+.choice[open] summary,
+.choice summary:hover {
+  color: var(--accent);
+}
+.choice p {
+  margin: 0 0 20px;
 }

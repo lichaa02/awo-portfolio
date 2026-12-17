@@ -18,30 +18,8 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const en = lang === "en";
 const root = import.meta.env.BASE_URL + lang + "/";
-const { nav, steps, tools } = content(en);
-const roles = [
-  [
-    MessagesSquare,
-    en ? "Business analysis" : "Análisis de negocio",
-    en
-      ? "I ask the people doing the work to walk me through a recent case. That shows me where they wait, repeat a task or have to guess."
-      : "Le pido a quien hace la tarea que me muestre un caso reciente. Así encuentro dónde tiene que esperar, repetir un paso o decidir sin información.",
-  ],
-  [
-    Workflow,
-    en ? "Solution design" : "Diseño de soluciones",
-    en
-      ? "I map the rules, the exceptions and who needs to act. Sometimes a shared record solves the problem. Other times two systems need to talk."
-      : "Defino las reglas, las excepciones y quién interviene. A veces alcanza con un registro compartido. Otras veces hay que conectar dos sistemas.",
-  ],
-  [
-    CodeXml,
-    en ? "Implementation" : "Implementación",
-    en
-      ? "I write scripts, connect APIs and build prototypes with AI assistance. I check the output against examples from the team."
-      : "Programo scripts, conecto sistemas por API y construyo prototipos con ayuda de IA. Contrasto los resultados con ejemplos del equipo.",
-  ],
-] as const;
+const { nav, phases, choices } = content(en);
+const icons = [MessagesSquare, Workflow, CodeXml];
 ---
 
 <Site lang={lang} title={nav[0]}>
@@ -64,8 +42,8 @@ const roles = [
         </h2>
         <p>
           {en
-            ? "I work with teams to find out where work gets stuck. Then I build tools that connect systems, automate repetitive tasks and make decisions easier."
-            : "Trabajo con los equipos para entender qué les complica el día a día. A partir de ahí, diseño y programo herramientas que conectan sistemas, automatizan tareas y ayudan a tomar decisiones."}
+            ? "I look at how decisions, data and responsibilities move across teams. I use that understanding to design and implement systems that reduce manual work and give people the information they need to act."
+            : "Analizo cómo se conectan los procesos, los datos y las decisiones de una empresa. Con los equipos que conocen la operación, diseño e implemento sistemas para automatizar tareas y coordinar el trabajo entre áreas."}
         </p>
         <div class="actions">
           <a class="button primary" href={root + "projects/"}>
@@ -86,17 +64,23 @@ const roles = [
   <section id="solutions" class="wrap roles">
     <small>{en ? "Working together" : "Cómo trabajo"}</small>
     <h2>{en ? "What I bring to your team" : "Qué aporto a tu equipo"}</h2>
-    <div class="roleGrid">
-      {roles.map(([Icon, title, copy]) => (
-        <div>
-          <span>
-            <Icon size={24} />
-          </span>
-          <h3>{title}</h3>
-          <p>{copy}</p>
-        </div>
-      ))}
-    </div>
+    <ol class="roleGrid">
+      {phases.map(({ title, copy }, index) => {
+        const Icon = icons[index];
+        return (
+          <li>
+            <div class="phaseHead">
+              <span>
+                <Icon size={23} />
+              </span>
+              <b>0{index + 1}</b>
+            </div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </li>
+        );
+      })}
+    </ol>
   </section>
   <section class="tint">
     <div class="wrap split">
@@ -138,48 +122,7 @@ const roles = [
     </div>
     <Projects en={en} root={root} />
   </section>
-  <section class="wrap method">
-    <small>
-      {en ? "AI-assisted development" : "Desarrollo asistido por IA"}
-    </small>
-    <h2>
-      {en
-        ? "How I use AI to build a tool"
-        : "Cómo uso la IA para construir una herramienta"}
-    </h2>
-    <p>
-      {en
-        ? "For Job Radar, a personal project, I built a Codex skill to find job openings and log them in Google Sheets. Here’s how I approach that kind of work."
-        : "En Job Radar, un proyecto personal, armé una herramienta con Codex para encontrar oportunidades laborales y registrarlas en Google Sheets. Así encaro un proyecto de este tipo."}
-    </p>
-    <ol>
-      {steps.map((step, i) => (
-        <li>
-          <span>0{i + 1}</span>
-          <h3>{step}</h3>
-          <p>
-            {
-              (en
-                ? [
-                    "Define what makes a job relevant.",
-                    "Identify the repetitive parts of the search.",
-                    "Specify what to record and when to skip a listing.",
-                    "Use AI to draft code in small steps and review errors.",
-                    "Check suggested matches before recording them.",
-                  ]
-                : [
-                    "Defino qué hace relevante una oferta.",
-                    "Identifico qué parte de la búsqueda repito.",
-                    "Decido qué datos guardar y cuándo descartar una oferta.",
-                    "Le pido a la IA código por partes y reviso los errores.",
-                    "Comparo las propuestas con mis criterios antes de registrarlas.",
-                  ])[i]
-            }
-          </p>
-        </li>
-      ))}
-    </ol>
-  </section>
+
   <section class="tint" id="about">
     <div class="wrap split">
       <div>
@@ -206,20 +149,27 @@ const roles = [
       </div>
     </div>
   </section>
-  <section class="wrap split">
-    <h2>{en ? "Tools in practice" : "Ecosistema tecnológico"}</h2>
+  <section class="wrap split" id="tools">
     <div>
-      {tools.map((t, i) => (
-        <div class="tool">
-          <b>{t}</b>
-          {
-            [
-              "Google Sheets · SQL",
-              "APIs REST · JSON · ERP",
-              "Apps Script · Python",
-            ][i]
-          }
-        </div>
+      <small>{en ? "Technology choices" : "Criterio técnico"}</small>
+      <h2>
+        {en ? "How I choose the right tool" : "Cómo elijo las herramientas"}
+      </h2>
+      <p>
+        {en
+          ? "I consider how often the task comes up, what happens if it goes wrong and who will maintain the solution."
+          : "Evalúo con qué frecuencia se repite la tarea, qué impacto tendría un error y quién va a mantener la solución."}
+      </p>
+    </div>
+    <div>
+      {choices.map(({ title, example }, index) => (
+        <details class="choice" open={index === 0}>
+          <summary>
+            {title}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <p>{example}</p>
+        </details>
       ))}
     </div>
   </section>
