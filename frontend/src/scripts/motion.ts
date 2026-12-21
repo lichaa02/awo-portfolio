@@ -37,24 +37,43 @@ export function observeMotion() {
     document.fonts.ready.then(measure);
   }
   if (reduced.matches || !("IntersectionObserver" in window)) return;
+  const sceneDelay = 1200;
+  const pending = new Map<HTMLElement, number>();
+  function reveal(target: HTMLElement) {
+    observer.unobserve(target);
+    pending.delete(target);
+    target.classList.remove("waiting");
+    target.classList.add("seen");
+  }
   const observer = new IntersectionObserver(
     (entries) => {
       let stagger = 0;
       for (const { target, isIntersecting, intersectionRatio } of entries) {
-        if (
-          !isIntersecting ||
-          (intersectionRatio <
-            (target.hasAttribute("data-motion") ? 0.45 : 0.12) &&
-            target.clientHeight <= innerHeight) ||
-          !(target instanceof HTMLElement)
-        )
+        if (!(target instanceof HTMLElement)) continue;
+        const scene = target.hasAttribute("data-motion");
+        const visible =
+          isIntersecting &&
+          (intersectionRatio >= (scene ? 0.45 : 0.12) ||
+            target.clientHeight > innerHeight);
+        if (!visible) {
+          window.clearTimeout(pending.get(target));
+          pending.delete(target);
           continue;
-        observer.unobserve(target);
-        target.classList.remove("waiting");
+        }
+        // A quick pass should not consume the scene's single playback.
+        if (scene) {
+          if (!pending.has(target)) {
+            pending.set(
+              target,
+              window.setTimeout(() => reveal(target), sceneDelay),
+            );
+          }
+          continue;
+        }
         if (target.matches(".capability"))
           target.style.setProperty("--delay", stagger++ * 60 + "ms");
         if (target.matches(".evidence a:first-child")) countListings(target);
-        target.classList.add("seen");
+        reveal(target);
       }
     },
     { threshold: [0.12, 0.45] },
@@ -68,10 +87,13 @@ export function observeMotion() {
       if (el.matches("[data-motion],.capability,blockquote"))
         el.classList.add("waiting");
     });
-  reduced.addEventListener(
+  // Keep the change listener independent of the counter's per-frame media reads.
+  matchMedia(reduced.media).addEventListener(
     "change",
     () => {
       observer.disconnect();
+      for (const timer of pending.values()) window.clearTimeout(timer);
+      pending.clear();
       document
         .querySelectorAll(".waiting")
         .forEach((el) => el.classList.remove("waiting"));

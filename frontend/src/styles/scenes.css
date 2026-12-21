@@ -102,6 +102,26 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Hold the inputs in place while the visitor settles on the scene. */
+  .insight.waiting
+    :is(
+      .transfer,
+      .proposal,
+      .normalized,
+      .review-badge,
+      .route,
+      .parcel,
+      .scene-copy
+    ) {
+    opacity: 0;
+  }
+  .insight :is(.sheet, .team) {
+    --entry-opacity: 0.45;
+  }
+  .insight.waiting :is(.sheet, .team) {
+    opacity: var(--entry-opacity);
+    transform: translateY(7px);
+  }
   .insight.seen .sheet,
   .insight.seen .team {
     animation: scene-enter 0.34s var(--ease) calc(var(--i) * 80ms) backwards;
@@ -153,7 +173,7 @@
 }
 @keyframes scene-enter {
   from {
-    opacity: 0;
+    opacity: var(--entry-opacity, 0);
     transform: translateY(7px);
   }
 }

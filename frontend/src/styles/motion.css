@@ -78,9 +78,6 @@ h1 .word {
   .about blockquote.waiting span {
     background-size: 0 52%;
   }
-  .insight.waiting > * {
-    opacity: 0;
-  }
   .capability.waiting:not(:focus-within) {
     opacity: 0.5;
   }
