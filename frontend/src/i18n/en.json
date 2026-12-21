@@ -27,46 +27,31 @@
     }
   ],
   "method": [
-    "HOW I WORK / MERCADO LIBRE PRICING AND PROFITABILITY",
-    "How far could we lower our prices while maintaining our minimum profit margin?",
-    "Before I choose a tool, I want to understand the decision the person using it needs to make. On Mercado Libre, we had to decide whether it made sense to match the price needed to win the top spot in the catalog."
+    "MERCADO LIBRE PRICING AND PROFITABILITY",
+    "How far could we lower our prices while maintaining our minimum profit margin?"
   ],
   "guide": ["01 Understand", "02 Analyze", "03 Design", "04 Implement"],
   "phases": [
     {
       "name": "01 Business understanding",
-      "question": "How did we make that decision?",
-      "body": [
-        "I start by observing the person doing the work. In this case, I was the one comparing our listings with competing offers for the same product. The price we needed to compete was easy to see. Working out how much we would keep from each sale took more effort.",
-        "With over 8,000 listings, reviewing them one at a time was impractical. The tool had to evaluate offers in bulk while applying the rules specific to each listing."
-      ]
+      "body": "I managed a catalog of over 8,000 listings on Mercado Libre. Prices changed constantly, and reviewing each offer manually made it difficult to respond in time."
     },
     {
       "name": "02 Analysis",
-      "question": "What could change the outcome?",
-      "body": [
-        "To understand what made an offer profitable, I broke down the cost of each sale. I factored in commissions, fixed fees, shipping and taxes alongside the cost of the product. Two listings at the same price could leave us with very different margins."
-      ]
+      "body": "Two listings at the same price could yield very different margins. I analyzed which selling terms explained the difference and how they affected profitability."
     },
     {
       "name": "03 Solution design",
-      "question": "What rule could we apply across thousands of listings?",
-      "body": [
-        "I designed the spreadsheet to compare the margin at the competitive catalog price with our minimum. I made the pricing rules adjustable so we could update them as conditions changed and see which cost pushed an offer below the threshold."
-      ]
+      "body": "I designed a pricing system that evaluated the entire catalog against business rules the team could adjust without changing the code."
     },
     {
       "name": "04 Implementation",
-      "question": "How did I put that rule into practice?",
-      "body": [
-        "I connected Google Sheets to the Mercado Libre and ERP APIs. For each listing, the system retrieved the price needed to win the top spot in the catalog and the latest product cost. It calculated the margin and automatically updated the price if the offer met our minimum."
-      ]
+      "body": "I connected Google Sheets to Mercado Libre and our ERP through their APIs. I scheduled automated runs in Google Apps Script to evaluate offers and update eligible prices without manual intervention."
     }
   ],
   "projects": [
     "SELECTED PROJECTS",
     "Different challenges. The same approach.",
-    "Both projects grew out of work I knew firsthand. One involved spotting cost changes across invoices from different suppliers. The other involved tracking what happened to an item after it was returned.",
     "Explore the pricing case in four steps"
   ],
   "cases": [
@@ -74,21 +59,25 @@
       "id": "facturas",
       "context": "01 / ADMINISTRATION AND PURCHASING · FUNCTIONAL PROTOTYPE",
       "title": "Automated supplier invoice processing",
-      "challenge": "The challenge was to identify cost changes when suppliers used different formats for items, quantities and amounts.",
-      "solution": "I built a web app that standardizes invoice data using supplier-specific rules. It matches each item to its ERP record, compares costs and generates a file of proposed changes.",
-      "outcome": "The team can see which costs changed, by how much and which differences need a closer look before updating prices.",
-      "indicator": "Invoice cost vs. ERP cost",
-      "tags": ["DATA NORMALIZATION", "ERP INTEGRATION", "PYTHON"]
+      "challenge": "The administrative team needed to identify cost changes across invoices that varied in format from one supplier to the next.",
+      "solution": "I built a web app in Python using Flask and deployed it on Google Cloud Run. It compares invoiced costs with ERP records and generates a file of discrepancies for the team to review before updating prices.",
+      "indicator": "Changes ready for review",
+      "tags": [
+        "Python",
+        "Flask",
+        "Google Cloud Run",
+        "JavaScript",
+        "ERP integration"
+      ]
     },
     {
       "id": "devoluciones",
       "context": "02 / AFTER-SALES OPERATIONS · INTERNAL TOOL",
       "title": "Returns tracking",
       "challenge": "To check the status of a return, the person coordinating it had to contact the ecommerce, warehouse and repair teams separately.",
-      "solution": "I built a shared record in Google Sheets using sales, invoice and product data from the ERP. Each team could update its part and see what was still pending and who needed to act next.",
-      "outcome": "If an item came back damaged and the marketplace denied our claim for compensation, the team could still assess whether it was worth repairing the item for resale through an outlet.",
-      "indicator": "1 shared record per return",
-      "tags": ["GOOGLE SHEETS", "REVERSE LOGISTICS", "PROCESS DESIGN"]
+      "solution": "I built a shared record in Google Sheets using ERP data. Each team could see who needed to act next and what was still pending, even when the marketplace denied compensation and the item could still be recovered.",
+      "indicator": "3 teams, 1 shared record",
+      "tags": ["Google Sheets", "ERP", "Workflow design", "Access control"]
     }
   ],
   "lab": [
@@ -113,17 +102,62 @@
   "links": ["Skip to content", "Menu"],
   "result": [
     "The result",
-    "We could apply the same pricing criteria across the catalog and see why a particular offer fell short.",
-    "2 CONNECTED SYSTEMS · MERCADO LIBRE AND ERP",
+    "The team set the pricing strategy. The system applied it across the catalog, eliminating the need to review each listing individually.",
+    "2 CONNECTED SYSTEMS · AUTOMATED PRICE UPDATES",
     "Explore other projects"
   ],
-  "states": ["Claim denied", "Technical assessment pending"],
-  "labels": [
-    "Illustrative data",
-    "Meets minimum margin",
-    "Below minimum margin",
-    "Price updated",
-    "Per case",
-    "Per unit"
+  "pricingTags": [
+    "Google Sheets",
+    "Google Apps Script",
+    "JavaScript",
+    "REST APIs",
+    "Mercado Libre API"
+  ],
+  "visual": {
+    "scale": "8,000+ listings",
+    "comparison": "Two offers at the same price can yield different margins",
+    "example": "Illustrative example",
+    "update": "Update price",
+    "keep": "Keep current price",
+    "scheduled": "Scheduled with Apps Script",
+    "done": "Price updated",
+    "margin": "Margin",
+    "price": "Price"
+  },
+  "capabilities": [
+    {
+      "title": "Data & Analytics",
+      "body": "I bring data from different sources together to compare results and flag discrepancies worth investigating.",
+      "link": "Explore profitability analysis",
+      "target": "metodo-analisis"
+    },
+    {
+      "title": "Development & Automation",
+      "body": "I automate recurring tasks so teams can spend more time handling exceptions.",
+      "link": "Explore automated pricing",
+      "target": "metodo-implementacion"
+    },
+    {
+      "title": "Systems Integration",
+      "body": "I connect systems so teams can work with up-to-date information without reentering it.",
+      "link": "Explore ERP integration",
+      "target": "facturas"
+    },
+    {
+      "title": "Cloud & Infrastructure",
+      "body": "I deploy internal applications in the cloud so teams can access them through a browser.",
+      "link": "View the invoice app case",
+      "target": "facturas"
+    },
+    {
+      "title": "AI-Assisted Development",
+      "body": "I use AI to explore options, build prototypes and troubleshoot issues. I define the requirements and verify the results."
+    },
+    {
+      "title": "Web Development",
+      "body": "I design interfaces that help teams review information and decide which changes to apply.",
+      "link": "Explore invoice review",
+      "target": "facturas"
+    }
   ]
 }

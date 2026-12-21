@@ -1,0 +1,17 @@
+Technology marks shown for identification. All rights belong to the respective owners.
+
+Python logo — Python Software Foundation
+https://www.python.org/community/logos/
+
+Flask icon — Pallets
+https://flask.palletsprojects.com/en/stable/_static/flask-icon.svg
+
+JavaScript community logo — Christopher Williams, MIT (see js-license.txt)
+https://github.com/voodootikigod/logo.js
+
+HTML5 Logo Badge — W3C, CC BY 3.0, unmodified
+https://www.w3.org/html/logo/
+https://creativecommons.org/licenses/by/3.0/
+
+CSS logo — CSS Next Community Group, CC0
+https://github.com/CSS-Next/logo.css

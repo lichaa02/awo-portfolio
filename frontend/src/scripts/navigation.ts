@@ -9,7 +9,7 @@ const labSection = byId("lab");
 // Both languages render the same blocks in the same order. The visible
 // paragraph can belong to a different section than the highlighted anchor.
 const readingElements = document.querySelectorAll<HTMLElement>(
-  "main :is(p,h1,h2,h3,blockquote,figure,.actions,.evidence a,.insight,.tags,.eyebrow)",
+  "main :is(p,h1,h2,h3,blockquote,figure,.actions,.evidence a,.insight,.tags,.eyebrow,.tools,.capability a)",
 );
 const blocks = Array.from(
   document.querySelectorAll<HTMLElement>("[data-main],.step"),
@@ -59,7 +59,11 @@ function update() {
   pending = false;
   const top = header.offsetHeight;
   const line =
-    top + Math.max(mobile.matches ? 126 : 55, (innerHeight - top) * 0.24);
+    top +
+    Math.max(
+      mobile.matches ? 126 : 55,
+      Math.min(185, (innerHeight - top) * 0.24),
+    );
   const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
   let section = "inicio";
   active = "inicio";
@@ -73,7 +77,11 @@ function update() {
   if (bottom) section = active = "contacto";
   mark(
     links,
-    ["facturas", "devoluciones"].includes(section) ? "proyectos" : section,
+    ["facturas", "devoluciones"].includes(section)
+      ? "proyectos"
+      : section === "tecnologia"
+        ? "sobre-mi"
+        : section,
   );
   for (const track of journeys) {
     const current =
@@ -136,6 +144,8 @@ locale.addEventListener("click", (e) => {
     nearest = Infinity;
   if (!atStart && scrollY > 2 && active !== "contacto") {
     readingElements.forEach((el, i) => {
+      // The sticky column stays in view while the reader moves down the text.
+      if (!mobile.matches && el.closest(".about > div:first-child")) return;
       const r = el.getBoundingClientRect();
       const distance = Math.max(r.top - line, line - r.bottom, 0);
       if (r.height && distance < nearest) {

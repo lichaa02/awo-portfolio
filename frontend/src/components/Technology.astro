@@ -1,0 +1,80 @@
+---
+import { content, type Language } from "../i18n/content";
+import {
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  Workflow,
+  Cable,
+  CloudCog,
+  BrainCircuit,
+  PanelsTopLeft,
+} from "lucide-react";
+import "../styles/technology.css";
+interface Props {
+  lang: Language;
+}
+const c = content[Astro.props.lang];
+const groups = [
+  { Icon: ChartNoAxesCombined, tools: ["Google Sheets", "SQL"] },
+  { Icon: Workflow, tools: ["Python", "JavaScript", "Google Apps Script"] },
+  { Icon: Cable, tools: ["REST APIs", "JSON", "ERP"] },
+  { Icon: CloudCog, tools: ["Google Cloud", "Cloud Run", "Docker"] },
+  { Icon: BrainCircuit, tools: ["Codex", "ChatGPT"] },
+  { Icon: PanelsTopLeft, tools: ["Flask", "HTML", "CSS", "JavaScript"] },
+];
+const logos: Record<string, string> = {
+  Python: "python.png",
+  JavaScript: "js.svg",
+  HTML: "html.svg",
+  CSS: "css.svg",
+  Flask: "flask.svg",
+};
+---
+
+<section id="tecnologia" data-main tabindex="-1" aria-labelledby="tech-title">
+  <div class="wrap">
+    <div class="tech-lead">
+      <h2 id="tech-title">{c.tech[0]}</h2>
+      <p>{c.tech[1]}</p>
+    </div>
+    <div class="capabilities">
+      {c.capabilities.map((item, i) => {
+        const { Icon, tools } = groups[i];
+        return (
+          <article class="capability">
+            <div class="category" aria-hidden="true">
+              <Icon size={28} strokeWidth={1.65} />
+              <span>0{i + 1}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <ul class="tools">
+              {tools.map((tool) => (
+                <li>
+                  {logos[tool] && (
+                    <img
+                      src={
+                        import.meta.env.BASE_URL + "technology/" + logos[tool]
+                      }
+                      height="22"
+                      width="22"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                  {tool}
+                </li>
+              ))}
+            </ul>
+            {"target" in item && (
+              <a class="link" href={"#" + item.target}>
+                {item.link} <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

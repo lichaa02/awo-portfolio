@@ -1,5 +1,6 @@
 export const diagrams = {
   es: {
+    labels: ["Datos ilustrativos", "Cumple el mínimo", "Por debajo del mínimo"],
     note: "Ejemplo ilustrativo · Datos ficticios",
     price: "Precio de catálogo",
     cost: "Costo del ERP",
@@ -49,6 +50,11 @@ export const diagrams = {
     reason: "Si la reparación resulta conveniente",
   },
   en: {
+    labels: [
+      "Illustrative data",
+      "Meets minimum margin",
+      "Below minimum margin",
+    ],
     note: "Illustration · Fictional data",
     price: "Catalog price",
     cost: "ERP cost",

@@ -1,21 +1,12 @@
 ---
 import { content, phases, type Language } from "../i18n/content";
-import Visual from "./Visual.astro";
-import {
-  ArrowDown,
-  Database,
-  Store,
-  Table2,
-  CheckCheck,
-  ArrowDownRight,
-} from "lucide-react";
-import { diagrams } from "../i18n/diagrams";
+import PricingGraphic from "./PricingGraphic.astro";
+import { ArrowDownRight } from "lucide-react";
 interface Props {
   lang: Language;
 }
 const { lang } = Astro.props;
 const c = content[lang];
-const t = diagrams[lang];
 ---
 
 <section id="metodo" class="journey metodo" data-main>
@@ -24,7 +15,6 @@ const t = diagrams[lang];
     <div class="chapter">
       <div class="eyebrow">{c.method[0]}</div>
       <h2>{c.method[1]}</h2>
-      <p>{c.method[2]}</p>
     </div>
     <div class="track">
       <nav class="guide" aria-label={c.nav[1]}>
@@ -41,51 +31,9 @@ const t = diagrams[lang];
         {c.phases.map((phase, i) => (
           <section id={"metodo-" + phases[i]} class="step" tabindex="-1">
             <span class="alias" id={"pricing-" + phases[i]}></span>
-            <div class="eyebrow">{phase.name}</div>
-            <h3>{phase.question}</h3>
-            {phase.body.map((text) => (
-              <p>{text}</p>
-            ))}
-            {i < 3 ? (
-              <Visual lang={lang} kind="pricing" step={i} />
-            ) : (
-              <figure class="visual sync" data-graphic>
-                <div class="sources">
-                  <div>
-                    <Store size={20} />
-                    <span>Mercado Libre</span>
-                    <strong>
-                      {t.price} · {lang === "es" ? "$10.000" : "$10,000"}
-                    </strong>
-                  </div>
-                  <div>
-                    <Database size={20} />
-                    <span>ERP</span>
-                    <strong>
-                      {t.costs[0]} · {lang === "es" ? "$5.800" : "$5,800"}
-                    </strong>
-                  </div>
-                </div>
-                <svg
-                  class="wire"
-                  viewBox="0 0 400 41"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path d="M96 0V10Q96 20 106 20H190Q200 20 200 30V41M304 0V10Q304 20 294 20H210Q200 20 200 30V41" />
-                </svg>
-                <div class="calc">
-                  <Table2 size={20} />
-                  Google Sheets <b>{t.margin} 20% ≥ 15%</b>
-                </div>
-                <ArrowDown className="down" size={20} />
-                <div class="update">
-                  <CheckCheck size={20} />
-                  {t.rows[0]} A · {c.labels[3]}
-                </div>
-                <figcaption>{c.labels[0]}</figcaption>
-              </figure>
-            )}
+            <h3>{phase.name}</h3>
+            <p>{phase.body}</p>
+            <PricingGraphic lang={lang} phase={phases[i]} />
           </section>
         ))}
       </div>
@@ -93,6 +41,11 @@ const t = diagrams[lang];
     <div class="closing">
       <div class="eyebrow">{c.result[0]}</div>
       <p>{c.result[1]}</p>
+      <ul class="tags">
+        {c.pricingTags.map((tag) => (
+          <li>{tag}</li>
+        ))}
+      </ul>
       <div class="actions">
         <strong>{c.result[2]}</strong>
         <a class="btn primary" href="#proyectos">

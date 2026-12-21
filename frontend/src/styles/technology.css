@@ -1,0 +1,167 @@
+#tecnologia {
+  background: linear-gradient(#f6f5fc, #eeedf8);
+  border-top: 1px solid var(--line);
+  padding: 80px 0 94px;
+}
+.tech-lead {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 8%;
+  align-items: start;
+  margin-bottom: 48px;
+}
+.tech-lead h2 {
+  font-size: clamp(32px, 3vw, 45px);
+}
+.tech-lead p {
+  font-size: clamp(17px, 1.32vw, 19px);
+  line-height: 1.78;
+}
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.capability {
+  background: white;
+  border-radius: 18px;
+  padding: clamp(22px, 2vw, 30px);
+  border: 1px solid #deddec;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  gap: 0;
+  transition:
+    border-color 0.22s,
+    box-shadow 0.22s;
+}
+.category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--accent);
+  height: 34px;
+  margin-bottom: 21px;
+}
+.category span {
+  font:
+    700 13px "Manrope Variable",
+    sans-serif;
+  letter-spacing: 0.07em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #686486;
+}
+.category span:before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: #c8c3df;
+}
+.capability h3 {
+  font-size: clamp(21px, 1.65vw, 24px);
+  align-self: start;
+  line-height: 1.22;
+  margin-bottom: 14px;
+}
+.capability p {
+  font-size: 15px;
+  line-height: 1.62;
+  margin-bottom: 20px;
+}
+.tools {
+  display: flex;
+  align-content: start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tools li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 5px 10px;
+  background: #f6f6fb;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 570;
+  color: #363451;
+}
+.tools img {
+  object-fit: contain;
+  height: 20px;
+  width: 20px;
+}
+.capability .link {
+  padding-top: 18px;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  font-size: 14px;
+  gap: 6px;
+}
+.capability .link svg {
+  transition: transform 0.22s;
+}
+.capability .link:hover svg,
+.capability .link:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+.capability:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #623ddb19;
+}
+@media (hover: hover) {
+  .capability:has(a):hover {
+    border-color: #8165e8;
+    box-shadow: 0 9px 24px #44379b0d;
+  }
+}
+@supports not (grid-template-rows: subgrid) {
+  .capability {
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .tools {
+    flex: 1;
+  }
+}
+@media (max-width: 1060px) {
+  .capabilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  #tecnologia {
+    padding: 60px 0;
+  }
+  .tech-lead {
+    display: block;
+    margin-bottom: 32px;
+  }
+  .tech-lead p {
+    font-size: 16px;
+    line-height: 1.72;
+    margin-top: 22px;
+  }
+  .capabilities {
+    gap: 15px;
+  }
+}
+@media (max-width: 680px) {
+  .capabilities {
+    grid-template-columns: 1fr;
+  }
+  .capability {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .category {
+    margin-bottom: 16px;
+  }
+  .capability .link {
+    min-height: 46px;
+  }
+}

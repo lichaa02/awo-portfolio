@@ -1,5 +1,5 @@
 ---
-import { content } from "../i18n/content";
+import "../styles/graphics.css";
 import { diagrams } from "../i18n/diagrams";
 import type { Language } from "../i18n/content";
 import {
@@ -29,7 +29,7 @@ interface Props {
 }
 const { lang, kind, step } = Astro.props;
 const t = diagrams[lang];
-const labels = content[lang].labels;
+const labels = t.labels;
 const k = kind + step;
 const flow = (
   { metodo0: 0, metodo3: 2, facturas3: 3, facturas0: 4, pricing3: 5 } as Record<

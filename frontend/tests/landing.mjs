@@ -16,6 +16,7 @@ for (const lang of ["es", "en"]) {
       "proyectos",
       "lab",
       "sobre-mi",
+      "tecnologia",
       "contacto",
     ])
       assert.ok(ids.includes(id), id);
@@ -37,9 +38,47 @@ for (const lang of ["es", "en"]) {
         assert.ok(html.includes('id="' + target + '"'), target);
         assert.equal(html.includes('href="#' + target + '"'), id === "metodo");
       }
-      assert.equal(html.split('href="#metodo-' + phase + '"').length - 1, 1);
+      assert.equal(
+        html.split('href="#metodo-' + phase + '"').length - 1,
+        ["analisis", "implementacion"].includes(phase) ? 2 : 1,
+      );
     }
   });
+  test(
+    lang + " has executive graphics, six categories and five supported links",
+    () => {
+      assert.equal(html.match(/<figure\b[^>]*data-graphic/g)?.length, 4);
+      assert.ok(html.includes('aria-label="' + data.visual.comparison + '"'));
+      assert.doesNotMatch(
+        html.split("<main>")[1].split("</main>")[0],
+        /<table|\$10[,.]000|15%|20% ≥/,
+      );
+      const cards = [
+        ...html.matchAll(
+          /<article class="capability"[^>]*>([\s\S]*?)<\/article>/g,
+        ),
+      ].map((m) => m[1]);
+      assert.equal(cards.length, 6);
+      assert.deepEqual(
+        cards.map((card) => card.match(/href="#([^"]+)"/)?.[1]),
+        [
+          "metodo-analisis",
+          "metodo-implementacion",
+          "facturas",
+          "facturas",
+          undefined,
+          "facturas",
+        ],
+      );
+      assert.doesNotMatch(cards[4], /<a |<button/);
+      const logos = [...html.matchAll(/src="[^"]*\/technology\/([^"]+)"/g)];
+      assert.equal(logos.length, 6);
+      assert.equal(new Set(logos.map((match) => match[1])).size, 5);
+      for (const [, file] of logos) {
+        assert.ok(readFileSync("dist/technology/" + file).length > 0);
+      }
+    },
+  );
   test(lang + " includes full narrative paragraphs", () => {
     const body = html
       .replace(/<[^>]+>/g, " ")
@@ -55,16 +94,22 @@ for (const lang of ["es", "en"]) {
       ...data.contact,
       ...data.lab,
       ...data.result,
-      ...data.labels,
-      ...data.states,
+      ...data.pricingTags,
+      ...data.capabilities.flatMap((x) => [
+        x.title,
+        x.body,
+        ...(x.link ? [x.link] : []),
+      ]),
+      ...Object.entries(data.visual)
+        .filter(([k]) => k !== "comparison")
+        .map(([, v]) => v),
       ...data.evidence.flatMap((x) => [x.value, x.label, x.detail]),
-      ...data.phases.flatMap((x) => [x.name, x.question, ...x.body]),
+      ...data.phases.flatMap((x) => [x.name, x.body]),
       ...data.cases.flatMap((x) => [
         ...x.context.split(" · "),
         x.title,
         x.challenge,
         x.solution,
-        x.outcome,
         x.indicator,
         ...x.tags,
       ]),

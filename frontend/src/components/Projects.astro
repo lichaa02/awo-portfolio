@@ -1,6 +1,6 @@
 ---
 import { content, phases, type Language } from "../i18n/content";
-import { ArrowUpRight, ArrowRight, Package, Box, Database } from "lucide-react";
+import { ArrowUpRight, FileCheck2, UsersRound } from "lucide-react";
 interface Props {
   lang: Language;
 }
@@ -11,13 +11,11 @@ const c = content[Astro.props.lang];
   <div class="eyebrow">{c.projects[0]}</div>
   <div class="split">
     <h2>{c.projects[1]}</h2>
-    <div>
-      <p>{c.projects[2]}</p>
-      <a href="#pricing" class="link">
-        {c.projects[3]}
-        <ArrowUpRight size={17} />
-      </a>
-    </div>
+
+    <a href="#pricing" class="link">
+      {c.projects[2]}
+      <ArrowUpRight size={17} />
+    </a>
   </div>
   {c.cases.map((item, i) => (
     <article class="brief" id={item.id} data-main tabindex="-1">
@@ -32,31 +30,14 @@ const c = content[Astro.props.lang];
       <div class="summary">
         <p class="challenge">{item.challenge}</p>
         <p>{item.solution}</p>
-        <p>{item.outcome}</p>
-        {i === 0 ? (
-          <div class="insight">
-            <strong>{item.indicator}</strong>
-            <div class="units">
-              <Package size={18} />
-              {c.labels[4]}
-              <ArrowRight size={15} />
-              <Box size={18} />
-              {c.labels[5]}
-              <span>↔</span>
-              <Database size={17} />
-              ERP
-            </div>
-          </div>
-        ) : (
-          <div class="insight">
-            <strong>{item.indicator}</strong>
-            <div class="states">
-              {c.states.map((x) => (
-                <span>{x}</span>
-              ))}
-            </div>
-          </div>
-        )}
+        <div class="insight">
+          {i === 0 ? (
+            <FileCheck2 size={21} aria-hidden="true" />
+          ) : (
+            <UsersRound size={21} aria-hidden="true" />
+          )}
+          <strong>{item.indicator}</strong>
+        </div>
         <ul class="tags">
           {item.tags.map((tag) => (
             <li>{tag}</li>

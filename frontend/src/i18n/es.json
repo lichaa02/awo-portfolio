@@ -27,46 +27,31 @@
     }
   ],
   "method": [
-    "CASO EN PROFUNDIDAD / PRICING Y RENTABILIDAD EN MERCADO LIBRE",
-    "¿Hasta dónde podíamos bajar el precio sin perder el margen mínimo?",
-    "Antes de elegir una herramienta, quiero entender qué decisión tiene que tomar la persona que va a usarla. En Mercado Libre, esa decisión era si nos convenía igualar el precio necesario para ganar en catálogo."
+    "PRICING Y RENTABILIDAD EN MERCADO LIBRE",
+    "¿Hasta dónde podíamos bajar el precio sin perder el margen mínimo?"
   ],
   "guide": ["01 Comprender", "02 Analizar", "03 Diseñar", "04 Implementar"],
   "phases": [
     {
       "name": "01 Conocimiento de negocio",
-      "question": "¿Cómo se tomaba esa decisión?",
-      "body": [
-        "Empiezo por acompañar a quien hace el trabajo. En este caso, yo mismo comparaba nuestras publicaciones con otras ofertas del mismo producto. El precio para competir estaba a la vista. Saber cuánto nos quedaría de cada venta llevaba bastante más trabajo.",
-        "Con más de 8.000 publicaciones, revisar una por una era inviable. La herramienta tenía que evaluar las ofertas en conjunto y respetar las condiciones de cada publicación."
-      ]
+      "body": "Gestionaba un catálogo de más de 8.000 publicaciones en Mercado Libre. Los precios cambiaban constantemente y revisar cada oferta a mano hacía difícil reaccionar a tiempo."
     },
     {
       "name": "02 Capacidad analítica",
-      "question": "¿Qué podía cambiar el resultado?",
-      "body": [
-        "Para entender qué hacía rentable una oferta, desglosé los costos de cada venta. Al costo del producto le sumé las comisiones, los cargos fijos, el envío y los impuestos. Dos publicaciones al mismo precio podían dejarnos márgenes distintos."
-      ]
+      "body": "Dos publicaciones al mismo precio podían dejarnos márgenes muy distintos. Analicé qué condiciones de venta explicaban esa diferencia y cómo afectaban la rentabilidad de cada oferta."
     },
     {
       "name": "03 Diseño de soluciones",
-      "question": "¿Qué regla podía aplicar a miles de publicaciones?",
-      "body": [
-        "Diseñé la planilla para comparar el margen que dejaba el precio de catálogo con el mínimo que habíamos definido. Dejé las condiciones comerciales configurables para poder ajustarlas y ver qué costo hacía que una oferta quedara por debajo del límite."
-      ]
+      "body": "Diseñé un sistema de pricing que evaluaba todo el catálogo con criterios comerciales que el equipo podía ajustar sin modificar el código."
     },
     {
       "name": "04 Implementación tecnológica",
-      "question": "¿Cómo llevé esa regla al trabajo diario?",
-      "body": [
-        "Conecté Google Sheets con las API de Mercado Libre y del ERP. Para cada publicación, el sistema consultaba el precio necesario para ganar en catálogo y el costo actualizado del producto. Calculaba el margen y, si alcanzaba el mínimo, actualizaba el precio automáticamente."
-      ]
+      "body": "Conecté Google Sheets con Mercado Libre y el ERP mediante sus API. Programé ejecuciones en Google Apps Script para que el sistema evaluara las ofertas y actualizara los precios que cumplían las condiciones acordadas, sin intervención de un operador."
     }
   ],
   "projects": [
     "Proyectos seleccionados",
     "Diferentes problemas. Una misma forma de trabajar.",
-    "Estos dos proyectos nacieron de tareas que conocí de cerca. En uno, había que detectar cambios de costo entre facturas de distintos proveedores. En el otro, entender qué pasaba con un producto después de una devolución.",
     "Ver el caso de pricing en cuatro etapas"
   ],
   "cases": [
@@ -74,21 +59,30 @@
       "id": "facturas",
       "context": "01 / ADMINISTRACIÓN Y COMPRAS · PROTOTIPO FUNCIONAL",
       "title": "Procesamiento automático de facturas",
-      "challenge": "El desafío era detectar cambios de costo cuando cada proveedor presentaba los artículos, las cantidades y los importes de forma distinta.",
-      "solution": "Desarrollé una aplicación web que normaliza los datos de cada factura según las reglas del proveedor. Después vincula cada artículo con su equivalente en el ERP, compara los costos y genera un archivo con los cambios propuestos.",
-      "outcome": "El equipo puede ver qué costos variaron, en cuánto y qué diferencias conviene revisar antes de actualizar los precios.",
-      "indicator": "Costo de factura vs. costo en ERP",
-      "tags": ["NORMALIZACIÓN DE DATOS", "INTEGRACIÓN CON ERP", "PYTHON"]
+      "challenge": "El equipo de administración tenía que detectar cambios de costo en facturas que cada proveedor presentaba de forma distinta.",
+      "solution": "Desarrollé una aplicación web en Python con Flask y la desplegué en Google Cloud Run. La aplicación compara los costos facturados con los del ERP y prepara un archivo con las diferencias para que el equipo las valide antes de actualizar precios.",
+      "indicator": "Cambios listos para validar",
+      "tags": [
+        "Python",
+        "Flask",
+        "Google Cloud Run",
+        "JavaScript",
+        "Integración con ERP"
+      ]
     },
     {
       "id": "devoluciones",
       "context": "02 / POSVENTA Y OPERACIONES · HERRAMIENTA INTERNA",
       "title": "Seguimiento de devoluciones",
       "challenge": "Para conocer el estado de una devolución, un operador tenía que consultar por separado a ecommerce, depósito y servicio técnico.",
-      "solution": "Construí un registro compartido en Google Sheets con datos de la venta, la factura y el artículo recuperados del ERP. Cada área actualizaba su parte y podía consultar qué quedaba pendiente y quién debía intervenir.",
-      "outcome": "Si un producto volvía dañado y la plataforma rechazaba nuestro pedido de compensación, el equipo podía seguir evaluando si convenía repararlo y venderlo como outlet.",
-      "indicator": "1 registro compartido por devolución",
-      "tags": ["GOOGLE SHEETS", "LOGÍSTICA INVERSA", "DISEÑO DE PROCESOS"]
+      "solution": "Diseñé un registro compartido en Google Sheets con datos del ERP. Cada área podía ver quién debía intervenir y qué quedaba pendiente, incluso si la plataforma rechazaba una compensación y todavía se podía recuperar el producto.",
+      "indicator": "3 áreas, 1 registro compartido",
+      "tags": [
+        "Google Sheets",
+        "ERP",
+        "Diseño de procesos",
+        "Control de acceso"
+      ]
     }
   ],
   "lab": [
@@ -113,17 +107,62 @@
   "links": ["Saltar al contenido", "Menú"],
   "result": [
     "El resultado",
-    "Podíamos aplicar el mismo criterio comercial a todo el catálogo y entender por qué una oferta en particular quedaba fuera del mínimo.",
-    "2 SISTEMAS CONECTADOS · MERCADO LIBRE Y ERP",
+    "El equipo definía la estrategia de precios y el sistema la aplicaba a escala, sin tener que revisar cada publicación por separado.",
+    "2 SISTEMAS CONECTADOS · EJECUCIÓN AUTOMÁTICA",
     "Ver otros proyectos"
   ],
-  "states": ["Compensación rechazada", "Revisión técnica pendiente"],
-  "labels": [
-    "Datos ilustrativos",
-    "Cumple el mínimo",
-    "Por debajo del mínimo",
-    "Precio actualizado",
-    "Por caja",
-    "Por unidad"
+  "pricingTags": [
+    "Google Sheets",
+    "Google Apps Script",
+    "JavaScript",
+    "REST APIs",
+    "Mercado Libre API"
+  ],
+  "visual": {
+    "scale": "8.000+ publicaciones",
+    "comparison": "Dos ofertas al mismo precio pueden dejar márgenes distintos",
+    "example": "Ejemplo ilustrativo",
+    "update": "Actualizar precio",
+    "keep": "Conservar precio",
+    "scheduled": "Ejecución programada con Apps Script",
+    "done": "Precio actualizado",
+    "margin": "Margen",
+    "price": "Precio"
+  },
+  "capabilities": [
+    {
+      "title": "Datos y análisis",
+      "body": "Organizo datos de distintas fuentes para comparar resultados y detectar diferencias que merecen atención.",
+      "link": "Ver análisis de rentabilidad",
+      "target": "metodo-analisis"
+    },
+    {
+      "title": "Desarrollo y automatización",
+      "body": "Automatizo tareas recurrentes para que el equipo pueda dedicar más tiempo a resolver excepciones.",
+      "link": "Ver automatización de precios",
+      "target": "metodo-implementacion"
+    },
+    {
+      "title": "Integración de sistemas",
+      "body": "Conecto sistemas para que los equipos puedan trabajar con información actualizada sin volver a cargarla.",
+      "link": "Ver integración con el ERP",
+      "target": "facturas"
+    },
+    {
+      "title": "Infraestructura en la nube",
+      "body": "Despliego aplicaciones internas en la nube para que los equipos puedan acceder a ellas desde el navegador.",
+      "link": "Ver aplicación de facturas",
+      "target": "facturas"
+    },
+    {
+      "title": "Desarrollo asistido por IA",
+      "body": "Uso IA para explorar alternativas, desarrollar prototipos y diagnosticar errores. Defino los requisitos y compruebo los resultados."
+    },
+    {
+      "title": "Desarrollo web",
+      "body": "Diseño interfaces que ayudan a revisar información y decidir qué cambios aplicar.",
+      "link": "Ver revisión de facturas",
+      "target": "facturas"
+    }
   ]
 }

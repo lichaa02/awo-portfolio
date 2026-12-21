@@ -1,6 +1,7 @@
 ---
 import Site from "../../layouts/Site.astro";
 import Journey from "../../components/Journey.astro";
+import Technology from "../../components/Technology.astro";
 import Projects from "../../components/Projects.astro";
 import { languages, content } from "../../i18n/content";
 import {
@@ -82,10 +83,9 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
       {c.about
         .slice(1)
         .map((s, i) => (i === 2 ? <blockquote>{s}</blockquote> : <p>{s}</p>))}
-      <h3>{c.tech[0]}</h3>
-      <p>{c.tech[1]}</p>
     </div>
   </section>
+  <Technology lang={lang} />
   <section id="contacto" data-main>
     <div class="wrap">
       <div class="eyebrow">{c.nav[4]}</div>

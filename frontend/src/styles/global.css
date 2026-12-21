@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource-variable/manrope/index.css";
-@import "./graphics.css";
+
 :root {
   --accent: #613ddb;
   --ink: #17182c;
@@ -54,7 +54,6 @@ h2,
 h3,
 .logo,
 blockquote,
-.chapter > p,
 .closing > p {
   font-family: "Manrope Variable", sans-serif;
   font-weight: 800;
@@ -367,15 +366,6 @@ a:hover .link svg,
   margin-bottom: 64px;
   max-width: 930px;
 }
-.chapter > p {
-  margin-top: 24px;
-  font:
-    450 clamp(17px, 1.4vw, 20px)/1.7 "Inter Variable",
-    sans-serif;
-  max-width: 75ch;
-  letter-spacing: normal;
-  text-wrap: pretty;
-}
 .track,
 .about,
 .split {
@@ -451,12 +441,6 @@ a:hover .link svg,
   border: 0;
   scroll-margin-top: calc(var(--head) + 44px);
 }
-.step .eyebrow {
-  line-height: 1.5;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
-}
 .step p,
 .about p,
 .split p,
@@ -465,7 +449,9 @@ a:hover .link svg,
   line-height: 1.78;
 }
 .step h3 {
-  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: clamp(21px, 1.85vw, 27px);
+  margin-bottom: 15px;
 }
 .closing {
   border-top: 1px solid var(--light);
@@ -492,10 +478,13 @@ a:hover .link svg,
   background: linear-gradient(#faf9ff, white 460px);
 }
 .split {
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
+  grid-template-columns: 1fr auto;
+  align-items: end;
   gap: 7%;
   margin-bottom: 56px;
+}
+.split h2 {
+  max-width: 22ch;
 }
 .split .link {
   margin-top: 18px;
@@ -544,7 +533,7 @@ a:hover .link svg,
   margin-top: 26px;
   display: flex;
   align-items: center;
-  gap: 14px 28px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .insight strong {
@@ -553,49 +542,25 @@ a:hover .link svg,
     800 18px/1.4 "Manrope Variable",
     sans-serif;
 }
-.units,
-.states,
-.states span,
+
+.insight svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
 .tags {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-wrap: wrap;
-}
-.units,
-.states {
-  font-size: 13px;
-  color: var(--text);
-  font-weight: 540;
-}
-.units svg {
-  color: var(--accent);
-  flex: none;
-}
-.states {
-  gap: 16px;
-}
-.states span:before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #b64857;
-}
-.states span + span:before {
-  background: #db8923;
-}
-.tags {
-  margin-top: 24px;
+  gap: 8px;
+  margin-top: 22px;
 }
 .tags li {
-  font-size: 11px;
-  font-weight: 620;
-  letter-spacing: 0.045em;
-  padding: 6px 10px;
-  background: #f4f4f9;
+  font-size: 13px;
+  font-weight: 570;
+  padding: 5px 10px;
+  background: #f4f3fa;
   border-radius: 6px;
-  color: #50576d;
+  color: #494768;
 }
 .lab {
   background: var(--tint);
@@ -627,8 +592,7 @@ a:hover .link svg,
 .about h2 {
   font-size: clamp(32px, 3vw, 45px);
 }
-.about p + p,
-.about h3 + p {
+.about p + p {
   margin-top: 18px;
 }
 blockquote {
@@ -636,13 +600,8 @@ blockquote {
   line-height: 1.4;
   color: var(--accent);
   letter-spacing: -0.03em;
-  margin: 32px 0;
+  margin: 32px 0 0;
   font-weight: 680;
-}
-.about h3 {
-  border-top: 1px solid var(--line);
-  padding-top: 35px;
-  margin-top: 42px;
 }
 #contacto {
   background: #211b40;
@@ -806,9 +765,7 @@ blockquote {
   .split {
     margin-bottom: 35px;
   }
-  .states {
-    gap: 8px 15px;
-  }
+
   .evidence strong {
     font-size: clamp(33px, 8.2vw, 44px);
   }
@@ -819,7 +776,7 @@ blockquote {
     font-size: 13px;
   }
   .tags li {
-    font-size: 10px;
+    font-size: 12px;
   }
   .evidence svg {
     width: 16px;
@@ -881,9 +838,6 @@ blockquote {
   .step:first-child {
     padding: 32px 0 42px;
     scroll-margin-top: calc(var(--head) + 98px);
-  }
-  .step .eyebrow {
-    font-size: 12px;
   }
   .step p,
   .about p,
@@ -956,9 +910,6 @@ blockquote {
 @media (max-width: 800px) {
   .guide {
     padding-inline: 5px;
-  }
-  .step .link {
-    scroll-margin-top: calc(var(--head) + 115px);
   }
 }
 @media (max-width: 370px) {

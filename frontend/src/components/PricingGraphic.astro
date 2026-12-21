@@ -1,0 +1,103 @@
+---
+import { content, type Language } from "../i18n/content";
+import {
+  SlidersHorizontal,
+  RefreshCw,
+  Equal,
+  Clock3,
+  Check,
+  ArrowDown,
+} from "lucide-react";
+import "../styles/pricing.css";
+interface Props {
+  lang: Language;
+  phase: string;
+}
+const { lang, phase } = Astro.props;
+const t = content[lang].visual;
+const [quantity, unit] = t.scale.split(" ");
+---
+
+<figure class:list={["pricing-art", phase]} data-graphic>
+  {phase === "negocio" && (
+    <>
+      <div class="catalog" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, i) => (
+          <div style={"--row:" + i}>
+            {Array.from({ length: 9 }, (_, j) => (
+              <span
+                class:list={{
+                  bright: (i * 3 + j * 7) % 11 < 2,
+                  mid: (i + j * 7) % 4 === 1,
+                }}
+              ></span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <figcaption>
+        <strong>{quantity}</strong> {unit}
+      </figcaption>
+    </>
+  )}
+  {phase === "analisis" && (
+    <>
+      <div class="profit" role="img" aria-label={t.comparison}>
+        <div class="legend">
+          <span>{t.price}</span>
+          <span>{t.margin}</span>
+        </div>
+        {["A", "B"].map((k) => (
+          <div class="offer">
+            <b>{k}</b>
+            <span>
+              <i></i>
+            </span>
+          </div>
+        ))}
+      </div>
+      <figcaption>{t.example}</figcaption>
+    </>
+  )}
+  {phase === "diseno" && (
+    <div class="branching">
+      <div class="hub" aria-hidden="true">
+        <SlidersHorizontal size={30} />
+      </div>
+      <svg viewBox="0 0 170 120" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M0 60H60C102 60 70 18 114 18H170" />
+        <path pathLength="1" d="M0 60H60C102 60 70 102 114 102H170" />
+      </svg>
+      <div class="options">
+        <div>
+          <RefreshCw size={19} aria-hidden="true" />
+          {t.update}
+        </div>
+        <div>
+          <Equal size={19} aria-hidden="true" />
+          {t.keep}
+        </div>
+      </div>
+    </div>
+  )}
+  {phase === "implementacion" && (
+    <>
+      <div class="schedule">
+        <Clock3 size={18} aria-hidden="true" />
+        {t.scheduled}
+      </div>
+      <div class="network">
+        <span>Mercado Libre</span>
+        <i></i>
+        <strong>Google Sheets</strong>
+        <i></i>
+        <span>ERP</span>
+      </div>
+      <ArrowDown className="sync-arrow" size={20} aria-hidden="true" />
+      <div class="complete">
+        <Check size={19} aria-hidden="true" />
+        {t.done}
+      </div>
+    </>
+  )}
+</figure>
