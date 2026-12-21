@@ -15,7 +15,7 @@ interface Props {
 }
 const c = content[Astro.props.lang];
 const groups = [
-  { Icon: ChartNoAxesCombined, tools: ["Google Sheets", "SQL"] },
+  { Icon: ChartNoAxesCombined, tools: ["Google Sheets", "SQL", "Power BI"] },
   { Icon: Workflow, tools: ["Python", "JavaScript", "Google Apps Script"] },
   { Icon: Cable, tools: ["REST APIs", "JSON", "ERP"] },
   { Icon: CloudCog, tools: ["Google Cloud", "Cloud Run", "Docker"] },
@@ -23,6 +23,7 @@ const groups = [
   { Icon: PanelsTopLeft, tools: ["Flask", "HTML", "CSS", "JavaScript"] },
 ];
 const logos: Record<string, string> = {
+  "Power BI": "power-bi.svg",
   Python: "python.png",
   JavaScript: "js.svg",
   HTML: "html.svg",

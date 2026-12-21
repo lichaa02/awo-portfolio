@@ -29,7 +29,9 @@ const c = content[Astro.props.lang];
       </div>
       <div class="summary">
         <p class="challenge">{item.challenge}</p>
-        <p>{item.solution}</p>
+        {item.solution.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
         <div class="insight">
           {i === 0 ? (
             <FileCheck2 size={21} aria-hidden="true" />

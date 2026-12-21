@@ -32,7 +32,9 @@ const c = content[lang];
           <section id={"metodo-" + phases[i]} class="step" tabindex="-1">
             <span class="alias" id={"pricing-" + phases[i]}></span>
             <h3>{phase.name}</h3>
-            <p>{phase.body}</p>
+            {phase.body.split("\n\n").map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
             <PricingGraphic lang={lang} phase={phases[i]} />
           </section>
         ))}

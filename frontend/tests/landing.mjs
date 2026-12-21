@@ -72,13 +72,59 @@ for (const lang of ["es", "en"]) {
       );
       assert.doesNotMatch(cards[4], /<a |<button/);
       const logos = [...html.matchAll(/src="[^"]*\/technology\/([^"]+)"/g)];
-      assert.equal(logos.length, 6);
-      assert.equal(new Set(logos.map((match) => match[1])).size, 5);
+      assert.equal(logos.length, 7);
+      assert.equal(new Set(logos.map((match) => match[1])).size, 6);
       for (const [, file] of logos) {
         assert.ok(readFileSync("dist/technology/" + file).length > 0);
       }
     },
   );
+  test(lang + " separates project tools from functional copy", () => {
+    const pillLists = [
+      ...html.matchAll(/<ul class="tags">([\s\S]*?)<\/ul>/g),
+    ].map(([, list]) => {
+      assert.doesNotMatch(list, /<a |<button|tabindex/);
+      return [...list.matchAll(/<li>([^<]+)<\/li>/g)].map((m) => m[1].trim());
+    });
+    assert.deepEqual(pillLists, [
+      [
+        "Google Sheets",
+        "Google Apps Script",
+        "JavaScript",
+        "REST APIs",
+        "Mercado Libre API",
+        "ERP",
+      ],
+      [
+        "Python",
+        "Flask",
+        "Google Cloud",
+        "Cloud Run",
+        "JavaScript",
+        "Docker",
+        "ERP",
+      ],
+      ["Google Sheets", "ERP", "Workflow Design", "Access Control"],
+    ]);
+    const copy = [
+      data.phases[3].body,
+      ...data.cases.flatMap((c) => [c.challenge, ...c.solution]),
+      html.split('id="metodo-implementacion"')[1].split("</section>")[0],
+    ].join(" ");
+    assert.doesNotMatch(
+      copy,
+      /Google Sheets|Apps Script|Python|Flask|Cloud Run|Docker|\bERP\b|Power BI|JavaScript|\bAPIs?\b/,
+    );
+    const tools = html.split('<ul class="tools">')[1].split("</ul>")[0];
+    assert.equal(
+      tools
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim(),
+      "Google Sheets SQL Power BI",
+    );
+    assert.match(tools, /<img [^>]*power-bi\.svg[^>]*alt=""/);
+  });
   test(lang + " includes full narrative paragraphs", () => {
     const body = html
       .replace(/<[^>]+>/g, " ")
@@ -104,12 +150,12 @@ for (const lang of ["es", "en"]) {
         .filter(([k]) => k !== "comparison")
         .map(([, v]) => v),
       ...data.evidence.flatMap((x) => [x.value, x.label, x.detail]),
-      ...data.phases.flatMap((x) => [x.name, x.body]),
+      ...data.phases.flatMap((x) => [x.name, ...x.body.split("\n\n")]),
       ...data.cases.flatMap((x) => [
         ...x.context.split(" · "),
         x.title,
         x.challenge,
-        x.solution,
+        ...x.solution,
         x.indicator,
         ...x.tags,
       ]),

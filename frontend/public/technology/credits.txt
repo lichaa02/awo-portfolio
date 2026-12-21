@@ -15,3 +15,6 @@ https://creativecommons.org/licenses/by/3.0/
 
 CSS logo — CSS Next Community Group, CC0
 https://github.com/CSS-Next/logo.css
+
+Power BI — Microsoft Fabric product icons, v6.1.0, power_bi_20_color.svg, unmodified
+https://learn.microsoft.com/en-us/fabric/get-started/icons

@@ -18,7 +18,16 @@ const t = content[lang].visual;
 const [quantity, unit] = t.scale.split(" ");
 ---
 
-<figure class:list={["pricing-art", phase]} data-graphic>
+<figure
+  class:list={["pricing-art", phase]}
+  data-graphic
+  role={phase === "implementacion" ? "img" : undefined}
+  aria-label={
+    phase === "implementacion"
+      ? `${t.scheduled}. ${t.offers}, ${t.costs} → ${t.evaluation} → ${t.done}`
+      : undefined
+  }
+>
   {phase === "negocio" && (
     <>
       <div class="catalog" aria-hidden="true">
@@ -87,11 +96,11 @@ const [quantity, unit] = t.scale.split(" ");
         {t.scheduled}
       </div>
       <div class="network">
-        <span>Mercado Libre</span>
+        <span>{t.offers}</span>
         <i></i>
-        <strong>Google Sheets</strong>
+        <strong>{t.evaluation}</strong>
         <i></i>
-        <span>ERP</span>
+        <span>{t.costs}</span>
       </div>
       <ArrowDown className="sync-arrow" size={20} aria-hidden="true" />
       <div class="complete">

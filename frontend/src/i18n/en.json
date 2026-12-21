@@ -46,7 +46,7 @@
     },
     {
       "name": "04 Implementation",
-      "body": "I connected Google Sheets to Mercado Libre and our ERP through their APIs. I scheduled automated runs in Google Apps Script to evaluate offers and update eligible prices without manual intervention."
+      "body": "I designed a pricing system that compared our Mercado Libre listings with competing offers. The goal was to secure the featured position in the catalog while meeting the commercial requirements and minimum margin for each listing.\n\nThe system ran on a schedule, evaluating offers and automatically adjusting eligible prices without manual intervention."
     }
   ],
   "projects": [
@@ -59,25 +59,33 @@
       "id": "facturas",
       "context": "01 / ADMINISTRATION AND PURCHASING · FUNCTIONAL PROTOTYPE",
       "title": "Automated supplier invoice processing",
-      "challenge": "The administrative team needed to identify cost changes across invoices that varied in format from one supplier to the next.",
-      "solution": "I built a web app in Python using Flask and deployed it on Google Cloud Run. It compares invoiced costs with ERP records and generates a file of discrepancies for the team to review before updating prices.",
+      "challenge": "Reduce the administrative workload and improve cost control for a team that reviewed invoices from multiple suppliers by hand.",
+      "solution": [
+        "I built a web app that automatically processes supplier invoices in different formats and identifies differences between invoiced costs and those recorded in the company’s management system.",
+        "The app brings proposed updates together in one place so the administrative team can focus on reviewing changes and resolving exceptions."
+      ],
       "indicator": "Changes ready for review",
       "tags": [
         "Python",
         "Flask",
-        "Google Cloud Run",
+        "Google Cloud",
+        "Cloud Run",
         "JavaScript",
-        "ERP integration"
+        "Docker",
+        "ERP"
       ]
     },
     {
       "id": "devoluciones",
       "context": "02 / AFTER-SALES OPERATIONS · INTERNAL TOOL",
       "title": "Returns tracking",
-      "challenge": "To check the status of a return, the person coordinating it had to contact the ecommerce, warehouse and repair teams separately.",
-      "solution": "I built a shared record in Google Sheets using ERP data. Each team could see who needed to act next and what was still pending, even when the marketplace denied compensation and the item could still be recovered.",
+      "challenge": "Coordinate returns across three teams that worked independently, with information scattered across departments and limited visibility into the status of each return.",
+      "solution": [
+        "I designed and implemented a reverse logistics system that brought the ecommerce, warehouse and repair teams into a shared workspace with clearly defined responsibilities and permissions for each team.",
+        "The system let teams track each return, manage claims and assess options for recovering value from returned products."
+      ],
       "indicator": "3 teams, 1 shared record",
-      "tags": ["Google Sheets", "ERP", "Workflow design", "Access control"]
+      "tags": ["Google Sheets", "ERP", "Workflow Design", "Access Control"]
     }
   ],
   "lab": [
@@ -111,7 +119,8 @@
     "Google Apps Script",
     "JavaScript",
     "REST APIs",
-    "Mercado Libre API"
+    "Mercado Libre API",
+    "ERP"
   ],
   "visual": {
     "scale": "8,000+ listings",
@@ -119,10 +128,13 @@
     "example": "Illustrative example",
     "update": "Update price",
     "keep": "Keep current price",
-    "scheduled": "Scheduled with Apps Script",
+    "scheduled": "Automated pricing",
     "done": "Price updated",
     "margin": "Margin",
-    "price": "Price"
+    "price": "Price",
+    "offers": "Catalog offers",
+    "costs": "Costs",
+    "evaluation": "Offer evaluation"
   },
   "capabilities": [
     {

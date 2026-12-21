@@ -548,19 +548,21 @@ a:hover .link svg,
   flex-shrink: 0;
 }
 .tags {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 22px;
+  margin-top: 14px;
+  font-size: 0;
+  text-wrap: balance;
 }
 .tags li {
+  display: inline-block;
+  vertical-align: top;
+  margin: 8px 8px 0 0;
   font-size: 13px;
-  font-weight: 570;
-  padding: 5px 10px;
-  background: #f4f3fa;
-  border-radius: 6px;
-  color: #494768;
+  font-weight: 600;
+  padding: 6px 12px;
+  background: var(--accent);
+  border-radius: 999px;
+  color: #fff;
+  white-space: nowrap;
 }
 .lab {
   background: var(--tint);

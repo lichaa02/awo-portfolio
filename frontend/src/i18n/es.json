@@ -46,7 +46,7 @@
     },
     {
       "name": "04 Implementación tecnológica",
-      "body": "Conecté Google Sheets con Mercado Libre y el ERP mediante sus API. Programé ejecuciones en Google Apps Script para que el sistema evaluara las ofertas y actualizara los precios que cumplían las condiciones acordadas, sin intervención de un operador."
+      "body": "Diseñé un sistema de pricing que comparaba nuestras publicaciones con las ofertas de la competencia en Mercado Libre. Su objetivo era alcanzar la posición destacada en catálogo sin comprometer las condiciones comerciales ni el margen mínimo de cada publicación.\n\nEn ejecuciones programadas, el sistema evaluaba las ofertas y ajustaba automáticamente los precios que cumplían esos requisitos, sin intervención de un operador."
     }
   ],
   "projects": [
@@ -59,30 +59,33 @@
       "id": "facturas",
       "context": "01 / ADMINISTRACIÓN Y COMPRAS · PROTOTIPO FUNCIONAL",
       "title": "Procesamiento automático de facturas",
-      "challenge": "El equipo de administración tenía que detectar cambios de costo en facturas que cada proveedor presentaba de forma distinta.",
-      "solution": "Desarrollé una aplicación web en Python con Flask y la desplegué en Google Cloud Run. La aplicación compara los costos facturados con los del ERP y prepara un archivo con las diferencias para que el equipo las valide antes de actualizar precios.",
+      "challenge": "Reducir la carga administrativa y mejorar el control de costos frente a un proceso manual de revisión de facturas de múltiples proveedores.",
+      "solution": [
+        "Desarrollé una aplicación web capaz de procesar automáticamente facturas de distintos proveedores, interpretar sus diferentes formatos e identificar variaciones de costos respecto del sistema de gestión de la empresa.",
+        "La herramienta centraliza las propuestas de actualización y permite al equipo administrativo concentrarse en la validación de cambios y la resolución de excepciones."
+      ],
       "indicator": "Cambios listos para validar",
       "tags": [
         "Python",
         "Flask",
-        "Google Cloud Run",
+        "Google Cloud",
+        "Cloud Run",
         "JavaScript",
-        "Integración con ERP"
+        "Docker",
+        "ERP"
       ]
     },
     {
       "id": "devoluciones",
       "context": "02 / POSVENTA Y OPERACIONES · HERRAMIENTA INTERNA",
       "title": "Seguimiento de devoluciones",
-      "challenge": "Para conocer el estado de una devolución, un operador tenía que consultar por separado a ecommerce, depósito y servicio técnico.",
-      "solution": "Diseñé un registro compartido en Google Sheets con datos del ERP. Cada área podía ver quién debía intervenir y qué quedaba pendiente, incluso si la plataforma rechazaba una compensación y todavía se podía recuperar el producto.",
+      "challenge": "Coordinar la gestión de devoluciones entre tres áreas que trabajaban de manera independiente, con información fragmentada y dificultades para conocer el estado de cada operación.",
+      "solution": [
+        "Diseñé e implementé un sistema de gestión de logística inversa que integraba ecommerce, depósito y servicio técnico en un entorno de trabajo compartido, con responsabilidades y permisos específicos para cada área.",
+        "La herramienta permitía mantener la trazabilidad de cada devolución, gestionar reclamos y evaluar alternativas de recuperación económica de los productos."
+      ],
       "indicator": "3 áreas, 1 registro compartido",
-      "tags": [
-        "Google Sheets",
-        "ERP",
-        "Diseño de procesos",
-        "Control de acceso"
-      ]
+      "tags": ["Google Sheets", "ERP", "Workflow Design", "Access Control"]
     }
   ],
   "lab": [
@@ -116,7 +119,8 @@
     "Google Apps Script",
     "JavaScript",
     "REST APIs",
-    "Mercado Libre API"
+    "Mercado Libre API",
+    "ERP"
   ],
   "visual": {
     "scale": "8.000+ publicaciones",
@@ -124,10 +128,13 @@
     "example": "Ejemplo ilustrativo",
     "update": "Actualizar precio",
     "keep": "Conservar precio",
-    "scheduled": "Ejecución programada con Apps Script",
+    "scheduled": "Gestión autónoma de precios",
     "done": "Precio actualizado",
     "margin": "Margen",
-    "price": "Precio"
+    "price": "Precio",
+    "offers": "Ofertas del catálogo",
+    "costs": "Costos",
+    "evaluation": "Evaluación comercial"
   },
   "capabilities": [
     {
