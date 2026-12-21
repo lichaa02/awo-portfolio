@@ -1,188 +1,111 @@
 ---
 import Site from "../../layouts/Site.astro";
+import Journey from "../../components/Journey.astro";
 import Projects from "../../components/Projects.astro";
-import ProcessExplorer from "../../components/ProcessExplorer";
+import Visual from "../../components/Visual.astro";
 import { languages, content } from "../../i18n/content";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  MessagesSquare,
-  Workflow,
-  CodeXml,
   ArrowDown,
-  MapPin,
+  ArrowRight,
+  ArrowUp,
+  ArrowDownRight,
+  FlaskConical,
 } from "lucide-react";
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params;
-const en = lang === "en";
-const root = import.meta.env.BASE_URL + lang + "/";
-const { nav, phases, choices } = content(en);
-const icons = [MessagesSquare, Workflow, CodeXml];
+const c = content[lang];
+const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
 ---
 
-<Site lang={lang} title={nav[0]}>
-  <div class="intro">
+<Site lang={lang}>
+  <section id="inicio" tabindex="-1" class="intro" data-main>
     <div class="wrap hero">
-      <div class="bio">
+      <div>
         <div class="status">
           <i></i>
-          {en
-            ? "Open to remote work and projects"
-            : "Disponible para trabajo remoto y proyectos"}
+          {c.status}
         </div>
+        <p class="identity">{c.identity}</p>
         <h1>
-          Lisandro Islas<span>.</span>
+          {c.headline.slice(0, split)}
+          <em>{c.headline.slice(split)}</em>
         </h1>
-        <h2>
-          {en
-            ? "Business analyst & technology solutions designer"
-            : "Analista de negocio y diseñador de soluciones tecnológicas"}
-        </h2>
-        <p>
-          {en
-            ? "I look at how decisions, data and responsibilities move across teams. I use that understanding to design and implement systems that reduce manual work and give people the information they need to act."
-            : "Analizo cómo se conectan los procesos, los datos y las decisiones de una empresa. Con los equipos que conocen la operación, diseño e implemento sistemas para automatizar tareas y coordinar el trabajo entre áreas."}
-        </p>
+        {c.intro.map((x) => (
+          <p class="lead">{x}</p>
+        ))}
         <div class="actions">
-          <a class="button primary" href={root + "projects/"}>
-            {en ? "View projects" : "Ver proyectos"}
-            <ArrowRight size={19} />
-          </a>
-          <a class="button" href="#solutions">
+          <a class="btn primary" href="#metodo">
+            {c.actions[0]}
             <ArrowDown size={18} />
-            {en ? "How I work" : "Cómo trabajo"}
+          </a>
+          <a class="btn" href="#proyectos">
+            {c.actions[1]}
+            <ArrowRight size={18} />
           </a>
         </div>
       </div>
-      <div class="plot">
-        <ProcessExplorer client:load en={en} root={root} />
-      </div>
-    </div>
-  </div>
-  <section id="solutions" class="wrap roles">
-    <small>{en ? "Working together" : "Cómo trabajo"}</small>
-    <h2>{en ? "What I bring to your team" : "Qué aporto a tu equipo"}</h2>
-    <ol class="roleGrid">
-      {phases.map(({ title, copy }, index) => {
-        const Icon = icons[index];
-        return (
-          <li>
-            <div class="phaseHead">
-              <span>
-                <Icon size={23} />
-              </span>
-              <b>0{index + 1}</b>
-            </div>
-            <h3>{title}</h3>
-            <p>{copy}</p>
-          </li>
-        );
-      })}
-    </ol>
-  </section>
-  <section class="tint">
-    <div class="wrap split">
-      <div>
-        <small>
-          {en ? "An example from my work" : "Una decisión de diseño"}
-        </small>
-        <h2>
-          {en
-            ? "A closed claim can still mean unfinished work."
-            : "Un reclamo cerrado puede dejar trabajo pendiente."}
-        </h2>
-      </div>
-      <div>
-        <p>
-          {en
-            ? "Handling returns taught me that losing a claim doesn’t always mean losing the product. It may still be on its way back or awaiting repair."
-            : "Gestionando devoluciones aprendí que perder un reclamo no siempre significa perder el producto. Puede estar en viaje de vuelta o pendiente de reparación."}
-        </p>
-        <p>
-          {en
-            ? "That shaped my tracking system. I kept the claim outcome separate from the item’s status so the team could follow the return through to recovery."
-            : "Por eso, al diseñar el seguimiento, separé el resultado del reclamo del estado del producto. Así el equipo podía seguir el retorno, la revisión y la recuperación económica."}
-        </p>
-        <a class="back mt-6" href={root + "projects/logistica-inversa/"}>
-          {en ? "Explore the returns case" : "Ver el caso de logística inversa"}
-          <ArrowUpRight size={17} />
+      <aside class="feature">
+        <div class="eyebrow">{c.feature[0]}</div>
+        <h2>{c.feature[1]}</h2>
+        <Visual lang={lang} kind="hero" step={0} />
+        <p>{c.feature[2]}</p>
+        <a class="link" href="#pricing">
+          {c.feature[3]} <ArrowDownRight size={18} />
         </a>
-      </div>
+      </aside>
     </div>
-  </section>
-  <section class="wrap">
-    <small>{en ? "Real work" : "Casos reales"}</small>
-    <div class="heading">
-      <h2>{en ? "Selected projects" : "Proyectos destacados"}</h2>
-      <a href={root + "projects/"}>
-        {en ? "View all" : "Ver todos"} <ArrowRight size={18} />
-      </a>
-    </div>
-    <Projects en={en} root={root} />
-  </section>
-
-  <section class="tint" id="about">
-    <div class="wrap split">
-      <div>
-        <small>{nav[4]}</small>
-        <h2>{en ? "My experience" : "Trayectoria"}</h2>
-        <div class="flex gap-2 items-center">
-          <MapPin size={18} />
-          Argentina · {en ? "Remote" : "Remoto"}
-        </div>
-      </div>
-      <div>
-        <h3>{en ? "Ecommerce and returns" : "Ecommerce y devoluciones"}</h3>
-        <p>
-          {en
-            ? "I started in Mercado Libre operations and took on returns and claims. I developed pricing tools that connected the marketplace with the ERP."
-            : "Empecé operando el canal de Mercado Libre y después asumí devoluciones y reclamos. Desarrollé herramientas de pricing que conectaban el marketplace con el ERP."}
-        </p>
-        <h3>{en ? "Retail operations" : "Operaciones de retail"}</h3>
-        <p>
-          {en
-            ? "I worked on supplier invoice review and price rounding rules for ERP imports."
-            : "Trabajé en la revisión de facturas de proveedores y en reglas de redondeo de precios para importar al ERP."}
-        </p>
-      </div>
-    </div>
-  </section>
-  <section class="wrap split" id="tools">
-    <div>
-      <small>{en ? "Technology choices" : "Criterio técnico"}</small>
-      <h2>
-        {en ? "How I choose the right tool" : "Cómo elijo las herramientas"}
-      </h2>
-      <p>
-        {en
-          ? "I consider how often the task comes up, what happens if it goes wrong and who will maintain the solution."
-          : "Evalúo con qué frecuencia se repite la tarea, qué impacto tendría un error y quién va a mantener la solución."}
-      </p>
-    </div>
-    <div>
-      {choices.map(({ title, example }, index) => (
-        <details class="choice" open={index === 0}>
-          <summary>
-            {title}
-            <span aria-hidden="true">+</span>
-          </summary>
-          <p>{example}</p>
-        </details>
+    <div class="wrap evidence">
+      {c.evidence.map((s, i) => (
+        <a href={"#" + c.cases[i].id}>
+          <strong>
+            {s.split(" · ")[0]}
+            <span class="sr-only"> · </span>
+            <ArrowDownRight size={17} />
+          </strong>
+          <span>{s.split(" · ")[1]}</span>
+        </a>
       ))}
     </div>
   </section>
-  <section class="wrap labLink">
-    <small>Interactive Lab</small>
-    <div class="heading">
-      <h2>
-        {en
-          ? "Try the tools with sample data"
-          : "Probá las herramientas con datos de ejemplo"}
-      </h2>
-      <a href={root + "lab/"}>
-        {en ? "Explore Lab" : "Explorar Lab"} <ArrowRight size={18} />
+  <Journey lang={lang} />
+  <section id="proyectos" data-main>
+    <Projects lang={lang} />
+  </section>
+  {c.cases.map((_, index) => (
+    <Journey lang={lang} index={index} />
+  ))}
+  <section id="lab" class="lab" data-main>
+    <div class="wrap">
+      <FlaskConical size={30} />
+      <h2>{c.lab[0]}</h2>
+      <p>{c.lab[1]}</p>
+    </div>
+  </section>
+  <section id="sobre-mi" data-main class="wrap about">
+    <div>
+      <div class="eyebrow">{c.nav[3]}</div>
+      <h2>{c.about[0]}</h2>
+    </div>
+    <div>
+      {c.about
+        .slice(1)
+        .map((s, i) =>
+          i === 2 || i === 6 ? <blockquote>{s}</blockquote> : <p>{s}</p>,
+        )}
+      <h3>{c.tech[0]}</h3>
+      <p>{c.tech[1]}</p>
+    </div>
+  </section>
+  <section id="contacto" data-main>
+    <div class="wrap">
+      <div class="eyebrow">{c.nav[4]}</div>
+      <h2>{c.contact[0]}</h2>
+      <p>{c.contact[1]}</p>
+      <a class="btn" href="#inicio">
+        {c.contactActions[1]}
+        <ArrowUp size={18} />
       </a>
     </div>
   </section>

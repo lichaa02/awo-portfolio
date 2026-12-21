@@ -1,0 +1,292 @@
+---
+import { diagrams } from "../i18n/diagrams";
+import type { Language } from "../i18n/content";
+import {
+  Store,
+  Database,
+  Workflow,
+  FileText,
+  Package,
+  Scale,
+  Table2,
+  FileOutput,
+  ArrowRight,
+  ArrowLeft,
+  CornerDownRight,
+  MessagesSquare,
+  ScanSearch,
+  CheckCheck,
+  RefreshCw,
+  Box,
+  ShoppingBag,
+  Wrench,
+} from "lucide-react";
+interface Props {
+  lang: Language;
+  kind: string;
+  step: number;
+}
+const { lang, kind, step } = Astro.props;
+const t = diagrams[lang];
+const k = kind + step;
+const flow = (
+  { metodo0: 0, metodo3: 2, facturas3: 3, facturas0: 4, pricing3: 5 } as Record<
+    string,
+    number
+  >
+)[k];
+const icons = [
+  [MessagesSquare, Workflow, CheckCheck],
+  [],
+  [Table2, ScanSearch, RefreshCw],
+  [FileText, Scale, Database, FileOutput],
+  [FileText, Package, Scale],
+  [Store, Table2, Database],
+];
+const fork = k === "facturas2";
+const paths = fork ? t.paths : t.flows[1].slice(1);
+const money = (n: number) =>
+  "$" + n.toLocaleString(lang === "es" ? "es-AR" : "en-US");
+const distribution = [5800, 1000, 200, 500, 500, 2000];
+const bars = k === "metodo1" || k === "pricing2";
+const rows = [
+  ["A", 10000, 500, 20],
+  ["B", 10000, 1300, 12],
+  ["C", 12000, 700, 18],
+];
+---
+
+<figure class={"visual " + kind + "Visual"} data-graphic>
+  {kind === "hero" && (
+    <>
+      <div class="sources">
+        {[Store, Database].map((Icon, i) => (
+          <div>
+            <Icon size={19} />
+            <span>{i ? t.cost : t.price}</span>
+            <strong>{money(i ? 5800 : 10000)}</strong>
+          </div>
+        ))}
+      </div>
+      <svg
+        viewBox="0 0 400 41"
+        preserveAspectRatio="none"
+        class="wire"
+        aria-hidden="true"
+      >
+        <path d="M96 0V10Q96 20 106 20H190Q200 20 200 30V41M304 0V10Q304 20 294 20H210Q200 20 200 30V41" />
+        <circle cx="200" cy="25" r="4" />
+      </svg>
+      <div class="breakdown">
+        <div class="stack" aria-hidden="true">
+          {[58, 22, 20].map((n) => (
+            <i style={"width:" + n + "%"} />
+          ))}
+        </div>
+        <div class="keys">
+          {[t.costs[0], t.expense, t.margin].map((x, i) => (
+            <span>
+              {x} <b>{[58, 22, 20][i]}%</b>
+            </span>
+          ))}
+        </div>
+        <div class="verdict">
+          <span>{t.min} 15%</span>
+          <strong>
+            <CheckCheck size={16} />
+            {t.ok} · 20%
+          </strong>
+        </div>
+      </div>
+    </>
+  )}
+  {flow !== undefined && (
+    <>
+      {[2, 5].includes(flow) && <strong>{flow === 2 ? t.test : t.api}</strong>}
+      <div class="flow">
+        {t.flows[flow].map((x, i) => {
+          const Icon = icons[flow][i];
+          const Arrow = flow === 5 && i === 2 ? ArrowLeft : ArrowRight;
+          return (
+            <>
+              {i > 0 && <Arrow size={17} />}
+              <div>
+                <span>
+                  <Icon size={24} />
+                </span>
+                {x}
+              </div>
+            </>
+          );
+        })}
+      </div>
+    </>
+  )}
+  {bars && (
+    <>
+      <strong>{k === "metodo1" ? t.same : t.comparison}</strong>
+      {rows.slice(0, 2).map(([id, price, shipping, margin]) => (
+        <div class="barRow">
+          <div>
+            {id} · {money(+price)}{" "}
+            <span>
+              {t.rows[2]} {money(+shipping)}
+            </span>
+          </div>
+          <div class="meter">
+            <i style={"width:" + Number(margin) * 4 + "%"} />
+          </div>
+          <b>
+            {t.margin} {margin}%
+          </b>
+        </div>
+      ))}
+      <div class="threshold">{t.min} 15%</div>
+    </>
+  )}
+  {(fork || k === "metodo2") && (
+    <>
+      {fork && <strong>{t.proposed}</strong>}
+      <div class="fork">
+        <div>{fork ? t.check : t.flows[1][0]}</div>
+        {[0, 2].map((i) => (
+          <div>
+            <span>{paths[i]}</span>
+            <b>{paths[i + 1]}</b>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+  {k === "pricing0" && (
+    <>
+      <strong>{t.batch}</strong>
+      <table>
+        <thead>
+          <tr>
+            {t.rows.map((x) => (
+              <th>{x}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([id, p, s, m]) => (
+            <tr>
+              <td>{id}</td>
+              <td>{money(+p)}</td>
+              <td>{money(+s)}</td>
+              <td>{m}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+  {k === "pricing1" && (
+    <>
+      <strong>
+        {t.offer} A · {money(10000)}
+      </strong>
+      <div class="stack detailed" aria-hidden="true">
+        {distribution.map((n) => (
+          <i style={"width:" + n / 100 + "%"} />
+        ))}
+      </div>
+      <div class="keys detailed">
+        {t.costs.map((x, i) => (
+          <span>
+            {x} <b>{money(distribution[i])}</b>
+          </span>
+        ))}
+      </div>
+    </>
+  )}
+  {k === "facturas1" && (
+    <div class="receipt">
+      <strong>
+        <FileText size={19} />
+        {t.bill}
+      </strong>
+      {[t.box, t.unit, t.erp, t.change].map((x, i) => (
+        <div>
+          <span>{x}</span>
+          <b>{[money(6600), money(1100), money(1000), "+10%"][i]}</b>
+        </div>
+      ))}
+    </div>
+  )}
+  {kind === "devoluciones" && (
+    <>
+      {step === 0 ? (
+        <>
+          <strong>{t.record} · DV–024</strong>
+          <div class="timeline">
+            {[Box, ShoppingBag, Wrench].map((Icon, i) => (
+              <div>
+                <Icon size={19} />
+                <b>{t.teams[[1, 0, 2][i]]}</b>
+                <span>{t.tasks[[1, 0, 2][i]]}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : step === 2 ? (
+        <>
+          <strong>{t.shared} · DV–024</strong>
+          <table>
+            <tbody>
+              {t.teams.map((x, i) => (
+                <tr>
+                  <th>{x}</th>
+                  <td>{t.tasks[i]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ) : step === 1 ? (
+        <>
+          <div class="fork">
+            <div>{t.record} · DV–024</div>
+            <div>{t.claim}</div>
+            <div>{t.product}</div>
+          </div>
+          <div class="outlet">
+            <CornerDownRight size={18} />
+            <div>
+              {t.reason}
+              <b>{t.repair}</b>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <strong>{t.source}</strong>
+          <div class="flow">
+            <div>
+              <span>
+                <Database />
+              </span>
+              ERP
+            </div>
+            <ArrowRight size={18} />
+            <div>
+              <span>
+                <Table2 />
+              </span>
+              Google Sheets
+            </div>
+            <ArrowRight size={18} />
+            <div>
+              <span>
+                <Workflow />
+              </span>
+              {t.shared}
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  )}
+  <figcaption>{t.note}</figcaption>
+</figure>

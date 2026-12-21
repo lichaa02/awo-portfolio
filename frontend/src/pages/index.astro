@@ -1,3 +1,14 @@
 ---
-return Astro.redirect(import.meta.env.BASE_URL + "es/");
+const target = import.meta.env.BASE_URL + "es/";
 ---
+
+<html lang="es">
+  <head>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={"0;url=" + target} />
+    <title>Lisandro Islas</title>
+  </head>
+  <body>
+    <a href={target}>Lisandro Islas</a>
+  </body>
+</html>

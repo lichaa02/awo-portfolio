@@ -1,29 +1,29 @@
-# AWO Portfolio
+# Lisandro Islas · Portfolio v2
 
-Bilingual static portfolio and interactive ecommerce examples. The Astro application lives in frontend. React islands handle chart controls and pricing. The preview has no backend, analytics or external data access.
+This static Astro site serves a continuous story in Spanish and English. It uses the existing base path and needs no backend, external fonts, analytics or live data.
 
-## Local development
+## Run locally
 
-Use Node 24 and npm from the frontend directory.
+Use Node 24 and npm in frontend.
 
 ```sh
 npm ci
 npm test
 npm run check
 npm run build
-npm run preview
+node --test tests/landing.mjs
+npm run preview -- --host 127.0.0.1
 ```
 
-Open /awo-portfolio/es/ or /awo-portfolio/en/ on the printed origin. Use npm run dev for live editing.
+Open /awo-portfolio/es/ or /awo-portfolio/en/ at the printed origin. Use npm run dev for live editing.
 
-## Design and scope
+## Structure
 
-The home page pairs a first-person profile with interactive process diagrams illustrating three business decisions. A light canvas, violet highlights, Manrope headings and Inter labels separate actions from data. A shared layout and language-aware routes keep project briefs and lab pages independently accessible.
+- src/i18n/es.json and en.json contain the paired editorial copy. Keep paragraph order and stable project IDs aligned. Labels and examples for diagrams are separate in diagrams.ts.
+- Journey.astro renders the method and all three cases using shared phase keys. Visual.astro renders HTML and SVG at build time. Illustration data is synthetic and does not represent results or current marketplace rates.
+- navigation.ts progressively enhances native links with section highlighting, mobile navigation and language switching. A short-lived reading position in session storage helps restore context across languages. Fragment links still work without storage or JavaScript.
+- The Lab is a short placeholder. Prior React samples, pricing calculations and tests remain in src/demos and tests. Legacy catalog and demo routes redirect to the appropriate anchors. The previous layout and styles are preserved on main at 02062cf.
 
-The chart in the Lab compares the selected period with the preceding equal period using fixed synthetic order volumes and average basket sizes. Contribution uses a fictional 14% rate and ARS 5,800 variable cost per order. Pricing models a separate single sale. Contribution equals price less product cost, shipping and commission on price. Margin divides contribution by price. No financing or tax is modeled.
+## Review before release
 
-All copy is provisional. Review case disclosures, language, contact channel and availability before release. Detailed case evidence, invoice demo and full dashboard are pending. Keep real workbooks, credentials and private information outside this repository.
-
-## Release
-
-The Pages workflow runs only on manual dispatch. After approval, select GitHub Actions as the Pages source and run the workflow on main. Only frontend/dist is uploaded. No personal access token is required. For a custom domain update site and base in astro.config.mjs, configure Pages DNS and retest both locales. Remove the preview noindex directive only when indexing is approved.
+Keep noindex during review. Confirm the listing count, automatic pricing behavior, availability, public contact address and case permissions before publishing. Keep proposed invoice batch approval distinct from the implemented change file. No production services or deployment configuration are needed for local review.

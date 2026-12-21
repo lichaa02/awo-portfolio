@@ -1,144 +1,77 @@
 ---
 import "../styles/global.css";
-import { ArrowUpRight, Menu, ArrowUp } from "lucide-react";
-import { content, type Language } from "../i18n/content";
+import { Menu, ArrowUpRight } from "lucide-react";
+import { content, sections, type Language } from "../i18n/content";
 interface Props {
   lang: Language;
-  title: string;
 }
-const { lang, title } = Astro.props;
-const en = lang === "en";
-const { nav } = content(en);
-const root = import.meta.env.BASE_URL + lang + "/";
-const links = ["", "#solutions", "projects/", "lab/", "#about", "#contact"];
-const alternate = Astro.url.pathname.replace(
-  "/" + lang + "/",
-  en ? "/es/" : "/en/",
-);
+const { lang } = Astro.props;
+const c = content[lang];
+const other = lang === "es" ? "en" : "es";
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>{title} · Lisandro Islas</title>
+    <link rel="icon" href={import.meta.env.BASE_URL + "li.svg"} />
+    <title>{c.meta[0]}</title>
+    <meta name="description" content={c.meta[1]} />
   </head>
   <body>
-    <a href="#main" class="skip">
-      {en ? "Skip to content" : "Saltar al contenido"}
+    <a class="skip" href="#inicio">
+      {c.links[5]}
     </a>
-    <header>
-      <div class="wrap top">
-        <a class="logo" href={root}>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="#inicio">
           <svg width="37" height="35" viewBox="0 0 37 35" aria-hidden="true">
             <path fill="currentColor" d="M9 3h8L9 25h12l-3 7H0z" />
             <path fill="var(--accent)" d="M28 3h8L26 32h-8z" />
           </svg>
           Lisandro Islas
         </a>
-        <nav id="nav">
-          {links.map((path, i) => (
-            <a
-              class:list={{ mobileContact: i === 5 }}
-              href={root + path}
-              data-current={
-                Astro.url.pathname === root + path ||
-                (path.endsWith("/") &&
-                  Astro.url.pathname.startsWith(root + path))
-              }
-            >
-              {nav[i]}
-            </a>
+        <nav aria-label={lang === "es" ? "Principal" : "Main"} id="mainnav">
+          {sections.map((s, i) => (
+            <a href={"#" + s}>{c.nav[i]}</a>
           ))}
         </nav>
-        <div class="flex items-center gap-5">
+        <div class="controls">
           <a
-            href={alternate}
-            class="language"
-            aria-label={en ? "Cambiar a español" : "Switch to English"}
+            id="locale"
+            href={import.meta.env.BASE_URL + other + "/"}
+            hreflang={other}
+            aria-label={
+              other === "es"
+                ? "ES / EN · Cambiar a español"
+                : "ES / EN · Switch to English"
+            }
           >
-            <span class:list={{ muted: en }}>ES</span> /{" "}
-            <span class:list={{ muted: !en }}>EN</span>
+            <span class:list={{ selected: lang === "es" }}>ES</span> /{" "}
+            <span class:list={{ selected: lang === "en" }}>EN</span>
           </a>
-          <a class="button dark" href={root + "#contact"}>
-            {nav[5]}
-            <ArrowUpRight size={17} />
+          <a class="btn dark" href="#contacto">
+            {c.nav[4]} <ArrowUpRight size={17} />
           </a>
           <button
             id="toggle"
-            aria-controls="nav"
             aria-expanded="false"
-            aria-label={en ? "Menu" : "Menú"}
+            aria-controls="mainnav"
+            aria-label={c.links[6]}
           >
             <Menu />
           </button>
         </div>
       </div>
+      <div id="reading"></div>
     </header>
-    <main id="main">
+    <main>
       <slot />
     </main>
-    <footer id="contact">
-      <div class="wrap">
-        <small>{nav[5]}</small>
-        <h2>{en ? "Let’s talk." : "Hablemos."}</h2>
-        <p>
-          {en
-            ? "Remote roles and independent projects. Contact details pending approval."
-            : "Trabajo remoto y proyectos independientes. Canal de contacto pendiente de confirmación."}
-        </p>
-        <div class="flex justify-between items-center gap-5 mt-12">
-          <span>
-            Lisandro Islas ·{" "}
-            {en
-              ? "Preview · Draft copy"
-              : "Vista previa · Textos provisionales"}
-          </span>
-          <a href="#main" aria-label={en ? "Back to top" : "Volver arriba"}>
-            <ArrowUp />
-          </a>
-        </div>
-      </div>
-    </footer>
     <script>
-      const toggle = document.querySelector("#toggle")!;
-      const nav = document.querySelector("nav")!;
-      function openMenu(open: boolean) {
-        toggle.setAttribute("aria-expanded", String(open));
-        nav.classList.toggle("open", open);
-      }
-      toggle.addEventListener("click", () =>
-        openMenu(!nav.classList.contains("open")),
-      );
-      document.addEventListener("click", (e) => {
-        if (!toggle.contains(e.target as Node)) openMenu(false);
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && nav.classList.contains("open")) {
-          openMenu(false);
-          (toggle as HTMLElement).focus();
-        }
-      });
-      const update = () =>
-        nav
-          .querySelectorAll("a")
-          .forEach(
-            (a) =>
-              (a.dataset.current = String(
-                a.hash
-                  ? location.hash === a.hash && a.pathname === location.pathname
-                  : !location.hash &&
-                      (location.pathname === a.pathname ||
-                        (a.pathname.endsWith("/projects/") &&
-                          location.pathname.startsWith(a.pathname)) ||
-                        (a.pathname.endsWith("/lab/") &&
-                          location.pathname.startsWith(a.pathname))),
-              )),
-          );
-      window.addEventListener("hashchange", update);
-      update();
+      import "../scripts/navigation";
     </script>
   </body>
 </html>

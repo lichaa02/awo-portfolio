@@ -1,0 +1,86 @@
+---
+import { content, phases, destinations, type Language } from "../i18n/content";
+import Visual from "./Visual.astro";
+import { ArrowDownRight, ArrowUpRight, ArrowRight } from "lucide-react";
+interface Props {
+  lang: Language;
+  index?: number;
+}
+const { lang, index } = Astro.props;
+const c = content[lang];
+const item = index === undefined ? null : c.cases[index];
+const key = item?.id ?? "metodo";
+const title = item?.title ?? c.method[0];
+const next = index !== undefined ? c.cases[index + 1] : null;
+---
+
+<section id={key} class:list={["journey", key]} data-main>
+  <div class="wrap">
+    <div class="chapter">
+      {item ? (
+        <>
+          <div class="eyebrow">
+            0{(index ?? 0) + 1} · {item.status}
+          </div>
+          <h2>{title}</h2>
+          <p>{item.question}</p>
+        </>
+      ) : (
+        <>
+          <div class="eyebrow">{title}</div>
+          <h2>{c.method[1]}</h2>
+        </>
+      )}
+    </div>
+    <div class="track">
+      <nav class="guide" aria-label={title}>
+        <strong>{title}</strong>
+        <div>
+          {phases.map((phase, i) => (
+            <a href={"#" + key + "-" + phase} aria-label={c.guide[i]}>
+              <span>{c.guide[i].slice(0, 2)}</span> <b>{c.guide[i].slice(3)}</b>
+            </a>
+          ))}
+        </div>
+      </nav>
+      <div class="steps">
+        {c.phases.map((phase, i) => (
+          <section class="step" id={key + "-" + phases[i]} tabindex="-1">
+            <div
+              class="eyebrow"
+              role={item ? "heading" : undefined}
+              aria-level={item ? "3" : undefined}
+            >
+              {c.guide[i].slice(0, 2)} · {phase.name}
+            </div>
+            {!item && <h3>{phase.question}</h3>}
+            <p>{item ? item.paragraphs[i] : phase.body}</p>
+            <Visual kind={key} step={i} lang={lang} />
+            {item ? (
+              <a class="link" href={"#metodo-" + phases[i]}>
+                {c.links[1]} <ArrowUpRight size={17} />
+              </a>
+            ) : (
+              <a class="link" href={"#" + destinations[i] + "-" + phases[i]}>
+                {phase.link} <ArrowDownRight size={17} />
+              </a>
+            )}
+          </section>
+        ))}
+      </div>
+    </div>
+    {item && (
+      <div class="closing">
+        <p>{item.closing}</p>
+        <div class="actions">
+          <a href="#proyectos" class="link">
+            {c.links[4]}
+          </a>
+          <a class="btn primary" href={next ? "#" + next.id : "#sobre-mi"}>
+            {next ? c.links[2] : c.links[3]} <ArrowRight size={18} />
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

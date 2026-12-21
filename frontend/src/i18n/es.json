@@ -1,0 +1,134 @@
+{
+  "nav": ["Inicio", "Cómo trabajo", "Proyectos", "Sobre mí", "Contacto"],
+  "meta": [
+    "Lisandro Islas | Análisis de negocio y soluciones tecnológicas",
+    "Conocé cómo trabajo en pricing, revisión de facturas y logística inversa, desde el análisis del proceso hasta la implementación de herramientas."
+  ],
+  "identity": "Lisandro Islas · Analista de negocio y diseñador de soluciones tecnológicas",
+  "status": "Argentina · Disponible para trabajo remoto y proyectos independientes",
+  "headline": "Diseño herramientas para tomar mejores decisiones de negocio.",
+  "intro": [
+    "Empecé gestionando publicaciones, ventas y reclamos en Mercado Libre. Ahí aprendí lo difícil que puede ser responder una pregunta tan cotidiana como cuánto queda de una venta después de pagar todos los costos.",
+    "Hoy trabajo con los equipos para entender cómo toman esas decisiones, detectar dónde se pierde tiempo o margen y construir herramientas que puedan usar en su día a día."
+  ],
+  "actions": ["Ver cómo trabajo", "Explorar proyectos"],
+  "feature": [
+    "Una decisión de todos los días",
+    "¿Conviene igualar el precio del catálogo?",
+    "Crucé el precio de Mercado Libre con el costo actualizado del ERP y los gastos de la venta para saber si la oferta respetaba el margen mínimo.",
+    "Ver el caso de pricing"
+  ],
+  "evidence": [
+    "Pricing · Dos sistemas conectados para evaluar ofertas",
+    "Facturas · Un prototipo para revisar comprobantes de proveedores",
+    "Devoluciones · Un registro compartido entre ecommerce, depósito y servicio técnico"
+  ],
+  "method": [
+    "Cómo trabajo",
+    "Antes de elegir una herramienta, quiero entender qué decisión tiene que tomar la persona que va a usarla."
+  ],
+  "guide": ["01 Comprender", "02 Analizar", "03 Diseñar", "04 Implementar"],
+  "phases": [
+    {
+      "name": "Conocimiento de negocio",
+      "question": "¿Cómo se hace hoy?",
+      "body": "Le pido a quien realiza la tarea que me muestre un caso reciente. Sigo el recorrido desde que llega la información hasta que alguien toma una decisión. Me interesa especialmente qué pasa cuando algo sale distinto de lo esperado.",
+      "link": "Ver quién interviene en una devolución"
+    },
+    {
+      "name": "Capacidad analítica",
+      "question": "¿Dónde está el problema?",
+      "body": "Comparo casos y reviso qué datos podrían cambiar la decisión. En pricing, por ejemplo, dos publicaciones al mismo precio pueden dejar márgenes muy distintos según la comisión y quién absorba el envío.",
+      "link": "Ver cómo evalúo una oferta"
+    },
+    {
+      "name": "Diseño de soluciones",
+      "question": "¿Qué debería hacer la herramienta y qué debería decidir una persona?",
+      "body": "Defino qué información necesita cada área, qué reglas se pueden aplicar siempre y cuándo hace falta pedir una revisión. Después diseño el recorrido de quien va a usar la solución, incluida la forma de corregir un error.",
+      "link": "Ver cómo planteé la revisión de facturas"
+    },
+    {
+      "name": "Implementación tecnológica",
+      "question": "¿Cómo lo llevamos al trabajo diario?",
+      "body": "Elijo la herramienta según el proceso. A veces alcanza con conectar una planilla a los sistemas existentes. Otras veces hace falta una aplicación. Construyo una primera versión, pruebo casos habituales y excepciones, y ajusto lo que encuentro.",
+      "link": "Ver cómo conecté Mercado Libre y el ERP"
+    }
+  ],
+  "projects": [
+    "Tres problemas que conocí desde adentro",
+    "En cada proyecto hubo una decisión que necesitaba mejor información. Elegí un caso para ver cómo pasé de la primera pregunta a una herramienta funcional."
+  ],
+  "cases": [
+    {
+      "id": "pricing",
+      "title": "Pricing y rentabilidad en Mercado Libre",
+      "status": "Herramienta de uso interno",
+      "question": "¿Hasta dónde podíamos bajar el precio sin resignar el margen mínimo?",
+      "paragraphs": [
+        "Cuando trabajaba con el catálogo de Mercado Libre, tenía que comparar nuestras publicaciones con otras ofertas del mismo producto. El precio que nos permitía competir estaba a la vista. Saber si nos convenía vender a ese precio llevaba bastante más trabajo. Con más de 8.000 publicaciones, revisar una por una era inviable. Esa escala cambió el diseño de la herramienta. Tenía que evaluar todas las ofertas en conjunto y respetar las condiciones de cada publicación.",
+        "Para evaluar una oferta también tenía que descontar comisiones, cargos fijos, envío e impuestos. Separé esas variables para identificar cuánto quedaba de cada venta y comparar el resultado con el margen mínimo.",
+        "Quería que quien revisara una publicación pudiera entender por qué una oferta era viable o quedaba por debajo del mínimo. Organicé la planilla alrededor de esa comparación y dejé las condiciones comerciales configurables para poder ajustarlas cuando cambiaran.",
+        "Conecté Google Sheets con las API de Mercado Libre y del ERP. La herramienta reunía el precio competitivo del catálogo y el costo actualizado del producto, y aplicaba las reglas de cada publicación para evaluar la oferta."
+      ],
+      "closing": "La decisión quedó en una sola vista. Podíamos comparar el precio necesario para competir con el margen que nos dejaba y detectar qué costo explicaba la diferencia."
+    },
+    {
+      "id": "facturas",
+      "title": "Procesamiento automático de facturas de proveedores",
+      "status": "Prototipo funcional para retail",
+      "question": "¿Cómo detectar qué costos cambiaron sin comparar cada renglón de la factura con el ERP?",
+      "paragraphs": [
+        "Cuando revisaba facturas con el equipo de administración, cada proveedor presentaba los artículos, las cantidades y los importes de forma distinta. Para saber si un costo había cambiado, primero teníamos que identificar el artículo en el ERP y asegurarnos de estar comparando la misma unidad de compra.",
+        "Una diferencia de precio podía deberse a la forma de facturar. Si el proveedor indicaba el importe por caja y el ERP registraba el costo por unidad, comparar esos dos valores daba una falsa alarma. Identifiqué qué reglas necesitaba aplicar a las facturas de cada proveedor para obtener costos comparables.",
+        "Diseñé el flujo para que el operador pudiera validar los cambios propuestos y aplicarlos automáticamente con un botón. Incorporé al diseño un límite porcentual configurable. Si el costo de un artículo sube o baja más de ese porcentaje, el cambio queda fuera del lote y pasa a revisión individual.",
+        "Desarrollé una aplicación web que toma la factura original, extrae los datos y los normaliza según las reglas de cada proveedor. Después vincula cada artículo con su equivalente en el ERP, compara el costo normalizado con el registrado y genera un archivo con los cambios propuestos para que el operador los valide."
+      ],
+      "closing": "Con el archivo de cambios, el equipo puede concentrarse en los artículos cuyo costo varió, ver la diferencia y decidir qué ajustes corresponde aplicar."
+    },
+    {
+      "id": "devoluciones",
+      "title": "Seguimiento de devoluciones",
+      "status": "Herramienta de uso interno",
+      "question": "¿Qué pasa con un producto cuando se pierde el reclamo?",
+      "paragraphs": [
+        "Cuando asumí el seguimiento de devoluciones, cada caso podía pasar por ecommerce, depósito y servicio técnico. Para responderle al cliente necesitaba saber qué había ocurrido con la venta, dónde estaba el producto y quién debía intervenir.",
+        "Cuando un producto que habíamos despachado en buenas condiciones volvía dañado, presentábamos un reclamo ante la plataforma para solicitar una compensación. Ahí identifiqué una oportunidad de recuperar parte del valor del producto incluso si la plataforma rechazaba el reclamo. ¿Convenía repararlo y volver a venderlo como outlet?",
+        "Diseñé un registro por devolución con estados y permisos para cada área. Depósito podía indicar en qué condiciones había llegado el producto, servicio técnico podía evaluar si era reparable y ecommerce podía registrar la respuesta de la plataforma. Así, un reclamo podía figurar como rechazado mientras la evaluación técnica seguía pendiente.",
+        "Antes, cada área trabajaba por separado. Para saber en qué estado estaba una devolución, un operador tenía que consultar a cada equipo por su parte. Construí una herramienta en Google Sheets que reunía los datos de la venta, la factura y el artículo recuperados del ERP. Cada área actualizaba su parte en el mismo registro y las demás podían ver qué se había hecho, qué quedaba pendiente y a quién le correspondía el próximo paso."
+      ],
+      "closing": "Así podíamos cerrar un reclamo y mantener visible una tarea pendiente, como evaluar si convenía reparar el producto para volver a venderlo."
+    }
+  ],
+  "lab": [
+    "Interactive Lab · En preparación",
+    "Acá vas a poder probar ejemplos de las decisiones que viste en los proyectos, con datos ficticios."
+  ],
+  "about": [
+    "De gestionar ventas a diseñar las herramientas que necesitaba",
+    "Mi primer contacto con el ecommerce fue atender consultas, preparar publicaciones y coordinar envíos. Después me hice cargo de devoluciones y reclamos. Ahí aprendí que para resolver el problema de un cliente muchas veces tenía que entender cómo trabajaban varias áreas de la empresa.",
+    "Empecé a construir herramientas para responder preguntas que me encontraba todos los días.",
+    "¿Qué rentabilidad nos deja cada publicación? ¿Cuánto nos quedaría si bajáramos el precio para ganar en el catálogo de Mercado Libre?",
+    "Esas preguntas me llevaron a construir un sistema que conectaba el ERP y Mercado Libre a través de sus API. Para cada publicación, el sistema consultaba el precio necesario para ganar en catálogo, calculaba el margen real a ese precio y lo comparaba con el mínimo que habíamos definido. Si alcanzaba ese margen, actualizaba el precio automáticamente.",
+    "Más adelante, trabajando con la administración en la revisión de facturas, comencé a explorar qué partes de ese trabajo podía automatizar. Cada proveedor tenía su propia forma de presentar los datos. ¿Cómo podíamos saber qué artículos habían cambiado de costo sin tener que comparar cada renglón de la factura con el ERP?",
+    "Desarrollé una aplicación web que procesa las facturas, organiza los datos de los distintos proveedores en un formato común y vincula cada artículo con su equivalente en el ERP. Así, el equipo puede ver qué costos cambiaron, en cuánto y qué diferencias conviene revisar antes de actualizar los precios.",
+    "Lo que más disfruto es sentarme con alguien que conoce una tarea de memoria, entender dónde se complica y volver con una primera versión que podamos probar juntos."
+  ],
+  "tech": [
+    "Cómo elijo la tecnología",
+    "Antes de elegir una tecnología, reviso con el equipo cómo funciona el proceso actual. Identificamos quién se ocupa de cada tarea, qué dificultades encuentra y dónde se generan cuellos de botella. A partir de ahí, diseñamos la solución y elegimos las herramientas que mejor se adaptan a lo que queremos simplificar o automatizar."
+  ],
+  "contact": [
+    "Hablemos de tu operación",
+    "Estoy disponible para sumarme a un equipo remoto o trabajar en un proyecto puntual. Si hay una decisión que cuesta tomar o una tarea que se repite todos los días, me interesa conocer cómo la resuelven hoy."
+  ],
+  "contactActions": ["Escribime", "Volver al inicio"],
+  "links": [
+    "Ver caso",
+    "Volver al método",
+    "Siguiente proyecto",
+    "Ver mi trayectoria",
+    "Todos los proyectos",
+    "Saltar al contenido",
+    "Menú"
+  ]
+}

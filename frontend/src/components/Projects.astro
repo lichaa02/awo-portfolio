@@ -1,23 +1,31 @@
 ---
-import { content } from "../i18n/content";
-import { ArrowUpRight, ChartSpline, Files, PackageCheck } from "lucide-react";
-const { en, root } = Astro.props;
-const icons = [ChartSpline, Files, PackageCheck];
+import { content, type Language } from "../i18n/content";
+import { ArrowDownRight } from "lucide-react";
+interface Props {
+  lang: Language;
+}
+const c = content[Astro.props.lang];
 ---
 
-<div class="cards">
-  {content(en).projects.map((project, i) => {
-    const Icon = icons[i];
-    return (
-      <a href={root + "projects/" + project.slug + "/"} class="panel card">
-        <div class="flex justify-between items-center">
-          <Icon size={30} />
-          <ArrowUpRight />
+<div class="wrap">
+  <div class="eyebrow">{c.nav[2]}</div>
+  <div class="split">
+    <h2>{c.projects[0]}</h2>
+    <p>{c.projects[1]}</p>
+  </div>
+  <div class="catalog">
+    {c.cases.map((item, i) => (
+      <a href={"#" + item.id} class={item.id}>
+        <span class="num">0{i + 1}</span>
+        <div>
+          <h3>{item.title}</h3>
+          <span class="state">{item.status}</span>
         </div>
-        <small>{project.tag}</small>
-        <h3>{project.name}</h3>
-        <p>{project.question}</p>
+        <p>{item.question}</p>
+        <span class="link">
+          {c.links[0]} <ArrowDownRight size={18} />
+        </span>
       </a>
-    );
-  })}
+    ))}
+  </div>
 </div>
