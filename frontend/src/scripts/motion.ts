@@ -5,9 +5,7 @@ function countListings(metric: HTMLElement) {
   const final = layer.previousElementSibling!.textContent!;
   const amount = Number(final.replace(/\D/g, ""));
   const separator = final.match(/[.,]/)?.[0] ?? ",";
-  const start = document.documentElement.classList.contains("opening")
-    ? Math.max(performance.now(), 450)
-    : performance.now();
+  const start = performance.now();
   function frame(now: number) {
     const t = Math.max(0, (now - start) / 770);
     if (reduced.matches || t >= 1) {

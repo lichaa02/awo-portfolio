@@ -128,26 +128,23 @@ h1 .word {
     animation: glint 0.5s 0.65s var(--ease) backwards;
   }
 
-  .opening .evidence:not(:focus-within) {
-    animation: metrics 0.3s ease-out 0.43s backwards;
-  }
-  .opening .team-dots {
-    --wait: 0.4s;
+  .evidence a.seen:not(:focus-visible) {
+    animation: metrics 0.3s ease-out;
   }
   .seen .team-dots path {
     stroke-dasharray: 1;
-    animation: join 0.55s calc(0.12s + var(--wait, 0s)) var(--ease) backwards;
+    animation: join 0.55s 0.12s var(--ease) backwards;
   }
   .seen .team-dots circle {
     transform-box: fill-box;
     transform-origin: center;
-    animation: dot-in 0.29s var(--wait, 0s) var(--ease) backwards;
+    animation: dot-in 0.29s var(--ease) backwards;
   }
   .seen .team-dots circle:nth-of-type(2) {
-    animation-delay: calc(0.26s + var(--wait, 0s));
+    animation-delay: 0.26s;
   }
   .seen .team-dots circle:nth-of-type(3) {
-    animation-delay: calc(0.48s + var(--wait, 0s));
+    animation-delay: 0.48s;
   }
   #nav-line {
     transition:
@@ -207,8 +204,7 @@ h1 .word {
   .hero .primary:is(:hover, :focus-visible) svg {
     transform: rotate(12deg) scale(1.12);
   }
-  .dark:is(:hover, :focus-visible) svg,
-  .split .link:is(:hover, :focus-visible) svg {
+  .dark:is(:hover, :focus-visible) svg {
     transform: translate(2px, -2px);
   }
   .closing .btn:is(:hover, :focus-visible) svg,

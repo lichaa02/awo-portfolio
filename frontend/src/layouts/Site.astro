@@ -3,7 +3,7 @@ import "../styles/global.css";
 import "../styles/motion.css";
 import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import { Menu, ArrowUpRight } from "lucide-react";
+import { Menu, ArrowUpRight, Sparkles } from "lucide-react";
 import { content, sections, type Language } from "../i18n/content";
 interface Props {
   lang: Language;
@@ -71,7 +71,10 @@ const other = lang === "es" ? "en" : "es";
         <nav aria-label={lang === "es" ? "Principal" : "Main"} id="mainnav">
           <span id="nav-line" aria-hidden="true"></span>
           {sections.map((s, i) => (
-            <a href={"#" + s}>{c.nav[i]}</a>
+            <a href={"#" + s}>
+              {s === "lab" && <Sparkles size={15} aria-hidden="true" />}
+              {c.nav[i]}
+            </a>
           ))}
         </nav>
         <div class="controls">

@@ -202,6 +202,14 @@ a:hover .link svg,
 #mainnav a {
   position: relative;
 }
+#mainnav a[href="#lab"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#mainnav svg {
+  color: var(--accent);
+}
 #mainnav a:hover,
 #mainnav a[aria-current] {
   color: var(--accent);
@@ -255,6 +263,7 @@ a:hover .link svg,
   gap: 6%;
   align-items: center;
   padding-block: clamp(55px, 5vw, 88px);
+  padding-bottom: clamp(40px, 3.8vw, 60px);
 }
 .status {
   gap: 11px;
@@ -285,11 +294,35 @@ a:hover .link svg,
   max-width: 59ch;
 }
 
+#proyectos {
+  background: linear-gradient(white, #f9f8ff);
+}
+.experience {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(50px, 5vw, 76px) clamp(34px, 3.6vw, 52px);
+}
+.experience h2 {
+  font-size: clamp(34px, 3.25vw, 48px);
+}
+.experience em {
+  color: var(--accent);
+  font-style: normal;
+}
+.experience p {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.68;
+}
+.experience p + p {
+  margin-top: 14px;
+}
 .evidence {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 44px;
-  padding: 34px 0 45px;
+  padding: 34px 0 46px;
   border-top: 1px solid var(--line);
 }
 .evidence a {
@@ -376,7 +409,7 @@ a:hover .link svg,
 .journey {
   --wash: #f4f1ff;
   --light: #e2dbff;
-  padding: 92px 0;
+  padding: clamp(56px, 5vw, 78px) 0;
   border-top: 1px solid var(--line);
   background: linear-gradient(var(--wash), white 480px);
 }
@@ -384,12 +417,26 @@ a:hover .link svg,
   --wash: #f0edff;
 }
 .chapter {
-  margin-bottom: 64px;
-  max-width: 930px;
+  margin-bottom: clamp(42px, 4vw, 60px);
+}
+.chapter .eyebrow {
+  text-wrap: balance;
+}
+.chapter .question {
+  max-width: 72ch;
+  margin-top: 22px;
+  font:
+    720 clamp(21px, 1.85vw, 27px)/1.35 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.028em;
+  color: var(--accent);
+  text-wrap: balance;
+}
+.chapter .lead {
+  max-width: 80ch;
 }
 .track,
-.about,
-.split {
+.about {
   display: grid;
   grid-template-columns: 31% 1fr;
   gap: 9%;
@@ -464,7 +511,6 @@ a:hover .link svg,
 }
 .step p,
 .about p,
-.split p,
 #contacto p {
   font-size: clamp(17px, 1.32vw, 19px);
   line-height: 1.78;
@@ -493,22 +539,14 @@ a:hover .link svg,
   background: var(--ink);
 }
 
-#proyectos {
-  padding: 86px 0 26px;
+#proyectos-seleccionados {
+  padding: clamp(52px, 5vw, 76px) 0 26px;
   border-top: 1px solid var(--line);
   background: linear-gradient(#faf9ff, white 460px);
 }
-.split {
-  grid-template-columns: 1fr auto;
-  align-items: end;
-  gap: 7%;
-  margin-bottom: 56px;
-}
-.split h2 {
-  max-width: 22ch;
-}
-.split .link {
-  margin-top: 18px;
+#proyectos-seleccionados h2 {
+  max-width: 29ch;
+  margin-bottom: clamp(32px, 3.3vw, 48px);
 }
 .brief {
   display: grid;
@@ -731,14 +769,14 @@ blockquote {
     position: static;
   }
   .hero,
+  .experience,
   .evidence,
   .track,
-  .split,
   .about {
     display: block;
   }
   .hero {
-    padding: 44px 0;
+    padding: 44px 0 30px;
   }
   h1 {
     font-size: clamp(34px, 8.5vw, 52px);
@@ -750,8 +788,11 @@ blockquote {
     font-size: 12px;
     line-height: 1.5;
   }
-  .evidence {
-    padding: 15px 0 35px;
+  .experience {
+    padding-block: 44px 28px;
+  }
+  .experience h2 {
+    margin-bottom: 20px;
   }
   .evidence a,
   .evidence a + a {
@@ -776,15 +817,16 @@ blockquote {
   .summary .challenge {
     padding-left: 15px;
   }
-  .split {
-    margin-bottom: 35px;
-  }
 
   .evidence strong {
     font-size: clamp(33px, 8.2vw, 44px);
+    min-width: 3.25em;
+    justify-content: center;
   }
   .evidence b {
+    display: block;
     font-size: 14px;
+    text-wrap: balance;
   }
   .evidence p {
     font-size: 13px;
@@ -796,18 +838,20 @@ blockquote {
     width: 16px;
   }
   .evidence {
-    padding-block: 10px 24px;
+    padding-block: 0 16px;
   }
 
   .evidence a + a {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-  .journey,
-  #proyectos,
+  #proyectos-seleccionados,
   .about,
   #contacto {
     padding-block: 62px;
+  }
+  .journey {
+    padding-block: 54px;
   }
   .chapter {
     margin-bottom: 32px;
@@ -855,13 +899,9 @@ blockquote {
   }
   .step p,
   .about p,
-  .split p,
   #contacto p {
     font-size: 16px;
     line-height: 1.72;
-  }
-  .split p {
-    margin-top: 20px;
   }
   .about > div:first-child {
     position: static;

@@ -30,6 +30,7 @@
 }
 .lab-choices {
   padding-block: clamp(38px, 5.4vw, 80px);
+  padding-top: clamp(32px, 3.8vw, 60px);
 }
 .cl-intro {
   max-width: 930px;

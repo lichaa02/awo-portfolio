@@ -1,5 +1,5 @@
 {
-  "nav": ["Home", "How I work", "Projects", "Lab", "About me", "Contact"],
+  "nav": ["Home", "AI Lab", "Services", "Projects", "About me", "Contact"],
   "meta": [
     "Lisandro Islas | AI and Business Process Automation",
     "I build AI workspaces, automate business processes and connect systems. Try an interactive demo and explore my past projects."
@@ -16,16 +16,24 @@
     "Explore my work",
     "Explore what AI can do"
   ],
+  "experience": {
+    "label": "EXPERIENCE AND RESULTS",
+    "title": ["From everyday challenges to", "the solutions I built."],
+    "intro": [
+      "I started designing technology solutions while working in operations. Managing sales, analyzing profitability and coordinating teams helped me see where we needed a different way to work.",
+      "Here are some of the solutions I built to address those challenges."
+    ]
+  },
   "evidence": [
     {
       "value": "8,000+",
       "label": "Mercado Libre listings",
-      "detail": "The system evaluated each offer against its costs and the minimum margin we had set.",
+      "detail": "Automated price and profitability checks.",
       "id": "pricing"
     },
     {
       "value": "3",
-      "label": "teams working together",
+      "label": "Teams working together",
       "detail": "Ecommerce, warehouse and repair teams shared a single record for each return.",
       "id": "devoluciones"
     }
@@ -53,9 +61,12 @@
     ]
   },
   "method": [
-    "MERCADO LIBRE PRICING AND PROFITABILITY",
-    "How far could we lower our prices while maintaining our minimum profit margin?"
+    "FEATURED PROJECT · HOW I WORK",
+    "Automated pricing on Mercado Libre",
+    "How could we keep more than 8,000 listings competitive while protecting our margins?",
+    "This project shows how I approach a technology solution, from understanding the business challenge to building a system that makes pricing decisions automatically within agreed business rules."
   ],
+  "guideTitle": "How I work",
   "guide": ["01 Understand", "02 Analyze", "03 Design", "04 Implement"],
   "phases": [
     {
@@ -75,11 +86,7 @@
       "body": "I designed a pricing system that compared our Mercado Libre listings with competing offers. The goal was to secure the featured position in the catalog while meeting the commercial requirements and minimum margin for each listing.\n\nThe system ran on a schedule, evaluating offers and automatically adjusting eligible prices without manual intervention."
     }
   ],
-  "projects": [
-    "SELECTED PROJECTS",
-    "Different challenges. The same approach.",
-    "Explore the pricing case in four steps"
-  ],
+  "projects": ["SELECTED PROJECTS", "Different challenges. The same approach."],
   "returnStates": ["Claim denied", "Technical assessment pending"],
   "cases": [
     {

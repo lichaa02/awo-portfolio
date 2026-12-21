@@ -6,9 +6,9 @@ export const content = { es, en };
 export const phases = ["negocio", "analisis", "diseno", "implementacion"];
 export const sections = [
   "inicio",
-  "metodo",
-  "proyectos",
   "lab",
+  "servicios",
+  "proyectos",
   "sobre-mi",
   "contacto",
 ];

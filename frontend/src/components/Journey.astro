@@ -15,10 +15,12 @@ const c = content[lang];
     <div class="chapter">
       <div class="eyebrow">{c.method[0]}</div>
       <h2>{c.method[1]}</h2>
+      <p class="question">{c.method[2]}</p>
+      <p class="lead">{c.method[3]}</p>
     </div>
     <div class="track">
-      <nav class="guide" aria-label={c.nav[1]}>
-        <strong>{c.nav[1]}</strong>
+      <nav class="guide" aria-label={c.guideTitle}>
+        <strong>{c.guideTitle}</strong>
         <div>
           {phases.map((key, i) => (
             <a href={"#metodo-" + key} aria-label={c.guide[i]}>
@@ -50,7 +52,7 @@ const c = content[lang];
       </ul>
       <div class="actions">
         <strong>{c.result[2]}</strong>
-        <a class="btn primary" href="#proyectos">
+        <a class="btn primary" href="#proyectos-seleccionados">
           {c.result[3]} <ArrowDownRight size={18} />
         </a>
       </div>

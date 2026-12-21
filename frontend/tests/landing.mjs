@@ -20,8 +20,14 @@ function links(markup) {
 for (const lang of ["es", "en"]) {
   const html = readFileSync("dist/" + lang + "/index.html", "utf8");
   const data = JSON.parse(readFileSync("src/i18n/" + lang + ".json", "utf8"));
-  const section = (id) =>
-    html.split('id="' + id + '"')[1].split("</section>")[0];
+  // Pricing contains nested sections. Read through its closing action as well.
+  const sections = [...html.matchAll(/<section\b[^>]*\bdata-main\b[^>]*>/g)];
+  const order = sections.map(([tag]) => tag.match(/\bid="([^"]+)"/)[1]);
+  const section = (id) => {
+    const index = order.indexOf(id);
+    assert.notEqual(index, -1, id);
+    return html.slice(sections[index].index, sections[index + 1]?.index);
+  };
   test(lang + " has one continuous, non-indexable document", () => {
     assert.equal(html.match(/<h1[ >]/g)?.length, 1);
     assert.match(html, /name="robots" content="noindex"/);
@@ -34,28 +40,57 @@ for (const lang of ["es", "en"]) {
     );
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(ids.length, new Set(ids).size);
-    const order = [
+    assert.deepEqual(order, [
       "inicio",
-      "servicios",
-      "metodo",
-      "proyectos",
       "lab",
+      "servicios",
+      "proyectos",
+      "metodo",
+      "proyectos-seleccionados",
       "sobre-mi",
       "tecnologia",
       "contacto",
-    ];
-    assert.deepEqual(
-      ids.filter((id) => order.includes(id)),
-      order,
-    );
+    ]);
     for (const [, target] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(ids.includes(target), target);
     assert.doesNotMatch(html, /href="[^"]*\/(lab|projects)\//);
   });
   test(
+    lang + " follows the same six destinations in the main and mobile menu",
+    () => {
+      const menu = html.split('id="mainnav"')[1].split("</nav>")[0];
+      const items = links(menu);
+      assert.deepEqual(
+        items.map(([, href]) => href),
+        [
+          "#inicio",
+          "#lab",
+          "#servicios",
+          "#proyectos",
+          "#sobre-mi",
+          "#contacto",
+        ],
+      );
+      assert.deepEqual(
+        items.map(([, , inner]) => textContent(inner)),
+        lang === "es"
+          ? [
+              "Inicio",
+              "IA Lab",
+              "Servicios",
+              "Proyectos",
+              "Sobre mí",
+              "Contacto",
+            ]
+          : ["Home", "AI Lab", "Services", "Projects", "About me", "Contact"],
+      );
+      assert.match(html, /<button\b[^>]*aria-controls="mainnav"/);
+    },
+  );
+  test(
     lang + " renders the approved headline and gives the Lab priority",
     () => {
-      const hero = section("inicio").split('class="wrap evidence"')[0];
+      const hero = section("inicio");
       const h1 = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1];
       const parts =
         lang === "es"
@@ -81,25 +116,46 @@ for (const lang of ["es", "en"]) {
       assert.equal(textContent(actions[1][2]), data.actions[1]);
     },
   );
-  test(
-    lang + " links each service to the intended example after the metrics",
-    () => {
-      assert.ok(section("inicio").includes('class="wrap evidence"'));
-      const services = section("servicios");
-      assert.ok(textContent(services).includes(data.services.title));
-      const rows = links(services);
-      assert.deepEqual(
-        rows.map(([, href]) => href),
-        ["#lab", "#pricing", "#facturas", "#proyectos"],
-      );
-      rows.forEach(([, , inner], index) => {
-        const { title, body } = data.services.items[index];
-        const row = textContent(inner);
-        for (const label of ["0" + (index + 1), title, body])
-          assert.ok(row.includes(label), label);
-      });
-    },
-  );
+  test(lang + " links each service to the intended example", () => {
+    const services = section("servicios");
+    assert.ok(textContent(services).includes(data.services.title));
+    const rows = links(services);
+    assert.deepEqual(
+      rows.map(([, href]) => href),
+      ["#lab", "#pricing", "#facturas", "#proyectos"],
+    );
+    rows.forEach(([, , inner], index) => {
+      const { title, body } = data.services.items[index];
+      const row = textContent(inner);
+      for (const label of ["0" + (index + 1), title, body])
+        assert.ok(row.includes(label), label);
+    });
+  });
+  test(lang + " introduces the projects with both metrics exactly once", () => {
+    const experience = section("proyectos");
+    const heading = experience.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1];
+    const parts =
+      lang === "es"
+        ? ["De los problemas cotidianos a", "las soluciones que desarrollé."]
+        : ["From everyday challenges to", "the solutions I built."];
+    assert.equal(textContent(heading), parts.join(" "));
+    assert.equal(
+      textContent(heading.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)[1]),
+      parts[1],
+    );
+    const metrics = links(experience);
+    assert.deepEqual(
+      metrics.map(([, href]) => href),
+      ["#pricing", "#devoluciones"],
+    );
+    for (const { id, value, label, detail } of data.evidence) {
+      const metric = metrics.find(([, href]) => href === "#" + id);
+      assert.ok(metric, id);
+      for (const text of [value, label, detail])
+        assert.ok(textContent(metric[2]).includes(text), text);
+      assert.equal(textContent(html).split(detail).length - 1, 1, detail);
+    }
+  });
   test(
     lang + " preserves the original quote and separates inquiry from return",
     () => {
@@ -132,27 +188,45 @@ for (const lang of ["es", "en"]) {
     },
   );
   test(lang + " offers six commercial demos directly in the landing", () => {
-    assert.ok(html.includes('href="#lab">Lab</a>'));
+    const picker = section("lab");
     assert.deepEqual(
-      [...html.matchAll(/data-area="([^"]+)"/g)].map((m) => m[1]),
+      [...picker.matchAll(/data-area="([^"]+)"/g)].map((m) => m[1]),
       ["marketing", "sales", "finance", "logistics", "support", "management"],
     );
-    const picker = html.split('id="lab"')[1].split("</section>")[0];
     assert.doesNotMatch(
       picker,
       /AI Workspace Builder|data-start|<input|<select|<dialog|<textarea|interview\//,
     );
-    assert.equal(data.nav[4], lang === "es" ? "Sobre mí" : "About me");
   });
   test(lang + " has one guide, two briefs and compatible deep links", () => {
-    assert.equal(html.match(/class="guide"/g)?.length, 1);
-    assert.equal(html.match(/class="step"/g)?.length, 4);
-    assert.equal(html.match(/class="brief"/g)?.length, 2);
-    for (const { id } of data.evidence) {
-      assert.ok(html.includes('href="#' + id + '"'), id);
-    }
-    assert.match(html, /id="metodo"[^>]*>\s*<span class="alias" id="pricing"/);
-    for (const phase of ["negocio", "analisis", "diseno", "implementacion"]) {
+    const pricing = section("metodo");
+    const selected = section("proyectos-seleccionados");
+    const phases = ["negocio", "analisis", "diseno", "implementacion"];
+    const guides = pricing.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/g);
+    assert.equal(guides?.length, 1);
+    const label = lang === "es" ? "Cómo trabajo" : "How I work";
+    assert.ok(guides[0].includes('aria-label="' + label + '"'));
+    assert.ok(textContent(guides[0]).includes(label));
+    assert.deepEqual(
+      links(guides[0]).map(([, href]) => href),
+      phases.map((phase) => "#metodo-" + phase),
+    );
+    assert.ok(pricing.includes('id="pricing"'));
+    assert.ok(
+      links(pricing).some(
+        ([, href, inner]) =>
+          href === "#proyectos-seleccionados" &&
+          textContent(inner) === data.result.at(-1),
+      ),
+    );
+    assert.doesNotMatch(selected, /href="#(?:metodo|pricing)"/);
+    assert.deepEqual(
+      [...selected.matchAll(/<article\b[^>]*\bid="([^"]+)"/g)].map(
+        ([, id]) => id,
+      ),
+      ["facturas", "devoluciones"],
+    );
+    for (const phase of phases) {
       for (const id of ["metodo", "pricing", "facturas", "devoluciones"]) {
         const target = id + "-" + phase;
         assert.ok(html.includes('id="' + target + '"'), target);

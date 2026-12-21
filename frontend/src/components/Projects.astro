@@ -1,6 +1,5 @@
 ---
 import { content, phases, type Language } from "../i18n/content";
-import { ArrowUpRight } from "lucide-react";
 import ProjectScene from "./ProjectScene.astro";
 interface Props {
   lang: Language;
@@ -10,14 +9,7 @@ const c = content[Astro.props.lang];
 
 <div class="wrap">
   <div class="eyebrow">{c.projects[0]}</div>
-  <div class="split">
-    <h2>{c.projects[1]}</h2>
-
-    <a href="#pricing" class="link">
-      {c.projects[2]}
-      <ArrowUpRight size={17} />
-    </a>
-  </div>
+  <h2>{c.projects[1]}</h2>
   {c.cases.map((item, i) => (
     <article class="brief" id={item.id} data-main tabindex="-1">
       {phases.map((phase) => (

@@ -17,6 +17,7 @@ const blocks = Array.from(
   document.querySelectorAll<HTMLElement>("[data-main],.step"),
 );
 const links = Array.from(nav.querySelectorAll("a"));
+const menuSections = new Set(links.map((link) => link.hash.slice(1)));
 const guides = Array.from(document.querySelectorAll<HTMLElement>(".guide"));
 const mobile = matchMedia("(max-width: 800px)");
 root.classList.add("enhanced");
@@ -72,20 +73,13 @@ function update() {
   for (const block of blocks) {
     if (block.getBoundingClientRect().top > line) break;
     active = block.id;
-    if (block.hasAttribute("data-main"))
-      section = active === "servicios" ? "inicio" : active;
+    // Keep the parent menu entry active for its cases and deep links.
+    if (menuSections.has(active)) section = active;
   }
   const lab = labSection.getBoundingClientRect();
   if (lab.top <= top + 12 && lab.bottom > top + 24) section = active = "lab";
   if (bottom) section = active = "contacto";
-  mark(
-    links,
-    ["facturas", "devoluciones"].includes(section)
-      ? "proyectos"
-      : section === "tecnologia"
-        ? "sobre-mi"
-        : section,
-  );
+  mark(links, section);
   const selected = links.find((a) => a.hasAttribute("aria-current"));
   if (!mobile.matches) {
     navLine.style.transform = selected?.offsetWidth

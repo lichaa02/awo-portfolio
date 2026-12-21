@@ -67,6 +67,24 @@ const { copied, fallback } = copy(lang);
         </div>
       </div>
     </div>
+  </section>
+  <LabEntry lang={lang} />
+  <Services lang={lang} />
+
+  <section id="proyectos" data-main>
+    <div class="wrap experience">
+      <div>
+        <div class="eyebrow">{c.experience.label}</div>
+        <h2>
+          {c.experience.title[0]} <em>{c.experience.title[1]}</em>
+        </h2>
+      </div>
+      <div>
+        {c.experience.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </div>
     <div class="wrap evidence">
       {c.evidence.map((metric) => (
         <a href={"#" + metric.id}>
@@ -103,13 +121,11 @@ const { copied, fallback } = copy(lang);
       ))}
     </div>
   </section>
-  <Services lang={lang} />
   <Journey lang={lang} />
-  <section id="proyectos" data-main>
+  <section id="proyectos-seleccionados" data-main>
     <Projects lang={lang} />
   </section>
 
-  <LabEntry lang={lang} />
   <section id="sobre-mi" data-main class="wrap about">
     <div>
       <div class="eyebrow">{c.nav[4]}</div>

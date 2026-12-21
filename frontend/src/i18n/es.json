@@ -1,5 +1,5 @@
 {
-  "nav": ["Inicio", "Cómo trabajo", "Proyectos", "Lab", "Sobre mí", "Contacto"],
+  "nav": ["Inicio", "IA Lab", "Servicios", "Proyectos", "Sobre mí", "Contacto"],
   "meta": [
     "Lisandro Islas | IA y automatización de procesos para empresas",
     "Diseño soluciones de inteligencia artificial, automatización e integración de sistemas. Explorá una demo y conocé proyectos reales de análisis de negocio."
@@ -19,17 +19,28 @@
     "Conocé mis proyectos",
     "Explorá el potencial de la IA"
   ],
+  "experience": {
+    "label": "EXPERIENCIA Y RESULTADOS",
+    "title": [
+      "De los problemas cotidianos a",
+      "las soluciones que desarrollé."
+    ],
+    "intro": [
+      "Mi experiencia diseñando soluciones tecnológicas empezó desde adentro de las operaciones. Gestionando ventas, analizando rentabilidad y coordinando equipos, me encontré con procesos que necesitaban una forma diferente de trabajar.",
+      "Estas son algunas de las soluciones que desarrollé para resolverlos."
+    ]
+  },
   "evidence": [
     {
       "value": "8.000+",
-      "label": "publicaciones de Mercado Libre",
-      "detail": "El sistema evaluaba cada oferta según sus costos y el margen mínimo definido.",
+      "label": "Publicaciones de Mercado Libre",
+      "detail": "Evaluación automática de precios y rentabilidad.",
       "id": "pricing"
     },
     {
       "value": "3",
-      "label": "áreas coordinadas",
-      "detail": "Ecommerce, depósito y servicio técnico trabajaban sobre un mismo registro de devoluciones.",
+      "label": "Áreas coordinadas",
+      "detail": "Ecommerce, depósito y servicio técnico trabajando sobre un mismo registro.",
       "id": "devoluciones"
     }
   ],
@@ -56,9 +67,12 @@
     ]
   },
   "method": [
-    "PRICING Y RENTABILIDAD EN MERCADO LIBRE",
-    "¿Hasta dónde podíamos bajar el precio sin perder el margen mínimo?"
+    "PROYECTO DESTACADO · MI FORMA DE TRABAJAR",
+    "Automatización de precios en Mercado Libre",
+    "¿Cómo mantener competitivas más de 8.000 publicaciones sin comprometer la rentabilidad del negocio?",
+    "Este proyecto refleja cómo abordo el desarrollo de una solución tecnológica, desde entender el problema comercial hasta implementar un sistema capaz de tomar decisiones automáticamente bajo reglas de negocio definidas."
   ],
+  "guideTitle": "Cómo trabajo",
   "guide": ["01 Comprender", "02 Analizar", "03 Diseñar", "04 Implementar"],
   "phases": [
     {
@@ -79,9 +93,8 @@
     }
   ],
   "projects": [
-    "Proyectos seleccionados",
-    "Diferentes problemas. Una misma forma de trabajar.",
-    "Ver el caso de pricing en cuatro etapas"
+    "PROYECTOS SELECCIONADOS",
+    "Diferentes problemas. Una misma forma de trabajar."
   ],
   "returnStates": ["Compensación rechazada", "Revisión técnica pendiente"],
   "cases": [
