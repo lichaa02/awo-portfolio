@@ -1,0 +1,328 @@
+.cr-scene {
+  container: creative / inline-size;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  overflow: hidden;
+  width: 100%;
+}
+.cr-scene :is(svg, span) {
+  flex: none;
+}
+.cr-campaign,
+.cr-sales {
+  padding: clamp(14px, 4cqw, 24px);
+  font:
+    500 clamp(12px, 2.7cqw, 15px)/1.33 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.015em;
+}
+.cr-heading,
+.cr-heading strong,
+.cr-sources,
+.cr-sources span,
+.cr-email,
+.cr-account,
+.cr-draft strong {
+  display: flex;
+  align-items: center;
+}
+.cr-heading {
+  justify-content: space-between;
+  gap: 6px;
+  line-height: 1.2;
+}
+.cr-heading strong {
+  gap: 7px;
+  font:
+    800 clamp(14px, 3.5cqw, 19px)/1.22 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+.cr-heading strong svg {
+  color: var(--accent);
+}
+.cr-sources {
+  gap: 5px;
+}
+.cr-sources span,
+.cr-priority {
+  font-size: clamp(11px, 2.3cqw, 13px);
+  border-radius: 7px;
+  font-weight: 630;
+  background: #f2effe;
+  padding: 6px 8px;
+  gap: 5px;
+  color: #5134b5;
+}
+.cr-line {
+  margin: clamp(10px, 2.7cqw, 16px) 0;
+  height: 2px;
+  position: relative;
+  background: #eeebfb;
+  border-radius: 4px;
+}
+.cr-line i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #9065eb, #d4b9fa, #fccea0);
+  border-radius: inherit;
+  transform-origin: right;
+}
+.cr-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.5cqw, 16px);
+}
+.cr-art {
+  display: block;
+  width: 100%;
+  height: clamp(105px, 27cqw, 155px);
+  border-radius: 11px;
+  margin-bottom: 10px;
+}
+.cr-campaign small,
+.cr-campaign b {
+  display: block;
+}
+.cr-campaign small {
+  color: #5c3ec3;
+  font-size: clamp(11px, 2.15cqw, 12px);
+  font-weight: 680;
+  margin-bottom: 3px;
+}
+.cr-campaign b {
+  font-weight: 650;
+  text-wrap: pretty;
+}
+.cr-email,
+.cr-draft {
+  padding: clamp(10px, 2.6cqw, 15px);
+  margin-top: clamp(12px, 3.1cqw, 19px);
+  border-radius: 12px;
+  background: #f3f0ff;
+}
+.cr-email {
+  gap: 10px;
+}
+.cr-email > span {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 8cqw, 42px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--accent);
+}
+.cr-strips {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  margin: clamp(12px, 2.7cqw, 16px) 0;
+}
+.cr-strips i {
+  border-radius: 3px;
+  height: 6px;
+  background: #e6e6ef;
+}
+.cr-strips i:nth-child(-n + 3) {
+  background: var(--accent);
+}
+.cr-queue {
+  display: grid;
+  gap: 6px;
+}
+.cr-account {
+  min-height: clamp(44px, 9cqw, 53px);
+  gap: clamp(6px, 1.8cqw, 12px);
+  padding: 7px clamp(8px, 2cqw, 14px);
+  border-radius: 10px;
+  border: 1px solid #e4e5ee;
+  background: #fff;
+  position: relative;
+}
+.cr-account > span {
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 5.5cqw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #345162;
+  background: #d7ebfb;
+  font-weight: 700;
+}
+.cr-account small {
+  margin-left: auto;
+  text-align: right;
+  font-size: clamp(11px, 2.45cqw, 14px);
+  color: #555a70;
+}
+.cr-account:first-child {
+  border-color: #b6a5fb;
+  background: #f8f6ff;
+  z-index: 1;
+}
+.cr-account:first-child > span {
+  background: var(--accent);
+  color: #fff;
+}
+.cr-account:first-child small {
+  color: #5032ae;
+  font-weight: 640;
+}
+.cr-account:last-child > span {
+  background: #ffe2cf;
+  color: #824428;
+}
+.cr-draft strong {
+  gap: 6px;
+  font-size: clamp(11px, 2.35cqw, 13px);
+  color: #5836ca;
+  margin-bottom: 6px;
+}
+@container creative (max-width:347px) {
+  .cr-sources span {
+    padding: 6px;
+    gap: 3px;
+  }
+  .cr-account small {
+    max-width: 44%;
+  }
+}
+@container creative (max-width:295px) {
+  .cr-sources span svg,
+  .cr-heading strong svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cr-sources span {
+    animation: cr-input 0.62s ease both;
+  }
+  .cr-sources span + span {
+    animation-delay: 0.12s;
+  }
+  .cr-line i {
+    animation: cr-read 0.62s 0.28s ease-out backwards;
+  }
+  .cr-post {
+    animation: cr-compose 0.6s 0.56s cubic-bezier(0.25, 0.75, 0.2, 1) backwards;
+  }
+  .cr-post + .cr-post {
+    animation-delay: 0.88s;
+  }
+  .cr-still {
+    animation: cr-place 0.62s 0.88s cubic-bezier(0.19, 0.8, 0.22, 1) backwards;
+  }
+  .cr-post + .cr-post .cr-still {
+    animation-delay: 1.19s;
+  }
+  .cr-email {
+    animation: cr-compose 0.52s 1.56s ease-out backwards;
+  }
+  .cr-email svg {
+    animation: cr-letter 0.54s 1.91s ease-out backwards;
+  }
+  .cr-strips i:nth-child(-n + 3) {
+    animation: cr-mark 0.4s 0.12s ease backwards;
+  }
+  .cr-strips i:nth-child(2) {
+    animation-delay: 0.24s;
+  }
+  .cr-strips i:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  .cr-priority {
+    animation: cr-input 0.58s 0.52s ease backwards;
+  }
+  .cr-account {
+    animation: cr-sort 0.8s 0.55s cubic-bezier(0.35, 0.01, 0.21, 1) backwards;
+  }
+  .cr-account:first-child {
+    animation-name: cr-lead;
+  }
+  .cr-draft {
+    animation: cr-paper 0.48s 1.37s ease-out backwards;
+  }
+  .cr-draft > div {
+    animation: cr-write 0.58s 1.76s ease-out backwards;
+  }
+}
+@keyframes cr-input {
+  0% {
+    opacity: 0.3;
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cr-read {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes cr-compose {
+  from {
+    opacity: 0.18;
+    transform: translateY(10px);
+  }
+}
+@keyframes cr-place {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes cr-letter {
+  0% {
+    opacity: 0.4;
+    transform: translateX(-4px) rotate(-14deg);
+  }
+  60% {
+    transform: translateX(2px) rotate(6deg);
+  }
+}
+@keyframes cr-mark {
+  from {
+    background: #e6e6ef;
+  }
+}
+@keyframes cr-sort {
+  0% {
+    transform: translateY(calc(-100% - 6px));
+  }
+  50% {
+    transform: translate(-2%, -50%);
+    opacity: 0.46;
+  }
+}
+@keyframes cr-lead {
+  0% {
+    transform: translateY(calc(200% + 12px));
+    background: #fff;
+    border-color: #e4e5ee;
+  }
+  50% {
+    transform: translate(3%, 100%);
+    box-shadow: 0 6px 20px #39269035;
+  }
+}
+@keyframes cr-paper {
+  from {
+    opacity: 0.1;
+    transform: translateY(-8px) scaleY(0.8);
+  }
+}
+@keyframes cr-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

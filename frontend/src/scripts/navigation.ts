@@ -148,7 +148,10 @@ locale.addEventListener("click", (e) => {
       : header.offsetHeight) + 20;
   let index = -1,
     nearest = Infinity;
-  if (!atStart && scrollY > 2 && active !== "contacto") {
+  // The Lab restores its selected example separately. Its static selector is hidden.
+  const inExample =
+    active === "lab" && labSection.querySelector(".lab-choices[hidden]");
+  if (!atStart && !inExample && scrollY > 2 && active !== "contacto") {
     readingElements.forEach((el, i) => {
       // The sticky column stays in view while the reader moves down the text.
       if (!mobile.matches && el.closest(".about > div:first-child")) return;

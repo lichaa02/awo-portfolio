@@ -24,13 +24,17 @@ for (const lang of ["es", "en"]) {
       assert.ok(ids.includes(target), target);
     assert.doesNotMatch(html, /href="[^"]*\/(lab|projects)\//);
   });
-  test(lang + " exposes the builder through both launch modes", () => {
+  test(lang + " offers six commercial demos directly in the landing", () => {
     assert.ok(html.includes('href="#lab">Lab</a>'));
-    assert.ok(
-      html.includes('data-start="example"') &&
-        html.includes('data-start="custom"'),
+    assert.deepEqual(
+      [...html.matchAll(/data-area="([^"]+)"/g)].map((m) => m[1]),
+      ["marketing", "sales", "finance", "logistics", "support", "management"],
     );
-    assert.doesNotMatch(html, /Interactive Lab · (En preparación|Coming soon)/);
+    const picker = html.split('id="lab"')[1].split("</section>")[0];
+    assert.doesNotMatch(
+      picker,
+      /AI Workspace Builder|data-start|<input|<select|<dialog|<textarea|interview\//,
+    );
     assert.equal(data.nav[4], lang === "es" ? "Sobre mí" : "About me");
   });
   test(lang + " has one guide, two briefs and compatible deep links", () => {
