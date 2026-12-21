@@ -12,91 +12,83 @@
     "Today I work with teams to understand how they make decisions, spot where they lose time or margin, and build tools that fit their day-to-day work."
   ],
   "actions": ["See how I work", "Explore projects"],
-  "feature": [
-    "An everyday decision",
-    "Should we match the catalog price?",
-    "I combined Mercado Libre pricing with current product costs from the ERP and selling expenses to check each offer against a minimum margin.",
-    "Explore the pricing case"
-  ],
   "evidence": [
-    "Pricing · Two systems connected to assess offers",
-    "Invoices · A prototype for reviewing supplier invoices",
-    "Returns · One shared record for ecommerce, warehouse and repair teams"
+    {
+      "value": "8,000+",
+      "label": "Mercado Libre listings",
+      "detail": "The system evaluated each offer against its costs and the minimum margin we had set.",
+      "id": "pricing"
+    },
+    {
+      "value": "3",
+      "label": "teams working together",
+      "detail": "Ecommerce, warehouse and repair teams shared a single record for each return.",
+      "id": "devoluciones"
+    }
   ],
   "method": [
-    "How I work",
-    "Before I choose a tool, I want to understand the decision the person using it needs to make."
+    "HOW I WORK / MERCADO LIBRE PRICING AND PROFITABILITY",
+    "How far could we lower our prices while maintaining our minimum profit margin?",
+    "Before I choose a tool, I want to understand the decision the person using it needs to make. On Mercado Libre, we had to decide whether it made sense to match the price needed to win the top spot in the catalog."
   ],
   "guide": ["01 Understand", "02 Analyze", "03 Design", "04 Implement"],
   "phases": [
     {
-      "name": "Business understanding",
-      "question": "How does the work get done today?",
-      "body": "I ask the person doing the work to walk me through a recent example. I follow the information from the moment it arrives to the decision it informs. I pay close attention to what happens when the process deviates from the standard workflow.",
-      "link": "See who handles a return"
+      "name": "01 Business understanding",
+      "question": "How did we make that decision?",
+      "body": [
+        "I start by observing the person doing the work. In this case, I was the one comparing our listings with competing offers for the same product. The price we needed to compete was easy to see. Working out how much we would keep from each sale took more effort.",
+        "With over 8,000 listings, reviewing them one at a time was impractical. The tool had to evaluate offers in bulk while applying the rules specific to each listing."
+      ]
     },
     {
-      "name": "Analysis",
-      "question": "Where does the problem lie?",
-      "body": "I compare cases to see which details could change the decision. Two listings at the same price can leave very different margins depending on the commission and who pays for shipping.",
-      "link": "See how I assess an offer"
+      "name": "02 Analysis",
+      "question": "What could change the outcome?",
+      "body": [
+        "To understand what made an offer profitable, I broke down the cost of each sale. I factored in commissions, fixed fees, shipping and taxes alongside the cost of the product. Two listings at the same price could leave us with very different margins."
+      ]
     },
     {
-      "name": "Solution design",
-      "question": "What should the tool handle, and where do people need to decide?",
-      "body": "I work out what each team needs to see, which rules always apply and when someone needs to review an exception. Then I design the workflow, including how to correct a mistake.",
-      "link": "Explore the invoice review workflow"
+      "name": "03 Solution design",
+      "question": "What rule could we apply across thousands of listings?",
+      "body": [
+        "I designed the spreadsheet to compare the margin at the competitive catalog price with our minimum. I made the pricing rules adjustable so we could update them as conditions changed and see which cost pushed an offer below the threshold."
+      ]
     },
     {
-      "name": "Implementation",
-      "question": "How do we put it to work?",
-      "body": "I choose the tool that fits the process. Sometimes a spreadsheet connected to existing systems is enough. Other times the team needs an app. I build a first version, test everyday cases and exceptions, and refine it based on what I find.",
-      "link": "See how I connected Mercado Libre and the ERP"
+      "name": "04 Implementation",
+      "question": "How did I put that rule into practice?",
+      "body": [
+        "I connected Google Sheets to the Mercado Libre and ERP APIs. For each listing, the system retrieved the price needed to win the top spot in the catalog and the latest product cost. It calculated the margin and automatically updated the price if the offer met our minimum."
+      ]
     }
   ],
   "projects": [
-    "Three problems I encountered firsthand",
-    "Each project started with a decision that called for better information. Choose a case to follow the path from the first question to a working tool."
+    "SELECTED PROJECTS",
+    "Different challenges. The same approach.",
+    "Both projects grew out of work I knew firsthand. One involved spotting cost changes across invoices from different suppliers. The other involved tracking what happened to an item after it was returned.",
+    "Explore the pricing case in four steps"
   ],
   "cases": [
     {
-      "id": "pricing",
-      "title": "Mercado Libre pricing and profitability",
-      "status": "Internal tool",
-      "question": "How far could we lower our prices while maintaining our minimum profit margin?",
-      "paragraphs": [
-        "When I managed listings on Mercado Libre, I compared our offers with others for the same product. The price we needed to compete was easy to see. Figuring out whether we could profitably match it took more work. With over 8,000 listings, reviewing them one at a time was impractical. That scale shaped the design of the tool. It had to evaluate offers in bulk while applying the rules specific to each listing.",
-        "To assess an offer, I also had to account for commissions, fixed fees, shipping and taxes. I broke those costs out so I could compare the remaining margin with our target.",
-        "I wanted anyone reviewing a listing to understand why an offer cleared the threshold or fell short. I designed the spreadsheet around that comparison and made the commercial rules adjustable as conditions changed.",
-        "I connected Google Sheets to the Mercado Libre and ERP APIs. The tool brought together the competitive catalog price and the latest product cost, then applied the relevant rules to evaluate each offer."
-      ],
-      "closing": "Everything we needed to make a pricing decision was available in a single view. We could compare the price needed to compete with the margin it would leave and see which cost made the difference."
-    },
-    {
       "id": "facturas",
+      "context": "01 / ADMINISTRATION AND PURCHASING · FUNCTIONAL PROTOTYPE",
       "title": "Automated supplier invoice processing",
-      "status": "Functional prototype for retail operations",
-      "question": "How could we identify cost changes without checking every invoice line against the ERP?",
-      "paragraphs": [
-        "When I reviewed invoices with the administrative team, each supplier listed products, quantities and amounts differently. Before we could tell whether a cost had changed, we had to match the item to its ERP record and make sure we were comparing costs for the same unit of purchase.",
-        "An apparent price change could come down to how a supplier billed us. If an invoice showed a price per case and the ERP stored a cost per unit, comparing the two would trigger a false alarm. I identified the rules needed to put each supplier’s costs on the same basis as the ERP.",
-        "I designed a workflow that lets the operator validate proposed changes and apply them automatically with one click. The design includes a configurable percentage threshold. If an item’s cost rises or falls by more than that percentage, the change is excluded from the batch and flagged for individual review.",
-        "I built a web app that extracts data from the original invoice and standardizes it using supplier-specific rules. It then matches each item to its ERP record, compares the normalized cost with the recorded cost and generates a file of proposed changes for the operator to review and approve."
-      ],
-      "closing": "The file lets the team focus on items whose costs have changed, see the difference and decide which adjustments to make."
+      "challenge": "The challenge was to identify cost changes when suppliers used different formats for items, quantities and amounts.",
+      "solution": "I built a web app that standardizes invoice data using supplier-specific rules. It matches each item to its ERP record, compares costs and generates a file of proposed changes.",
+      "outcome": "The team can see which costs changed, by how much and which differences need a closer look before updating prices.",
+      "indicator": "Invoice cost vs. ERP cost",
+      "tags": ["DATA NORMALIZATION", "ERP INTEGRATION", "PYTHON"]
     },
     {
       "id": "devoluciones",
+      "context": "02 / AFTER-SALES OPERATIONS · INTERNAL TOOL",
       "title": "Returns tracking",
-      "status": "Internal tool",
-      "question": "What happens to a product when a claim is denied?",
-      "paragraphs": [
-        "When I took over returns tracking, a case could move between ecommerce, the warehouse and the repair team. To answer a customer, I needed to know what had happened with the sale, where the item was and who needed to act next.",
-        "When an item we had shipped in good condition came back damaged, we filed a claim with the marketplace for compensation. I saw an opportunity to recover some of the item’s value even if the marketplace denied our claim. Would it be worth repairing the item and reselling it through an outlet?",
-        "I designed a record for each return, with status fields and permissions tailored to each team. Warehouse staff could document the item’s condition on arrival, technicians could assess whether it could be repaired, and the ecommerce team could record the marketplace’s response. A claim could be marked as denied while the technical assessment was still pending.",
-        "Previously, each team worked independently. To check the status of a return, the person coordinating it had to contact each team separately. I built a Google Sheets tool that brought together sales, invoice and product data from the ERP. Each team updated its part of the shared record, so everyone could see what had been done, what was still pending and who needed to act next."
-      ],
-      "closing": "We could close a claim and still keep an outstanding task visible, such as deciding whether the item was worth repairing for resale."
+      "challenge": "To check the status of a return, the person coordinating it had to contact the ecommerce, warehouse and repair teams separately.",
+      "solution": "I built a shared record in Google Sheets using sales, invoice and product data from the ERP. Each team could update its part and see what was still pending and who needed to act next.",
+      "outcome": "If an item came back damaged and the marketplace denied our claim for compensation, the team could still assess whether it was worth repairing the item for resale through an outlet.",
+      "indicator": "1 shared record per return",
+      "tags": ["GOOGLE SHEETS", "REVERSE LOGISTICS", "PROCESS DESIGN"]
     }
   ],
   "lab": [
@@ -106,11 +98,7 @@
   "about": [
     "From managing sales to building the tools I needed",
     "I got my start in ecommerce answering customer questions, creating listings and coordinating shipments. Later I took responsibility for returns and claims. Solving one customer’s problem often meant understanding how several teams worked together.",
-    "I started building tools to answer questions I faced every day.",
-    "How profitable is each listing? How much would we keep if we lowered our price to win the top spot in Mercado Libre’s catalog?",
-    "Those questions led me to build a system that connected our ERP and Mercado Libre through their APIs. For each listing, it retrieved the price needed to win the top spot, calculated the actual margin at that price and compared it with our minimum. If the margin met that threshold, the system updated the price automatically.",
-    "Later, while reviewing supplier invoices with the administrative team, I began exploring which parts of the work I could automate. Each supplier presented the information differently. How could we tell which product costs had changed without checking every invoice line against the ERP?",
-    "I built a web app that processes invoices, converts supplier data into a common format and matches each item to its record in the ERP. The team can then see which costs changed, by how much and which differences need a closer look before updating prices.",
+    "I started building tools to answer questions I faced every day. As I worked with other teams, I began asking similar questions about their work. What information do they need to move forward? Which tasks take longer than they should?",
     "What I enjoy most is sitting down with someone who knows a task inside out, finding out where things get difficult and coming back with a first version we can test together."
   ],
   "tech": [
@@ -122,13 +110,20 @@
     "I’m open to joining a remote team or taking on a focused project. If there’s a decision your team struggles with or a task you repeat every day, I’d like to hear how you handle it today."
   ],
   "contactActions": ["Email me", "Back to top"],
-  "links": [
-    "Read case",
-    "Back to the method",
-    "Next project",
-    "Explore my background",
-    "All projects",
-    "Skip to content",
-    "Menu"
+  "links": ["Skip to content", "Menu"],
+  "result": [
+    "The result",
+    "We could apply the same pricing criteria across the catalog and see why a particular offer fell short.",
+    "2 CONNECTED SYSTEMS · MERCADO LIBRE AND ERP",
+    "Explore other projects"
+  ],
+  "states": ["Claim denied", "Technical assessment pending"],
+  "labels": [
+    "Illustrative data",
+    "Meets minimum margin",
+    "Below minimum margin",
+    "Price updated",
+    "Per case",
+    "Per unit"
   ]
 }

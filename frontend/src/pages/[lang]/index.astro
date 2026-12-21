@@ -2,7 +2,6 @@
 import Site from "../../layouts/Site.astro";
 import Journey from "../../components/Journey.astro";
 import Projects from "../../components/Projects.astro";
-import Visual from "../../components/Visual.astro";
 import { languages, content } from "../../i18n/content";
 import {
   ArrowDown,
@@ -32,6 +31,8 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
           {c.headline.slice(0, split)}
           <em>{c.headline.slice(split)}</em>
         </h1>
+      </div>
+      <div class="statement">
         {c.intro.map((x) => (
           <p class="lead">{x}</p>
         ))}
@@ -46,25 +47,16 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
           </a>
         </div>
       </div>
-      <aside class="feature">
-        <div class="eyebrow">{c.feature[0]}</div>
-        <h2>{c.feature[1]}</h2>
-        <Visual lang={lang} kind="hero" step={0} />
-        <p>{c.feature[2]}</p>
-        <a class="link" href="#pricing">
-          {c.feature[3]} <ArrowDownRight size={18} />
-        </a>
-      </aside>
     </div>
     <div class="wrap evidence">
-      {c.evidence.map((s, i) => (
-        <a href={"#" + c.cases[i].id}>
-          <strong>
-            {s.split(" · ")[0]}
-            <span class="sr-only"> · </span>
-            <ArrowDownRight size={17} />
-          </strong>
-          <span>{s.split(" · ")[1]}</span>
+      {c.evidence.map((metric) => (
+        <a href={"#" + metric.id}>
+          <strong>{metric.value}</strong>
+          <div>
+            <b>{metric.label}</b>
+            <p>{metric.detail}</p>
+          </div>
+          <ArrowDownRight size={19} />
         </a>
       ))}
     </div>
@@ -73,9 +65,7 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
   <section id="proyectos" data-main>
     <Projects lang={lang} />
   </section>
-  {c.cases.map((_, index) => (
-    <Journey lang={lang} index={index} />
-  ))}
+
   <section id="lab" class="lab" data-main>
     <div class="wrap">
       <FlaskConical size={30} />
@@ -91,9 +81,7 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
     <div>
       {c.about
         .slice(1)
-        .map((s, i) =>
-          i === 2 || i === 6 ? <blockquote>{s}</blockquote> : <p>{s}</p>,
-        )}
+        .map((s, i) => (i === 2 ? <blockquote>{s}</blockquote> : <p>{s}</p>))}
       <h3>{c.tech[0]}</h3>
       <p>{c.tech[1]}</p>
     </div>

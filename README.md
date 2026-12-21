@@ -1,4 +1,4 @@
-# Lisandro Islas · Portfolio v2
+# Lisandro Islas · Portfolio · Handoff 05
 
 This static Astro site serves a continuous story in Spanish and English. It uses the existing base path and needs no backend, external fonts, analytics or live data.
 
@@ -20,9 +20,9 @@ Open /awo-portfolio/es/ or /awo-portfolio/en/ at the printed origin. Use npm run
 ## Structure
 
 - src/i18n/es.json and en.json contain the paired editorial copy. Keep paragraph order and stable project IDs aligned. Labels and examples for diagrams are separate in diagrams.ts.
-- Journey.astro renders the method and all three cases using shared phase keys. Visual.astro renders HTML and SVG at build time. Illustration data is synthetic and does not represent results or current marketplace rates.
+- Journey.astro tells the four phases through one pricing case. Projects.astro renders the invoice and returns briefs. The #pricing and #pricing-* aliases point to the method and its phases. Older links to invoice and returns phases point to their respective briefs. Visual.astro renders HTML and SVG at build time. Illustration data is synthetic and does not represent results or current marketplace rates.
 - navigation.ts progressively enhances native links with section highlighting, mobile navigation and language switching. A short-lived reading position in session storage helps restore context across languages. Fragment links still work without storage or JavaScript.
-- The Lab is a short placeholder. Prior React samples, pricing calculations and tests remain in src/demos and tests. Legacy catalog and demo routes redirect to the appropriate anchors. The previous layout and styles are preserved on main at 02062cf.
+- The Lab is a short placeholder. Prior React samples, pricing calculations and tests remain in src/demos and tests. Legacy catalog and demo routes redirect to the appropriate anchors. The previous layout and styles are preserved at 1b6dc30.
 
 ## Review before release
 

@@ -23,19 +23,26 @@ for (const lang of ["es", "en"]) {
       assert.ok(ids.includes(target), target);
     assert.doesNotMatch(html, /href="[^"]*\/(lab|projects)\//);
   });
-  test(lang + " has four complete journeys and paired phase links", () => {
+  test(lang + " has one guide, two briefs and compatible deep links", () => {
+    assert.equal(html.match(/class="guide"/g)?.length, 1);
+    assert.equal(html.match(/class="step"/g)?.length, 4);
+    assert.equal(html.match(/class="brief"/g)?.length, 2);
+    for (const { id } of data.evidence) {
+      assert.ok(html.includes('href="#' + id + '"'), id);
+    }
+    assert.match(html, /id="metodo"[^>]*>\s*<span class="alias" id="pricing"/);
     for (const phase of ["negocio", "analisis", "diseno", "implementacion"]) {
       for (const id of ["metodo", "pricing", "facturas", "devoluciones"]) {
         const target = id + "-" + phase;
         assert.ok(html.includes('id="' + target + '"'), target);
-        assert.ok(html.includes('href="#' + target + '"'), target);
+        assert.equal(html.includes('href="#' + target + '"'), id === "metodo");
       }
-      assert.equal(html.split('href="#metodo-' + phase + '"').length - 1, 4);
+      assert.equal(html.split('href="#metodo-' + phase + '"').length - 1, 1);
     }
   });
   test(lang + " includes full narrative paragraphs", () => {
     const body = html
-      .replace(/<[^>]+>/g, "")
+      .replace(/<[^>]+>/g, " ")
       .replaceAll("&amp;", "&")
       .replace(/\s+/g, " ");
     const blocks = [
@@ -46,8 +53,21 @@ for (const lang of ["es", "en"]) {
       ...data.about,
       ...data.tech,
       ...data.contact,
-      ...data.phases.flatMap((x) => [x.question, x.body, x.link]),
-      ...data.cases.flatMap((x) => [x.question, ...x.paragraphs, x.closing]),
+      ...data.lab,
+      ...data.result,
+      ...data.labels,
+      ...data.states,
+      ...data.evidence.flatMap((x) => [x.value, x.label, x.detail]),
+      ...data.phases.flatMap((x) => [x.name, x.question, ...x.body]),
+      ...data.cases.flatMap((x) => [
+        ...x.context.split(" · "),
+        x.title,
+        x.challenge,
+        x.solution,
+        x.outcome,
+        x.indicator,
+        ...x.tags,
+      ]),
     ];
     for (const text of blocks) assert.ok(body.includes(text), text);
   });

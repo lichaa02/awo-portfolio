@@ -6,7 +6,11 @@ const root = document.documentElement;
 const progress = byId("reading");
 const header = document.querySelector("header")!;
 const labSection = byId("lab");
-const readingElements = "p,h1,h2,h3,blockquote,figure,.closing,.actions";
+// Both languages render the same blocks in the same order. The visible
+// paragraph can belong to a different section than the highlighted anchor.
+const readingElements = document.querySelectorAll<HTMLElement>(
+  "main :is(p,h1,h2,h3,blockquote,figure,.actions,.evidence a,.insight,.tags,.eyebrow)",
+);
 const blocks = Array.from(
   document.querySelectorAll<HTMLElement>("[data-main],.step"),
 );
@@ -69,9 +73,7 @@ function update() {
   if (bottom) section = active = "contacto";
   mark(
     links,
-    ["pricing", "facturas", "devoluciones"].includes(section)
-      ? "proyectos"
-      : section,
+    ["facturas", "devoluciones"].includes(section) ? "proyectos" : section,
   );
   for (const track of journeys) {
     const current =
@@ -79,7 +81,13 @@ function update() {
       track.steps[0];
     mark(track.links, current.id);
   }
-  if (locale.hash !== "#" + active) locale.hash = active;
+  const fragment = location.hash.slice(1);
+  const alias = byId(fragment);
+  const target =
+    alias?.classList.contains("alias") && alias.parentElement?.id === active
+      ? fragment
+      : active;
+  if (locale.hash !== "#" + target) locale.hash = target;
   progress.style.transform =
     "scaleX(" + scrollY / Math.max(1, root.scrollHeight - innerHeight) + ")";
 }
@@ -114,20 +122,36 @@ locale.addEventListener("click", (e) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   update();
   const anchor = byId(active);
-  const line = header.offsetHeight + (mobile.matches ? 108 : 30);
-  const elements = [...anchor.querySelectorAll(readingElements)];
-  let index = -1;
-  elements.forEach((x, i) => {
-    if (x.getBoundingClientRect().top <= line) index = i;
-  });
-  const r = elements[index]?.getBoundingClientRect();
-  if (active === "contacto" || (r && line > r.bottom + 50)) index = -1;
+  const atStart =
+    Math.abs(
+      anchor.getBoundingClientRect().top -
+        parseFloat(getComputedStyle(anchor).scrollMarginTop),
+    ) <= 2;
+  const guide = guides[0].getBoundingClientRect();
+  const line =
+    (guide.top <= header.offsetHeight + 2 && mobile.matches
+      ? Math.max(header.offsetHeight, guide.bottom)
+      : header.offsetHeight) + 20;
+  let index = -1,
+    nearest = Infinity;
+  if (!atStart && scrollY > 2 && active !== "contacto") {
+    readingElements.forEach((el, i) => {
+      const r = el.getBoundingClientRect();
+      const distance = Math.max(r.top - line, line - r.bottom, 0);
+      if (r.height && distance < nearest) {
+        index = i;
+        nearest = distance;
+      }
+    });
+  }
+  const r = readingElements[index]?.getBoundingClientRect();
   try {
     sessionStorage.setItem(
       key,
       JSON.stringify({
         url: locale.href,
         index,
+        line,
         offset: r ? (line - r.top) / r.height : 0,
         time: Date.now(),
       }),
@@ -146,17 +170,11 @@ async function restore() {
     )
       return;
     await document.fonts.ready;
-    const el = byId(location.hash.slice(1))?.querySelectorAll(readingElements)[
-      state.index
-    ];
-    if (!el) return;
+    const el = readingElements[state.index];
+    if (!el || !Number.isFinite(state.line)) return;
     const r = el.getBoundingClientRect();
     window.scrollBy({
-      top:
-        r.top +
-        state.offset * r.height -
-        header.offsetHeight -
-        (mobile.matches ? 108 : 30),
+      top: r.top + state.offset * r.height - state.line,
       behavior: "instant",
     });
   } catch {}

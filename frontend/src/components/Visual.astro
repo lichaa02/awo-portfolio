@@ -1,4 +1,5 @@
 ---
+import { content } from "../i18n/content";
 import { diagrams } from "../i18n/diagrams";
 import type { Language } from "../i18n/content";
 import {
@@ -28,6 +29,7 @@ interface Props {
 }
 const { lang, kind, step } = Astro.props;
 const t = diagrams[lang];
+const labels = content[lang].labels;
 const k = kind + step;
 const flow = (
   { metodo0: 0, metodo3: 2, facturas3: 3, facturas0: 4, pricing3: 5 } as Record<
@@ -139,6 +141,9 @@ const rows = [
           <b>
             {t.margin} {margin}%
           </b>
+          <span class="decision">
+            {Number(margin) >= 15 ? labels[1] : labels[2]}
+          </span>
         </div>
       ))}
       <div class="threshold">{t.min} 15%</div>
@@ -171,7 +176,7 @@ const rows = [
         </thead>
         <tbody>
           {rows.map(([id, p, s, m]) => (
-            <tr>
+            <tr class:list={{ chosen: id === "A" }}>
               <td>{id}</td>
               <td>{money(+p)}</td>
               <td>{money(+s)}</td>
@@ -185,7 +190,7 @@ const rows = [
   {k === "pricing1" && (
     <>
       <strong>
-        {t.offer} A · {money(10000)}
+        {t.rows[0]} A · {money(10000)}
       </strong>
       <div class="stack detailed" aria-hidden="true">
         {distribution.map((n) => (
@@ -288,5 +293,5 @@ const rows = [
       )}
     </>
   )}
-  <figcaption>{t.note}</figcaption>
+  <figcaption>{kind === "pricing" ? labels[0] : t.note}</figcaption>
 </figure>

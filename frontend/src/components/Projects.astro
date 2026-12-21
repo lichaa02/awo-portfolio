@@ -1,6 +1,6 @@
 ---
-import { content, type Language } from "../i18n/content";
-import { ArrowDownRight } from "lucide-react";
+import { content, phases, type Language } from "../i18n/content";
+import { ArrowUpRight, ArrowRight, Package, Box, Database } from "lucide-react";
 interface Props {
   lang: Language;
 }
@@ -8,24 +8,61 @@ const c = content[Astro.props.lang];
 ---
 
 <div class="wrap">
-  <div class="eyebrow">{c.nav[2]}</div>
+  <div class="eyebrow">{c.projects[0]}</div>
   <div class="split">
-    <h2>{c.projects[0]}</h2>
-    <p>{c.projects[1]}</p>
-  </div>
-  <div class="catalog">
-    {c.cases.map((item, i) => (
-      <a href={"#" + item.id} class={item.id}>
-        <span class="num">0{i + 1}</span>
-        <div>
-          <h3>{item.title}</h3>
-          <span class="state">{item.status}</span>
-        </div>
-        <p>{item.question}</p>
-        <span class="link">
-          {c.links[0]} <ArrowDownRight size={18} />
-        </span>
+    <h2>{c.projects[1]}</h2>
+    <div>
+      <p>{c.projects[2]}</p>
+      <a href="#pricing" class="link">
+        {c.projects[3]}
+        <ArrowUpRight size={17} />
       </a>
-    ))}
+    </div>
   </div>
+  {c.cases.map((item, i) => (
+    <article class="brief" id={item.id} data-main tabindex="-1">
+      {phases.map((phase) => (
+        <span class="alias" id={item.id + "-" + phase}></span>
+      ))}
+      <div class="context">
+        <div class="eyebrow">{item.context.split(" · ")[0]}</div>
+        <h3>{item.title}</h3>
+        <div class="state">{item.context.split(" · ")[1]}</div>
+      </div>
+      <div class="summary">
+        <p class="challenge">{item.challenge}</p>
+        <p>{item.solution}</p>
+        <p>{item.outcome}</p>
+        {i === 0 ? (
+          <div class="insight">
+            <strong>{item.indicator}</strong>
+            <div class="units">
+              <Package size={18} />
+              {c.labels[4]}
+              <ArrowRight size={15} />
+              <Box size={18} />
+              {c.labels[5]}
+              <span>↔</span>
+              <Database size={17} />
+              ERP
+            </div>
+          </div>
+        ) : (
+          <div class="insight">
+            <strong>{item.indicator}</strong>
+            <div class="states">
+              {c.states.map((x) => (
+                <span>{x}</span>
+              ))}
+            </div>
+          </div>
+        )}
+        <ul class="tags">
+          {item.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  ))}
 </div>

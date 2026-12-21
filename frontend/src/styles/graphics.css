@@ -509,3 +509,69 @@
     font-size: 11px;
   }
 }
+
+.chosen {
+  background: #dfd7ff;
+  color: #3c238d;
+  font-weight: 700;
+}
+.visual .chosen td:first-child {
+  box-shadow: inset 3px 0 var(--accent);
+  padding-left: 11px;
+}
+.decision {
+  grid-column: 1/-1;
+  color: #09694b;
+  font-weight: 650;
+  font-size: 13px;
+}
+.barRow + .barRow .decision {
+  color: #924811;
+}
+.sync .sources strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.calc,
+.update {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border-radius: 10px;
+  text-align: center;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+.calc {
+  background: var(--accent);
+  color: white;
+}
+.calc b {
+  font-size: 13px;
+  padding: 3px 9px;
+  border: 1px solid #ffffff70;
+  border-radius: 6px;
+}
+.down {
+  margin: 7px auto;
+  color: var(--accent);
+}
+.update {
+  background: #ddf7ee;
+  color: #075943;
+}
+.seen .update {
+  animation: rise 0.4s ease-out 0.55s backwards;
+}
+@media (max-width: 500px) {
+  .sync .sources strong {
+    font-size: 13px;
+  }
+  .update {
+    font-size: 12px;
+    padding: 12px 3px;
+    gap: 6px;
+  }
+}

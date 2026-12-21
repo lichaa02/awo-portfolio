@@ -282,57 +282,76 @@ a:hover .link svg,
   margin-top: 14px;
   max-width: 59ch;
 }
-.feature {
-  padding: clamp(22px, 2.25vw, 34px);
-  background: white;
-  border-radius: 24px;
-  box-shadow:
-    0 24px 55px -15px #38238024,
-    0 4px 12px #25145b06;
-  border: 1px solid var(--line);
-  position: relative;
-  isolation: isolate;
-}
-.feature .eyebrow {
-  margin-bottom: 12px;
-}
-.feature h2 {
-  font-size: clamp(24px, 2vw, 31px);
-  line-height: 1.22;
-}
-.feature p {
-  font-size: 15px;
-  margin-bottom: 16px;
-}
+
 .evidence {
-  border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 32px 0 46px;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  padding: 34px 0 45px;
+  border-top: 1px solid var(--line);
 }
 .evidence a {
-  padding: 0 12%;
-  font-size: 14px;
-  color: var(--text);
-}
-.evidence a:first-child {
-  padding-left: 0;
-}
-.evidence a:last-child {
-  padding-right: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
 }
 .evidence a + a {
   border-left: 1px solid var(--line);
+  padding-left: 44px;
 }
 .evidence strong {
-  font-size: 17px;
-  color: var(--ink);
-  gap: 9px;
-  margin-bottom: 4px;
-}
-.evidence svg,
-.evidence a:hover strong {
+  font:
+    800 clamp(38px, 3.8vw, 58px)/1 "Manrope Variable",
+    sans-serif;
   color: var(--accent);
+  letter-spacing: -0.055em;
+}
+.evidence p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+.evidence svg {
+  flex: none;
+  color: var(--accent);
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.evidence a:hover svg {
+  transform: translate(3px, 3px);
+}
+.evidence a:hover b {
+  color: var(--accent);
+}
+.statement {
+  border-left: 2px solid #d9cfff;
+  padding-left: clamp(24px, 2.5vw, 38px);
+}
+.statement p:first-child {
+  margin-top: 0;
+}
+.hero h1 {
+  margin-bottom: 0;
+}
+.journey,
+.step,
+.brief {
+  position: relative;
+}
+.alias {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  scroll-margin-top: inherit;
+  pointer-events: none;
+}
+.step p + p {
+  margin-top: 15px;
+}
+.closing strong {
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.08em;
 }
 .journey {
   --wash: #f4f1ff;
@@ -344,27 +363,18 @@ a:hover .link svg,
 .metodo {
   --wash: #f0edff;
 }
-.facturas {
-  --accent: #006d63;
-  --wash: #eaf8f4;
-  --light: #c8ebe0;
-}
-.devoluciones {
-  --accent: #2a56ae;
-  --wash: #edf4ff;
-  --light: #d3e3fc;
-}
 .chapter {
   margin-bottom: 64px;
   max-width: 930px;
 }
 .chapter > p {
-  margin-top: 22px;
-  color: var(--accent);
-  font-size: clamp(24px, 2.15vw, 32px);
-  font-weight: 650;
-  line-height: 1.28;
-  letter-spacing: -0.03em;
+  margin-top: 24px;
+  font:
+    450 clamp(17px, 1.4vw, 20px)/1.7 "Inter Variable",
+    sans-serif;
+  max-width: 75ch;
+  letter-spacing: normal;
+  text-wrap: pretty;
 }
 .track,
 .about,
@@ -475,53 +485,117 @@ a:hover .link svg,
 .closing .primary:hover {
   background: var(--ink);
 }
+
 #proyectos {
-  background: #1b1933;
-  color: white;
-  padding: 94px 0;
-}
-#proyectos .eyebrow,
-#proyectos .link,
-.num {
-  color: #c5b6ff;
+  padding: 86px 0 26px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(#faf9ff, white 460px);
 }
 .split {
   grid-template-columns: 1fr 1fr;
-  align-items: center;
+  align-items: start;
+  gap: 7%;
+  margin-bottom: 56px;
 }
-#proyectos p {
-  color: #e2e0f0;
+.split .link {
+  margin-top: 18px;
 }
-.catalog {
-  margin-top: 54px;
-}
-.catalog a {
+.brief {
   display: grid;
-  grid-template-columns: 5% 1.1fr 1fr auto;
-  align-items: center;
-  gap: 3%;
-  padding: 34px 0;
-  border-top: 1px solid #ffffff35;
+  grid-template-columns: 27% 1fr;
+  gap: 8%;
+  border-top: 1px solid #d6d5e2;
+  padding: 55px 0 64px;
 }
-.catalog a:hover {
-  background: #ffffff08;
+.context .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.09em;
 }
-.catalog a:hover h3 {
-  color: #d4c9ff;
-}
-.catalog h3 {
-  font-size: clamp(21px, 1.8vw, 28px);
-}
-.num {
-  font:
-    650 18px "Manrope Variable",
-    sans-serif;
+.context h3 {
+  font-size: clamp(25px, 2.2vw, 33px);
+  letter-spacing: -0.045em;
+  line-height: 1.17;
 }
 .state {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.065em;
+  color: var(--text);
+  margin-top: 18px;
+}
+.summary > p {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.72;
+}
+.summary > p + p {
+  margin-top: 16px;
+}
+.summary .challenge {
+  border-left: 3px solid var(--accent);
+  padding-left: 21px;
+  font:
+    700 clamp(20px, 1.7vw, 25px)/1.38 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.insight {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+}
+.insight strong {
+  letter-spacing: -0.025em;
+  font:
+    800 18px/1.4 "Manrope Variable",
+    sans-serif;
+}
+.units,
+.states,
+.states span,
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.units,
+.states {
   font-size: 13px;
-  color: #c8c4df;
-  display: block;
-  margin-top: 8px;
+  color: var(--text);
+  font-weight: 540;
+}
+.units svg {
+  color: var(--accent);
+  flex: none;
+}
+.states {
+  gap: 16px;
+}
+.states span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b64857;
+}
+.states span + span:before {
+  background: #db8923;
+}
+.tags {
+  margin-top: 24px;
+}
+.tags li {
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.045em;
+  padding: 6px 10px;
+  background: #f4f4f9;
+  border-radius: 6px;
+  color: #50576d;
 }
 .lab {
   background: var(--tint);
@@ -590,6 +664,15 @@ blockquote {
   .wrap {
     width: 91%;
   }
+  .evidence {
+    gap: 20px;
+  }
+  .evidence a {
+    gap: 12px;
+  }
+  .evidence a + a {
+    padding-left: 20px;
+  }
   .hero {
     gap: 4%;
     grid-template-columns: 1.15fr 1fr;
@@ -615,9 +698,6 @@ blockquote {
   .track,
   .about {
     gap: 6%;
-  }
-  .catalog a {
-    grid-template-columns: 4% 1fr 1fr auto;
   }
 }
 @media (max-width: 800px) {
@@ -687,10 +767,6 @@ blockquote {
   .hero {
     padding: 44px 0;
   }
-  .feature {
-    margin-top: 42px;
-    padding: 23px;
-  }
   h1 {
     font-size: clamp(34px, 8.5vw, 52px);
   }
@@ -704,10 +780,54 @@ blockquote {
   .evidence {
     padding: 15px 0 35px;
   }
-  .evidence a {
-    display: block;
-    padding: 16px 0;
+  .evidence a,
+  .evidence a + a {
+    padding: 22px 0;
+    gap: 12px;
   }
+  .statement {
+    border: 0;
+    padding: 0;
+    margin-top: 24px;
+  }
+  .brief {
+    display: block;
+    padding: 38px 0;
+  }
+  .context {
+    margin-bottom: 24px;
+  }
+  .state {
+    margin-top: 12px;
+  }
+  .summary .challenge {
+    padding-left: 15px;
+  }
+  .split {
+    margin-bottom: 35px;
+  }
+  .states {
+    gap: 8px 15px;
+  }
+  .evidence strong {
+    font-size: clamp(33px, 8.2vw, 44px);
+  }
+  .evidence b {
+    font-size: 14px;
+  }
+  .evidence p {
+    font-size: 13px;
+  }
+  .tags li {
+    font-size: 10px;
+  }
+  .evidence svg {
+    width: 16px;
+  }
+  .evidence {
+    padding-block: 10px 24px;
+  }
+
   .evidence a + a {
     border-left: 0;
     border-top: 1px solid var(--line);
@@ -775,19 +895,6 @@ blockquote {
   .split p {
     margin-top: 20px;
   }
-  .catalog {
-    margin-top: 35px;
-  }
-  .catalog a {
-    display: block;
-    padding: 26px 0;
-  }
-  .catalog h3 {
-    margin-top: 8px;
-  }
-  .catalog p {
-    margin: 13px 0;
-  }
   .lab .wrap {
     display: block;
   }
@@ -814,9 +921,6 @@ blockquote {
     gap: 5px;
     padding: 13px 4px;
     font-size: 12px;
-  }
-  .feature {
-    padding: 18px;
   }
   .btn svg {
     width: 15px;
