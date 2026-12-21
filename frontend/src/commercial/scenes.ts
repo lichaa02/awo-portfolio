@@ -12,13 +12,18 @@ export interface Scene {
   skill: string;
   flow: string;
 }
+export const salesDraft = {
+  es: "Hola, Ana. ¿Querés que incluya el envío en el presupuesto de las 20 sillas?",
+  en: "Hi Ana, would you like me to include delivery in the quote for the 20 chairs?",
+};
+
 export const scenes = {
   marketing: {
     es: {
       area: "Marketing y comunicación",
       title: "Una campaña lista para revisar",
       action:
-        "La IA reúne las ofertas vigentes y la guía de marca para preparar dos publicaciones, un correo y un calendario de campaña.",
+        "La IA reúne las ofertas vigentes y la guía de marca para preparar las publicaciones, un correo y un calendario de campaña.",
       sample:
         "Lunes, presentación de la colección. Miércoles, selección de productos. Viernes, correo «Últimos días de la colección de temporada». Una oferta sin fecha de vigencia quedó fuera de los borradores.",
       human:
@@ -34,7 +39,7 @@ export const scenes = {
       area: "Marketing & Communications",
       title: "A campaign ready for review",
       action:
-        "AI uses current offers and brand guidelines to draft two posts, an email and a campaign calendar.",
+        "AI uses current offers and brand guidelines to draft social media posts, an email and a campaign calendar.",
       sample:
         "Monday, collection launch. Wednesday, product highlights. Friday, email titled “Last days of the seasonal collection.” One offer had no end date and was left out.",
       human:
@@ -52,31 +57,29 @@ export const scenes = {
       area: "Ventas y comercial",
       title: "Seguimientos comerciales priorizados",
       action:
-        "La IA revisa las oportunidades abiertas y prepara el próximo contacto de cada cuenta.",
-      sample:
-        "12 oportunidades abiertas. 3 necesitan seguimiento hoy. Cuenta Norte pidió una propuesta y todavía espera respuesta. Borrador «¿Querés que revisemos juntos las dos alternativas de entrega?».",
+        "La IA identifica qué clientes necesitan una respuesta hoy y prepara un mensaje para cada uno.",
+      sample: `De 12 oportunidades abiertas, 3 requieren atención hoy. Ana pidió ayer un presupuesto para 20 sillas y todavía espera respuesta. Borrador «${salesDraft.es}».`,
       human: "El vendedor decide si corresponde enviarlo.",
       task: "priorizar los seguimientos comerciales",
       team: "Ventas",
       sources: "Oportunidades abiertas y últimos contactos",
       tools: "CRM, Gmail y asistente de IA",
       skill: "Ordenar los próximos contactos",
-      flow: "Detectar respuestas pendientes, ordenar las cuentas por prioridad y proponer un mensaje para cada una.",
+      flow: "Detectar consultas sin responder, ordenarlas por prioridad y proponer un mensaje para cada cliente.",
     },
     en: {
       area: "Sales",
       title: "Prioritized sales follow-ups",
       action:
-        "AI reviews open opportunities and drafts the next message for each account.",
-      sample:
-        "12 open opportunities. 3 need follow-up today. North Account requested a proposal and is waiting for a response. Draft “Would you like to review both delivery options together?”",
+        "AI identifies which customers need a response today and drafts a message for each one.",
+      sample: `Of 12 open opportunities, 3 need attention today. Ana requested a quote for 20 chairs yesterday and is still waiting for a reply. Draft “${salesDraft.en}”`,
       human: "The sales rep decides whether to send it.",
       task: "prioritize sales follow-ups",
       team: "Sales",
       sources: "Open opportunities and recent interactions",
       tools: "CRM, Gmail and an AI assistant",
       skill: "Prioritize follow-ups",
-      flow: "Find unanswered requests, rank accounts by priority and suggest a message for each one.",
+      flow: "Find unanswered inquiries, prioritize them and suggest a message for each customer.",
     },
   },
   finance: {

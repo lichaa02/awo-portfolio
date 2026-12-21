@@ -7,6 +7,7 @@ import {
   SwatchBook,
   Tag,
 } from "lucide-react";
+import { salesDraft } from "./scenes.ts";
 import "./creative.css";
 
 type SceneProps = { es: boolean };
@@ -288,14 +289,14 @@ export function Marketing({ es }: SceneProps) {
 export function Sales({ es }: SceneProps) {
   const queue = es
     ? [
-        ["N", "Cuenta Norte", "Propuesta pendiente"],
-        ["C", "Cuenta Centro", "Retomar contacto"],
-        ["S", "Cuenta Sur", "Confirmar reunión"],
+        ["Ana", "Cotizar 20 sillas"],
+        ["Bruno", "Confirmar reunión"],
+        ["Carla", "Devolver llamada"],
       ]
     : [
-        ["N", "North Account", "Proposal pending"],
-        ["C", "Central Account", "Follow up"],
-        ["S", "South Account", "Confirm meeting"],
+        ["Ana", "Quote for 20 chairs"],
+        ["Bruno", "Confirm meeting"],
+        ["Carla", "Return call"],
       ];
   return (
     <div className="cr-scene">
@@ -315,9 +316,9 @@ export function Sales({ es }: SceneProps) {
           ))}
         </div>
         <div className="cr-queue">
-          {queue.map(([initial, name, status]) => (
-            <div key={initial} className="cr-account">
-              <span>{initial}</span>
+          {queue.map(([name, status]) => (
+            <div key={name} className="cr-account">
+              <span>{name[0]}</span>
               <b>{name}</b>
               <small>{status}</small>
             </div>
@@ -326,13 +327,9 @@ export function Sales({ es }: SceneProps) {
         <div className="cr-draft">
           <strong>
             <PenLine size={15} />
-            {es ? "Borrador · Cuenta Norte" : "Draft · North Account"}
+            {es ? "Borrador para Ana" : "Draft for Ana"}
           </strong>
-          <div>
-            {es
-              ? "¿Querés que revisemos juntos las dos alternativas de entrega?"
-              : "Would you like to review both delivery options together?"}
-          </div>
+          <div>{salesDraft[es ? "es" : "en"]}</div>
         </div>
       </div>
     </div>
