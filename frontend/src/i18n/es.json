@@ -54,6 +54,7 @@
     "Diferentes problemas. Una misma forma de trabajar.",
     "Ver el caso de pricing en cuatro etapas"
   ],
+  "returnStates": ["Compensación rechazada", "Revisión técnica pendiente"],
   "cases": [
     {
       "id": "facturas",

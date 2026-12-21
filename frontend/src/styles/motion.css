@@ -1,0 +1,306 @@
+:root {
+  --ease: cubic-bezier(0.2, 0.73, 0.23, 1);
+}
+h1 .word {
+  display: inline-block;
+}
+#mainnav {
+  position: relative;
+}
+#nav-line {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 1px;
+  height: 2px;
+  transform-origin: left;
+  opacity: 0;
+  background: var(--accent);
+  pointer-events: none;
+}
+.evidence strong {
+  position: relative;
+}
+.count {
+  position: absolute;
+  inset: auto 0 auto auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.evidence strong:has(.count:not(:empty)) span:first-child {
+  opacity: 0;
+}
+.evidence .team-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(100% + 3px);
+  width: 36px;
+}
+.about blockquote span {
+  background: linear-gradient(#ece7ff, #ece7ff) no-repeat left 90%/100% 52%;
+}
+@media (min-width: 801px) {
+  #mainnav a[aria-current]:after {
+    display: none;
+  }
+  .guide > div {
+    position: relative;
+    isolation: isolate;
+  }
+  .guide > div:before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    top: 29.5px;
+    bottom: 29.5px;
+    left: 18.5px;
+    background: var(--accent);
+    transform: scaleY(var(--progress, 0));
+    transform-origin: top;
+    z-index: -1;
+  }
+  .guide a + a:before {
+    z-index: -2;
+  }
+  .guide a:has(~ a[aria-current]) span {
+    background: var(--wash);
+    color: var(--accent);
+    border-color: #b6a7f6;
+  }
+}
+@media (max-width: 800px) {
+  #nav-line {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .about blockquote.waiting span {
+    background-size: 0 52%;
+  }
+  .insight.waiting > * {
+    opacity: 0;
+  }
+  .capability.waiting:not(:focus-within) {
+    opacity: 0.5;
+  }
+  .opening .bar,
+  .opening .status,
+  .opening .identity,
+  .opening .lead,
+  .opening .hero .actions {
+    animation: settle 0.43s var(--ease) backwards;
+  }
+  .opening .bar {
+    animation-duration: 0.2s;
+  }
+  .opening .status {
+    animation-duration: 0.24s;
+  }
+  .opening .identity {
+    animation-delay: 80ms;
+  }
+  .opening .status i:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid #10a477;
+    animation: available 0.78s 0.12s ease-out both;
+  }
+  .status i {
+    position: relative;
+  }
+  .opening h1 .word {
+    animation: unveil 0.39s var(--ease) calc(100ms + var(--row, 0) * 78ms)
+      backwards;
+  }
+  .opening h1 em {
+    animation: violet 0.55s 0.24s ease-out backwards;
+  }
+  .opening .lead {
+    animation-delay: 0.34s;
+  }
+  .opening .lead + .lead {
+    animation-delay: 0.42s;
+  }
+  .opening .hero .actions {
+    animation-delay: 0.5s;
+  }
+
+  .opening .evidence:not(:focus-within) {
+    animation: metrics 0.3s ease-out 0.43s backwards;
+  }
+  .opening .team-dots {
+    --wait: 0.4s;
+  }
+  .seen .team-dots path {
+    stroke-dasharray: 1;
+    animation: join 0.55s calc(0.12s + var(--wait, 0s)) var(--ease) backwards;
+  }
+  .seen .team-dots circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot-in 0.29s var(--wait, 0s) var(--ease) backwards;
+  }
+  .seen .team-dots circle:nth-of-type(2) {
+    animation-delay: calc(0.26s + var(--wait, 0s));
+  }
+  .seen .team-dots circle:nth-of-type(3) {
+    animation-delay: calc(0.48s + var(--wait, 0s));
+  }
+  #nav-line {
+    transition:
+      transform 0.28s var(--ease),
+      opacity 0.16s;
+  }
+  .step h3.seen {
+    animation: settle 0.26s var(--ease);
+  }
+  .brief.seen:before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent), #d6d5e2);
+    transform-origin: left;
+    animation: rule 0.78s var(--ease) both;
+  }
+  .about blockquote.seen span {
+    animation: highlight 0.88s var(--ease);
+  }
+  .capability.seen {
+    animation: card-enter 0.38s var(--ease) var(--delay, 0ms) backwards;
+  }
+  .capability:has(a) {
+    transition:
+      transform 0.21s var(--ease),
+      border-color 0.21s,
+      box-shadow 0.21s;
+  }
+  .capability .tools img {
+    transition: transform 0.2s var(--ease);
+  }
+  .capability:focus-within {
+    transform: translateY(-3px);
+  }
+  .capability:focus-within img {
+    transform: scale(1.07);
+  }
+  .capability:focus-within .link svg {
+    transform: translate(2px, -2px);
+  }
+  #contacto h2.seen {
+    animation: unveil 0.42s var(--ease);
+    --lift: 8px;
+  }
+  .btn:focus-visible {
+    transform: translateY(-2px);
+  }
+  .btn:is(:hover, :focus-visible) svg,
+  .link:focus-visible svg {
+    transform: translateX(3px);
+  }
+  .hero .primary:is(:hover, :focus-visible) svg {
+    transform: translateY(3px);
+  }
+  .dark:is(:hover, :focus-visible) svg,
+  .split .link:is(:hover, :focus-visible) svg {
+    transform: translate(2px, -2px);
+  }
+  .closing .btn:is(:hover, :focus-visible) svg,
+  .evidence a:focus-visible > svg {
+    transform: translate(2px, 2px);
+  }
+  #contacto .btn:is(:hover, :focus-visible) svg {
+    transform: translateY(-3px);
+  }
+  .btn:active {
+    transform: translateY(0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .capability:has(a):hover {
+      transform: translateY(-4px);
+    }
+    .capability:has(a):hover img {
+      transform: scale(1.07);
+    }
+    .capability:has(a):hover .link svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+@keyframes card-enter {
+  from {
+    opacity: 0.5;
+    translate: 0 8px;
+  }
+}
+@keyframes metrics {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+}
+@keyframes unveil {
+  from {
+    opacity: 0.18;
+    clip-path: inset(0 -0.1em 100%);
+    transform: translateY(var(--lift, 14px));
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-0.18em -0.1em);
+    transform: translateY(0);
+  }
+}
+@keyframes violet {
+  from {
+    color: #aa98f6;
+  }
+}
+@keyframes available {
+  from {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+@keyframes join {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+@keyframes rule {
+  0% {
+    transform: scaleX(0);
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes highlight {
+  from {
+    background-size: 0% 52%;
+  }
+}

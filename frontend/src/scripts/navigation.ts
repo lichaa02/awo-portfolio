@@ -1,9 +1,11 @@
+import { observeMotion } from "./motion";
 const byId = (id: string) => document.getElementById(id)!;
 const toggle = byId("toggle");
 const nav = byId("mainnav");
 const locale = byId("locale") as HTMLAnchorElement;
 const root = document.documentElement;
 const progress = byId("reading");
+const navLine = byId("nav-line");
 const header = document.querySelector("header")!;
 const labSection = byId("lab");
 // Both languages render the same blocks in the same order. The visible
@@ -83,11 +85,28 @@ function update() {
         ? "sobre-mi"
         : section,
   );
+  const selected = links.find((a) => a.hasAttribute("aria-current"));
+  if (!mobile.matches) {
+    navLine.style.transform = selected?.offsetWidth
+      ? `translateX(${selected.offsetLeft}px) scaleX(${selected.offsetWidth})`
+      : "scaleX(0)";
+    navLine.style.opacity = selected?.offsetWidth ? "1" : "0";
+  }
   for (const track of journeys) {
-    const current =
-      track.steps.filter((s) => s.getBoundingClientRect().top <= line).pop() ??
-      track.steps[0];
-    mark(track.links, current.id);
+    const tops = track.steps.map((s) => s.getBoundingClientRect().top);
+    const index = Math.max(0, tops.filter((y) => y <= line).length - 1);
+    mark(track.links, track.steps[index].id);
+    if (!mobile.matches) {
+      const last = tops.length - 1;
+      const fraction =
+        index === last
+          ? 0
+          : Math.max(0, (line - tops[index]) / (tops[index + 1] - tops[index]));
+      track.el.style.setProperty(
+        "--progress",
+        String((index + fraction) / last),
+      );
+    }
   }
   const fragment = location.hash.slice(1);
   const alias = byId(fragment);
@@ -109,21 +128,8 @@ window.addEventListener("scroll", queue, { passive: true });
 window.addEventListener("resize", queue);
 window.addEventListener("pageshow", queue);
 window.addEventListener("hashchange", queue);
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries)
-        if (e.isIntersecting) {
-          e.target.classList.add("seen");
-          observer.unobserve(e.target);
-        }
-    },
-    { threshold: 0.12 },
-  );
-  document
-    .querySelectorAll("[data-graphic]")
-    .forEach((el) => observer.observe(el));
-}
+observeMotion();
+document.fonts.ready.then(queue);
 // Preserve the reading point within a paragraph as well as the phase anchor.
 const key = "reading-point";
 locale.addEventListener("click", (e) => {

@@ -17,6 +17,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const c = content[lang];
 const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
+const titleParts = [c.headline.slice(0, split).trim(), c.headline.slice(split)];
 ---
 
 <Site lang={lang}>
@@ -29,8 +30,22 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
         </div>
         <p class="identity">{c.identity}</p>
         <h1>
-          {c.headline.slice(0, split)}
-          <em>{c.headline.slice(split)}</em>
+          {titleParts.map((part, i) => {
+            const Part = i === 0 ? "span" : "em";
+            return (
+              <>
+                {i > 0 && " "}
+                <Part>
+                  {part.split(" ").map((word, j) => (
+                    <>
+                      {j > 0 && " "}
+                      <span class="word">{word}</span>
+                    </>
+                  ))}
+                </Part>
+              </>
+            );
+          })}
         </h1>
       </div>
       <div class="statement">
@@ -52,7 +67,30 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
     <div class="wrap evidence">
       {c.evidence.map((metric) => (
         <a href={"#" + metric.id}>
-          <strong>{metric.value}</strong>
+          <strong>
+            <span>{metric.value}</span>
+            {metric.id === "pricing" ? (
+              <span class="count" aria-hidden="true"></span>
+            ) : (
+              <svg
+                class="team-dots"
+                width="40"
+                height="10"
+                viewBox="0 0 40 10"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 5H35"
+                  stroke="currentColor"
+                  pathLength="1"
+                  stroke-width="1.5"
+                />
+                {[5, 20, 35].map((x) => (
+                  <circle cx={x} cy="5" r="3.5" fill="currentColor" />
+                ))}
+              </svg>
+            )}
+          </strong>
           <div>
             <b>{metric.label}</b>
             <p>{metric.detail}</p>
@@ -80,9 +118,15 @@ const split = c.headline.indexOf(lang === "es" ? "mejores" : "better");
       <h2>{c.about[0]}</h2>
     </div>
     <div>
-      {c.about
-        .slice(1)
-        .map((s, i) => (i === 2 ? <blockquote>{s}</blockquote> : <p>{s}</p>))}
+      {c.about.slice(1).map((s, i) =>
+        i === 2 ? (
+          <blockquote>
+            <span>{s}</span>
+          </blockquote>
+        ) : (
+          <p>{s}</p>
+        ),
+      )}
     </div>
   </section>
   <Technology lang={lang} />

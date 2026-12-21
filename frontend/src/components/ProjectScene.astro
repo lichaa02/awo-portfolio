@@ -1,0 +1,277 @@
+---
+import {
+  ShoppingBag,
+  Warehouse,
+  Wrench,
+  Package,
+  Clock3,
+  CircleX,
+  FileSearch,
+} from "lucide-react";
+import { content, type Language } from "../i18n/content";
+import { diagrams } from "../i18n/diagrams";
+import "../styles/scenes.css";
+interface Props {
+  lang: Language;
+  invoice: boolean;
+  indicator: string;
+}
+const { lang, invoice, indicator } = Astro.props;
+const teams = diagrams[lang].teams;
+const paths = [
+  "M48 76 V85 Q48 112 75 112 H139",
+  "M160 76 V101",
+  "M272 76 V85 Q272 112 245 112 H181",
+];
+---
+
+<div class:list={["insight", invoice ? "invoices" : "returns"]} data-motion>
+  {invoice ? (
+    <svg class="illustration" viewBox="0 0 320 158" aria-hidden="true">
+      <defs>
+        <linearGradient id="scan-light" x2="0" y2="1">
+          <stop stop-color="#9066ff" stop-opacity="0" />
+          <stop offset="1" stop-color="#9066ff" stop-opacity=".38" />
+        </linearGradient>
+        <linearGradient id="sheet-fold" x2="1" y2="1">
+          <stop stop-color="#ded6ff" />
+          <stop offset="1" stop-color="#9881ef" />
+        </linearGradient>
+      </defs>
+      <!-- The three unbranded originals retain their own geometry. -->
+      {[0, 1, 2].map((i) => (
+        <g
+          transform={
+            [
+              "translate(9 50) rotate(-10 27 35)",
+              "translate(47 33)",
+              "translate(84 48) rotate(9 27 35)",
+            ][i]
+          }
+        >
+          <g class="sheet" style={"--i:" + i}>
+            <rect
+              x="0"
+              y="0"
+              width="54"
+              height="74"
+              rx="6"
+              fill="white"
+              stroke="#c6c0e6"
+            />
+            {i === 0 ? (
+              <>
+                <circle cx="13" cy="13" r="6" fill="#947bef" />
+                <path
+                  d="M25 10H44M25 15H39M8 30H44M8 36H39M8 42H32M8 60H23"
+                  class="ink"
+                />
+                <rect
+                  x="29"
+                  y="56"
+                  width="16"
+                  height="7"
+                  rx="2"
+                  fill="#b8aaef"
+                />
+              </>
+            ) : i === 1 ? (
+              <>
+                <rect
+                  x="7"
+                  y="7"
+                  width="40"
+                  height="10"
+                  fill="#7454df"
+                  rx="2"
+                />
+                <path
+                  class="ink"
+                  d="M9 26H28M9 33H25M9 40H28M9 47H25M9 60H43"
+                />
+              </>
+            ) : (
+              <>
+                <rect
+                  x="7"
+                  y="8"
+                  width="14"
+                  height="13"
+                  fill="#d2c8fa"
+                  rx="3"
+                />
+                <path
+                  class="ink"
+                  d="M28 11H46M28 17H39M8 31H28M38 31H45M8 39H28M38 39H45M8 47H28M38 47H45"
+                />
+                <path
+                  stroke="#7552da"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  d="M26 60H44"
+                />
+              </>
+            )}
+          </g>
+        </g>
+      ))}
+      <g class="scanner">
+        <rect width="148" height="22" y="-22" fill="url(#scan-light)" />
+        <path
+          d="M2 0H146"
+          stroke="#6639d8"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </g>
+      <g class="transfer" fill="none" stroke="#997fee" stroke-width="1.8">
+        <path
+          d="M147 80H190m-6-6 6 6-6 6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </g>
+      <g class="proposal">
+        <path
+          d="M211 22H274L298 46V126Q298 136 288 136H211Q201 136 201 126V32Q201 22 211 22Z"
+          fill="white"
+          stroke="#b8a9ee"
+        />
+        <path d="M274 22V39Q274 46 281 46H298Z" fill="url(#sheet-fold)" />
+        <path
+          d="M215 40H252"
+          stroke="#9781ed"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g transform={"translate(210 " + (55 + i * 23) + ")"}>
+          <g class="normalized" style={"--i:" + i}>
+            <rect width="79" height="18" rx="4" fill="#f1f0f9" />
+            {i !== 1 && (
+              <rect
+                class="variation"
+                width="79"
+                height="18"
+                rx="4"
+                fill="#e5deff"
+              />
+            )}
+            <path class="ink" d="M7 9H30M39 9H53" />
+            {i !== 1 && (
+              <g class="variation">
+                <circle cx="68" cy="9" r="6.6" fill="#613ddb" />
+                <path
+                  d={i === 0 ? "M68 12V6m-3 3 3-3 3 3" : "M68 6v6m-3-3 3 3 3-3"}
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+              </g>
+            )}
+          </g>
+        </g>
+      ))}
+      <g class="review-badge" transform-origin="294 127">
+        <circle
+          cx="294"
+          cy="127"
+          r="16"
+          fill="#fff0cf"
+          stroke="white"
+          stroke-width="3"
+        />
+        <circle
+          cx="294"
+          cy="127"
+          r="9"
+          stroke="#945108"
+          fill="none"
+          stroke-width="1.8"
+        />
+        <path
+          d="M294 122V127L298 129"
+          stroke="#945108"
+          stroke-linecap="round"
+          stroke-width="2"
+          fill="none"
+        />
+      </g>
+    </svg>
+  ) : (
+    <svg class="illustration" viewBox="0 0 320 158" aria-hidden="true">
+      {paths.map((d, i) => (
+        <g style={"--i:" + i}>
+          <path
+            class="route"
+            d={d}
+            fill="none"
+            stroke="#9b87ee"
+            stroke-width="2"
+            pathLength="100"
+          />
+          <path
+            class="packet"
+            d={d}
+            fill="none"
+            stroke="#542ace"
+            stroke-linecap="round"
+            stroke-width="6"
+            pathLength="100"
+          />
+        </g>
+      ))}
+      {[ShoppingBag, Warehouse, Wrench].map((Icon, i) => (
+        <g transform={"translate(" + (48 + 112 * i) + " 29)"}>
+          <g class="team" style={"--i:" + i}>
+            <rect
+              x="-21"
+              y="-21"
+              width="42"
+              height="42"
+              rx="13"
+              fill="#fff"
+              stroke="#d4cdf6"
+            />
+            <Icon x="-11" y="-11" size={22} color="#613ddb" strokeWidth={1.8} />
+            <text
+              text-anchor="middle"
+              y="38"
+              fill="#393357"
+              font-size="12"
+              font-weight="600"
+            >
+              {teams[i]}
+            </text>
+          </g>
+        </g>
+      ))}
+      <g class="parcel" transform-origin="160 118">
+        <rect x="132" y="90" width="56" height="56" rx="18" fill="#e2dbff" />
+        <rect x="137" y="95" width="46" height="46" rx="14" fill="#613ddb" />
+        <Package x="147" y="105" size={26} strokeWidth={1.7} color="white" />
+      </g>
+    </svg>
+  )}
+  <div class="scene-copy">
+    {invoice && <FileSearch size={24} aria-hidden="true" />}
+    <strong>{indicator}</strong>
+    {!invoice && (
+      <ul>
+        {content[lang].returnStates.map((state, i) => (
+          <li>
+            {i === 0 ? (
+              <CircleX size={17} aria-hidden="true" />
+            ) : (
+              <Clock3 size={17} aria-hidden="true" />
+            )}
+            {state}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</div>

@@ -54,6 +54,7 @@
     "Different challenges. The same approach.",
     "Explore the pricing case in four steps"
   ],
+  "returnStates": ["Claim denied", "Technical assessment pending"],
   "cases": [
     {
       "id": "facturas",

@@ -315,7 +315,7 @@ a:hover .link svg,
   margin-left: auto;
   transition: transform 0.2s;
 }
-.evidence a:hover svg {
+.evidence a:hover > svg {
   transform: translate(3px, 3px);
 }
 .evidence a:hover b {
@@ -528,24 +528,6 @@ a:hover .link svg,
   letter-spacing: -0.025em;
   color: var(--accent);
   margin-bottom: 24px;
-}
-.insight {
-  margin-top: 26px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.insight strong {
-  letter-spacing: -0.025em;
-  font:
-    800 18px/1.4 "Manrope Variable",
-    sans-serif;
-}
-
-.insight svg {
-  color: var(--accent);
-  flex-shrink: 0;
 }
 .tags {
   margin-top: 14px;

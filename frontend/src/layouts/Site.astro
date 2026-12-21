@@ -1,5 +1,8 @@
 ---
 import "../styles/global.css";
+import "../styles/motion.css";
+import manrope from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { Menu, ArrowUpRight } from "lucide-react";
 import { content, sections, type Language } from "../i18n/content";
 interface Props {
@@ -15,8 +18,38 @@ const other = lang === "es" ? "en" : "es";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="preload"
+      href={manrope}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={inter}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
     <meta name="robots" content="noindex" />
     <link rel="icon" href={import.meta.env.BASE_URL + "li.svg"} />
+    <script is:inline>
+      // Start before first paint only on fresh visits to the top.
+      const visit = performance.getEntriesByType("navigation")[0];
+      if (
+        (!location.hash || location.hash === "#inicio") &&
+        visit?.type === "navigate" &&
+        !scrollY &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        document.documentElement.classList.add("opening");
+        setTimeout(
+          () => document.documentElement.classList.remove("opening"),
+          1250,
+        );
+      }
+    </script>
     <title>{c.meta[0]}</title>
     <meta name="description" content={c.meta[1]} />
   </head>
@@ -34,6 +67,7 @@ const other = lang === "es" ? "en" : "es";
           Lisandro Islas
         </a>
         <nav aria-label={lang === "es" ? "Principal" : "Main"} id="mainnav">
+          <span id="nav-line" aria-hidden="true"></span>
           {sections.map((s, i) => (
             <a href={"#" + s}>{c.nav[i]}</a>
           ))}

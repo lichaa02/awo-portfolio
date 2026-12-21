@@ -125,6 +125,21 @@ for (const lang of ["es", "en"]) {
     );
     assert.match(tools, /<img [^>]*power-bi\.svg[^>]*alt=""/);
   });
+  test(lang + " has accessible static project scenes and final metrics", () => {
+    assert.equal(
+      html.match(/class="illustration"[^>]*aria-hidden="true"/g)?.length,
+      2,
+    );
+    assert.equal(html.match(/class="team"/g)?.length, 3);
+    assert.equal(html.match(/class="sheet"/g)?.length, 3);
+    assert.match(html, /class="count" aria-hidden="true"><\/span>/);
+    for (const label of [
+      ...data.returnStates,
+      ...data.cases.map((item) => item.indicator),
+    ]) {
+      assert.equal(html.split(label).length - 1, 1, label);
+    }
+  });
   test(lang + " includes full narrative paragraphs", () => {
     const body = html
       .replace(/<[^>]+>/g, " ")
