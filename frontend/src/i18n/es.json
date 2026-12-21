@@ -1,5 +1,5 @@
 {
-  "nav": ["Inicio", "Cómo trabajo", "Proyectos", "Sobre mí", "Contacto"],
+  "nav": ["Inicio", "Cómo trabajo", "Proyectos", "Lab", "Sobre mí", "Contacto"],
   "meta": [
     "Lisandro Islas | Análisis de negocio y soluciones tecnológicas",
     "Conocé cómo trabajo en pricing, revisión de facturas y logística inversa, desde el análisis del proceso hasta la implementación de herramientas."
@@ -90,8 +90,10 @@
     }
   ],
   "lab": [
-    "Interactive Lab · En preparación",
-    "Acá vas a poder probar ejemplos de las decisiones que viste en los proyectos, con datos ficticios."
+    "¿Cómo trabajaría tu equipo con IA?",
+    "Elegí las herramientas que ya usan, armá un proyecto compartido y probá qué pasa cuando otra persona toma la posta.",
+    "Diseñar mi entorno",
+    "Probar un ejemplo"
   ],
   "about": [
     "De gestionar ventas a diseñar las herramientas que necesitaba",

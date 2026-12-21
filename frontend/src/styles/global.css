@@ -546,28 +546,6 @@ a:hover .link svg,
   color: #fff;
   white-space: nowrap;
 }
-.lab {
-  background: var(--tint);
-  padding: 42px 0;
-  border-block: 1px solid var(--line);
-}
-.lab .wrap {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.lab svg {
-  color: var(--accent);
-  flex: none;
-}
-.lab h2 {
-  font-size: 22px;
-}
-.lab p {
-  font-size: 15px;
-  max-width: 49ch;
-  margin-left: auto;
-}
 .about {
   padding: 110px 0;
   grid-template-columns: 35% 1fr;
@@ -641,6 +619,18 @@ blockquote {
   .track,
   .about {
     gap: 6%;
+  }
+}
+@media (min-width: 801px) and (max-width: 980px) {
+  #mainnav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .controls {
+    gap: 14px;
+  }
+  .logo {
+    font-size: 18px;
   }
 }
 @media (max-width: 800px) {
@@ -832,15 +822,6 @@ blockquote {
   }
   .split p {
     margin-top: 20px;
-  }
-  .lab .wrap {
-    display: block;
-  }
-  .lab h2 {
-    margin: 12px 0;
-  }
-  .lab p {
-    margin: 0;
   }
   .about > div:first-child {
     position: static;

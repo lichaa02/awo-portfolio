@@ -1,0 +1,320 @@
+---
+import { content, type Language } from "../i18n/content";
+import {
+  ArrowUpRight,
+  Play,
+  Layers3,
+  Sparkles,
+  FileCheck2,
+  UserRoundCheck,
+} from "lucide-react";
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const [title, intro, design, example] = content[lang].lab;
+const es = lang === "es";
+---
+
+<section id="lab" data-main>
+  <div class="wrap lab-intro">
+    <div>
+      <div class="eyebrow">
+        <span>Interactive Lab</span> / AI Workspace Builder
+      </div>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+      <div class="actions">
+        <button class="btn primary" data-start="custom" aria-haspopup="dialog">
+          {design}
+          <ArrowUpRight size={17} />
+        </button>
+        <button class="btn" data-start="example" aria-haspopup="dialog">
+          <Play size={15} />
+          {example}
+        </button>
+      </div>
+      <noscript>
+        {es
+          ? "Activá JavaScript para usar el simulador."
+          : "Enable JavaScript to try the simulator."}
+      </noscript>
+      <span id="lab-message" role="status"></span>
+    </div>
+    <div class="lab-art" aria-hidden="true">
+      <svg viewBox="0 0 500 330" preserveAspectRatio="none">
+        {[65, 165, 265].map((y) => (
+          <path d={`M87 ${y} C190 ${y},120 165,234 165`} pathLength="1" />
+        ))}
+        <path
+          d="M250 165C375 165 316 102 425 102M250 165C375 165 316 228 425 228"
+          pathLength="1"
+        />
+      </svg>
+      {["drive", "sheets", "gmail"].map((id, i) => (
+        <div class={"lab-input i" + i}>
+          <img
+            alt=""
+            width="24"
+            height="24"
+            loading="lazy"
+            src={import.meta.env.BASE_URL + "workspace/" + id + ".svg"}
+          />
+          {
+            (es
+              ? ["Marca", "Ofertas", "Borradores"]
+              : ["Brand", "Offers", "Drafts"])[i]
+          }
+        </div>
+      ))}
+      <div class="lab-hub">
+        <Layers3 size={32} />
+        <b>{es ? "Campaña" : "Campaign"}</b>
+        <small>
+          <Sparkles size={12} /> {es ? "Skill semanal" : "Weekly skill"}
+        </small>
+      </div>
+      <div class="lab-output">
+        <FileCheck2 />
+        {es ? "Propuesta" : "Proposal"}
+      </div>
+      <div class="lab-output human">
+        <UserRoundCheck />
+        {es ? "Revisión" : "Review"}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const section = document.getElementById("lab")!;
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          section.classList.add("showcase");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(section);
+  }
+  for (const el of section.querySelectorAll<HTMLButtonElement>(
+    "[data-start]",
+  )) {
+    el.onclick = async () => {
+      try {
+        const { openLab } = await import("../lab/open");
+        openLab(el);
+      } catch {
+        document.getElementById("lab-message")!.textContent =
+          document.documentElement.lang === "es"
+            ? "No se pudo abrir el Lab. Volvé a intentarlo."
+            : "Unable to open the Lab. Please try again.";
+      }
+    };
+  }
+</script>
+<style>
+  #lab {
+    background: linear-gradient(115deg, #121229 5%, #19183a);
+    color: white;
+    padding: clamp(60px, 6.6vw, 100px) 0;
+    overflow: hidden;
+  }
+  .lab-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5%;
+  }
+  .eyebrow {
+    color: #b9b4d8;
+    font-size: 11px;
+  }
+  .eyebrow span {
+    color: #c4abff;
+  }
+  p {
+    color: #d1cfe5;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.65;
+    margin-top: 23px;
+    max-width: 49ch;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .btn:not(.primary) {
+    border-color: #ffffff4a;
+    color: white;
+    background: #ffffff08;
+  }
+  .btn:not(.primary):hover {
+    background: #ffffff1a;
+  }
+  .lab-art {
+    position: relative;
+    aspect-ratio: 500/330;
+    background:
+      radial-gradient(#aca3fc36 1px, transparent 1px) center/18px 18px,
+      radial-gradient(ellipse, #5a3fb05e, transparent 70%);
+    font-size: clamp(11px, 1vw, 14px);
+  }
+  .lab-art:before {
+    content: "";
+    position: absolute;
+    inset: 7% 21%;
+    border-radius: 100%;
+    border: 1px solid #ba9dff21;
+    box-shadow:
+      0 0 0 32px #b9a6ff08,
+      0 0 0 64px #b9a6ff04;
+  }
+  .lab-art > svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    stroke: #ad94fe;
+    stroke-width: 1.6;
+    fill: none;
+  }
+  .lab-art > div {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 620;
+    box-shadow: 0 8px 25px #09041c44;
+    border-radius: 12px;
+  }
+  .lab-input {
+    left: 15%;
+    top: 50%;
+    padding: 12px;
+    background: white;
+    color: var(--ink);
+  }
+  .lab-input img {
+    width: 1.7em;
+    height: 1.7em;
+    object-fit: contain;
+  }
+  .i0 {
+    top: 20%;
+    --shift: rotate(-13deg) translate(-12px, 32px);
+  }
+  .i1 {
+    --shift: rotate(7deg) translate(80px, 24px);
+  }
+  .i2 {
+    top: 80%;
+    --shift: rotate(-10deg) translate(10px, -30px);
+  }
+  .lab-hub {
+    top: 50%;
+    left: 50%;
+    width: 28%;
+    background: linear-gradient(150deg, #865bfa, #5632c7);
+    padding: 4% 0;
+    flex-direction: column;
+    border: 1px solid #c1a7ff;
+    font-size: 1.15em;
+  }
+  .lab-hub small {
+    font-weight: 550;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7em;
+  }
+  .lab-output {
+    left: 86%;
+    top: 31%;
+    padding: 12px;
+    color: white;
+    background: #292749;
+    border: 1px solid #675d98;
+    flex-direction: column;
+    width: 22%;
+  }
+  .lab-output :global(svg) {
+    color: #cfbeff;
+  }
+  .human {
+    top: 69%;
+  }
+  .human :global(svg) {
+    color: #85e8c6;
+  }
+  @media (max-width: 900px) {
+    .lab-intro {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+    .lab-art {
+      width: min(540px, 100%);
+      margin: auto;
+      font-size: clamp(10px, 2.5vw, 14px);
+    }
+  }
+  @media (max-width: 520px) {
+    .actions {
+      display: grid;
+    }
+    .lab-input,
+    .lab-output {
+      padding: 7px;
+      gap: 4px;
+    }
+    .lab-art .lab-hub {
+      gap: 4px;
+      width: 30%;
+    }
+    .lab-hub small {
+      font-size: 9px;
+    }
+    .lab-hub :global(svg) {
+      width: 22px;
+    }
+    .lab-hub small :global(svg) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .showcase .lab-input {
+      animation: tidy 0.78s 0.28s cubic-bezier(0.2, 0.74, 0.19, 1) backwards;
+    }
+    .showcase .lab-hub,
+    .showcase .lab-output {
+      animation: hub 0.56s 0.75s backwards;
+    }
+    .showcase .lab-output {
+      animation-delay: 1.42s;
+    }
+    .showcase .human {
+      animation-delay: 1.55s;
+    }
+    .showcase path {
+      stroke-dasharray: 1;
+      animation: connect 0.62s 1s backwards;
+    }
+    @keyframes tidy {
+      from {
+        transform: translate(-50%, -50%) var(--shift);
+      }
+    }
+    @keyframes hub {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -38%) scale(0.9);
+      }
+    }
+    @keyframes connect {
+      from {
+        stroke-dashoffset: 1;
+      }
+    }
+  }
+</style>

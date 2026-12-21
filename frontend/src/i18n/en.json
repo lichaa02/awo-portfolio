@@ -1,5 +1,5 @@
 {
-  "nav": ["Home", "How I work", "Projects", "About me", "Contact"],
+  "nav": ["Home", "How I work", "Projects", "Lab", "About me", "Contact"],
   "meta": [
     "Lisandro Islas | Business Analysis and Technology Solutions",
     "Explore how I approach pricing, invoice review and returns, from understanding the workflow to building tools for the team."
@@ -90,8 +90,10 @@
     }
   ],
   "lab": [
-    "Interactive Lab · Coming soon",
-    "This is where you’ll be able to explore the decision-making process behind these projects using fictional data."
+    "How could your team work with AI?",
+    "Choose the tools you already use, build a shared project and see what happens when a teammate takes over.",
+    "Design my workspace",
+    "Try an example"
   ],
   "about": [
     "From managing sales to building the tools I needed",

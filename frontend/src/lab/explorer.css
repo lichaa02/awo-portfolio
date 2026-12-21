@@ -1,0 +1,158 @@
+.ex-root {
+  padding: clamp(14px, 2vw, 34px);
+  font-size: 13px;
+  container: explorer / inline-size;
+}
+.ex-bar,
+.ex-pick,
+.ex-folders button,
+.ex-pick button,
+.ex-auth {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ex-bar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ex-bar b {
+  font-size: 15px;
+}
+.ex-bar select {
+  border-radius: 7px;
+  padding: 7px;
+  background: #363352;
+  color: #fff;
+}
+.ex-layout {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 18px;
+}
+.ex-folders button,
+.ex-pick button {
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.35;
+}
+.ex-folders button {
+  width: 100%;
+  margin-bottom: 5px;
+  color: #d7d6f0;
+}
+.ex-folders button svg,
+.ex-pick button svg,
+.ex-auth svg {
+  flex: none;
+}
+.ex-folders button svg {
+  color: #bcaaff;
+}
+.ex-folders button[aria-pressed="true"],
+.ex-folders button:hover,
+.ex-pick button:hover {
+  background: #38365c;
+  color: white;
+}
+.ex-pick {
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.ex-pick button {
+  border-color: #494769;
+  font-size: 12px;
+}
+.ex-pick button[aria-pressed="true"] {
+  background: #ede7ff;
+  color: #4f2bb9;
+}
+.ex-files {
+  min-width: 0;
+}
+.ex-paper {
+  color: var(--ink);
+  --text: #484b60;
+  background: #fff;
+  padding: clamp(16px, 3cqw, 34px);
+  border-radius: 14px;
+  animation: lab-in 0.28s ease;
+}
+.ex-paper small {
+  color: #5737c4;
+  font-size: 12px;
+  font-weight: 650;
+}
+.ex-paper h3 {
+  margin: 6px 0 14px;
+  font-size: 23px;
+}
+.ex-paper dl,
+.ex-paper table {
+  margin: 16px 0;
+  width: 100%;
+}
+.ex-paper dl > div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid #e5e4ee;
+}
+.ex-paper dt {
+  font-weight: 650;
+}
+.ex-paper th,
+.ex-paper td {
+  padding: 10px 4px;
+  text-align: left;
+  border-bottom: 1px solid #eeeef7;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ex-flag {
+  background: #fff1de;
+  color: #833603;
+}
+.ex-auth {
+  font-size: 12px;
+  margin: 20px 0 4px;
+  color: #514681;
+}
+.ex-paper button {
+  margin-top: 18px;
+}
+.ex-root > p {
+  font-size: 12px;
+  margin-top: 20px;
+}
+@container explorer (max-width:700px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+  .ex-folders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 12px;
+  }
+  .ex-folders button {
+    padding: 7px;
+    margin: 0;
+  }
+  .ex-pick button {
+    padding: 7px;
+  }
+  .ex-paper table {
+    table-layout: fixed;
+  }
+  .ex-paper th,
+  .ex-paper td {
+    font-size: 11px;
+  }
+  .ex-paper dl > div {
+    display: block;
+  }
+}

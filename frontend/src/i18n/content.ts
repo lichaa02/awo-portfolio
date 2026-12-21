@@ -8,6 +8,7 @@ export const sections = [
   "inicio",
   "metodo",
   "proyectos",
+  "lab",
   "sobre-mi",
   "contacto",
 ];

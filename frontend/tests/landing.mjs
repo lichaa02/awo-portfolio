@@ -24,6 +24,15 @@ for (const lang of ["es", "en"]) {
       assert.ok(ids.includes(target), target);
     assert.doesNotMatch(html, /href="[^"]*\/(lab|projects)\//);
   });
+  test(lang + " exposes the builder through both launch modes", () => {
+    assert.ok(html.includes('href="#lab">Lab</a>'));
+    assert.ok(
+      html.includes('data-start="example"') &&
+        html.includes('data-start="custom"'),
+    );
+    assert.doesNotMatch(html, /Interactive Lab · (En preparación|Coming soon)/);
+    assert.equal(data.nav[4], lang === "es" ? "Sobre mí" : "About me");
+  });
   test(lang + " has one guide, two briefs and compatible deep links", () => {
     assert.equal(html.match(/class="guide"/g)?.length, 1);
     assert.equal(html.match(/class="step"/g)?.length, 4);
