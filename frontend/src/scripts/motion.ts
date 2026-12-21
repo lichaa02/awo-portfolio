@@ -80,7 +80,7 @@ export function observeMotion() {
   );
   document
     .querySelectorAll(
-      "[data-graphic],[data-motion],.evidence a,.step h3,.capability,.about blockquote,#contacto h2,.brief",
+      "[data-graphic],[data-motion],.evidence a,.step h3,.capability,.about blockquote,#contacto h2,.brief,.service-row",
     )
     .forEach((el) => {
       observer.observe(el);

@@ -72,7 +72,8 @@ function update() {
   for (const block of blocks) {
     if (block.getBoundingClientRect().top > line) break;
     active = block.id;
-    if (block.hasAttribute("data-main")) section = active;
+    if (block.hasAttribute("data-main"))
+      section = active === "servicios" ? "inicio" : active;
   }
   const lab = labSection.getBoundingClientRect();
   if (lab.top <= top + 12 && lab.bottom > top + 24) section = active = "lab";

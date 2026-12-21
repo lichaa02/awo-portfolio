@@ -2,28 +2,135 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
+// Do not insert spaces at tag boundaries: the animated H1 must supply its own.
+function textContent(markup) {
+  return markup
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&amp;", "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function links(markup) {
+  return [
+    ...markup.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g),
+  ];
+}
+
 for (const lang of ["es", "en"]) {
   const html = readFileSync("dist/" + lang + "/index.html", "utf8");
   const data = JSON.parse(readFileSync("src/i18n/" + lang + ".json", "utf8"));
+  const section = (id) =>
+    html.split('id="' + id + '"')[1].split("</section>")[0];
   test(lang + " has one continuous, non-indexable document", () => {
     assert.equal(html.match(/<h1[ >]/g)?.length, 1);
     assert.match(html, /name="robots" content="noindex"/);
+    assert.equal(
+      textContent(html.match(/<title>(.*?)<\/title>/)[1]),
+      data.meta[0],
+    );
+    assert.ok(
+      html.includes('name="description" content="' + data.meta[1] + '"'),
+    );
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(ids.length, new Set(ids).size);
-    for (const id of [
+    const order = [
       "inicio",
+      "servicios",
       "metodo",
       "proyectos",
       "lab",
       "sobre-mi",
       "tecnologia",
       "contacto",
-    ])
-      assert.ok(ids.includes(id), id);
+    ];
+    assert.deepEqual(
+      ids.filter((id) => order.includes(id)),
+      order,
+    );
     for (const [, target] of html.matchAll(/href="#([^"]+)"/g))
       assert.ok(ids.includes(target), target);
     assert.doesNotMatch(html, /href="[^"]*\/(lab|projects)\//);
   });
+  test(
+    lang + " renders the approved headline and gives the Lab priority",
+    () => {
+      const hero = section("inicio").split('class="wrap evidence"')[0];
+      const h1 = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1];
+      const parts =
+        lang === "es"
+          ? [
+              "Transformo tu empresa con",
+              "tecnología e inteligencia artificial.",
+            ]
+          : ["I transform your business with", "technology and AI."];
+      assert.equal(textContent(h1), parts.join(" "));
+      assert.equal(
+        textContent(h1.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)[1]),
+        parts[1],
+      );
+      assert.ok(textContent(hero).includes(data.identity));
+      const actions = links(hero);
+      assert.deepEqual(
+        actions.map(([, href]) => href),
+        ["#lab", "#proyectos"],
+      );
+      assert.match(actions[0][0], /class="[^"]*\bprimary\b/);
+      for (const label of [data.actions[0], data.actions[2]])
+        assert.ok(textContent(actions[0][2]).includes(label), label);
+      assert.equal(textContent(actions[1][2]), data.actions[1]);
+    },
+  );
+  test(
+    lang + " links each service to the intended example after the metrics",
+    () => {
+      assert.ok(section("inicio").includes('class="wrap evidence"'));
+      const services = section("servicios");
+      assert.ok(textContent(services).includes(data.services.title));
+      const rows = links(services);
+      assert.deepEqual(
+        rows.map(([, href]) => href),
+        ["#lab", "#pricing", "#facturas", "#proyectos"],
+      );
+      rows.forEach(([, , inner], index) => {
+        const { title, body } = data.services.items[index];
+        const row = textContent(inner);
+        for (const label of ["0" + (index + 1), title, body])
+          assert.ok(row.includes(label), label);
+      });
+    },
+  );
+  test(
+    lang + " preserves the original quote and separates inquiry from return",
+    () => {
+      const about = section("sobre-mi");
+      const quote = textContent(
+        about.match(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/)[1],
+      );
+      assert.ok(
+        quote.startsWith(
+          lang === "es" ? "Lo que más disfruto" : "What I enjoy most",
+        ),
+      );
+      assert.equal(quote, data.about.at(-1));
+      assert.ok(
+        textContent(about.split("<blockquote")[0]).includes(data.about.at(-2)),
+      );
+      const contact = section("contacto");
+      for (const label of data.contact)
+        assert.ok(textContent(contact).includes(label), label);
+      assert.ok(contact.includes(data.inquiry));
+      assert.ok(
+        textContent(
+          contact.match(/<button\b[^>]*>([\s\S]*?)<\/button>/)[1],
+        ).includes(data.contactActions[0]),
+      );
+      assert.deepEqual(
+        links(contact).map(([, href, inner]) => [href, textContent(inner)]),
+        [["#inicio", data.contactActions[1]]],
+      );
+    },
+  );
   test(lang + " offers six commercial demos directly in the landing", () => {
     assert.ok(html.includes('href="#lab">Lab</a>'));
     assert.deepEqual(
@@ -159,7 +266,7 @@ for (const lang of ["es", "en"]) {
       .replaceAll("&amp;", "&")
       .replace(/\s+/g, " ");
     const blocks = [
-      data.headline,
+      data.headline.join(" "),
       ...data.intro,
       ...data.method,
       ...data.projects,

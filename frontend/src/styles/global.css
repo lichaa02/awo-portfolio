@@ -68,8 +68,11 @@ h1 {
   margin: 20px 0 26px;
   text-wrap: balance;
 }
+h1 > span,
 h1 em {
   display: block;
+}
+h1 em {
   font-style: normal;
   color: var(--accent);
 }
@@ -322,6 +325,7 @@ a:hover .link svg,
   color: var(--accent);
 }
 .statement {
+  container-type: inline-size;
   border-left: 2px solid #d9cfff;
   padding-left: clamp(24px, 2.5vw, 38px);
 }
@@ -330,6 +334,23 @@ a:hover .link svg,
 }
 .hero h1 {
   margin-bottom: 0;
+}
+.hero .actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  max-width: 460px;
+}
+.cta-short {
+  display: none;
+}
+@container (width < 395px) {
+  .cta-full {
+    display: none;
+  }
+  .cta-short {
+    display: inline;
+  }
 }
 .journey,
 .step,
@@ -576,10 +597,32 @@ blockquote {
 #contacto p {
   color: #e4e3f2;
   max-width: 62ch;
-  margin: 24px 0 34px;
+  margin-top: 22px;
 }
-#contacto .btn {
-  width: fit-content;
+#contacto a.btn {
+  background: transparent;
+  border-color: #ffffff66;
+  color: white;
+}
+#contacto a.btn:is(:hover, :focus-visible) {
+  background: #ffffff14;
+}
+#contacto :focus-visible {
+  outline-color: #cbbfff;
+}
+#copy-status {
+  margin-top: 14px;
+  min-height: 1.6em;
+  color: #e4e3f2;
+  font-size: 14px;
+}
+#inquiry {
+  width: min(100%, 54ch);
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
 }
 @media (max-width: 1000px) {
   .wrap {
@@ -612,9 +655,6 @@ blockquote {
   }
   .lead {
     font-size: 15px;
-  }
-  .hero .btn {
-    font-size: 13px;
   }
   .track,
   .about {
@@ -832,14 +872,8 @@ blockquote {
   }
 }
 @media (max-width: 440px) {
-  .hero .actions {
+  #contacto .actions {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .hero .btn {
-    gap: 5px;
-    padding: 13px 4px;
-    font-size: 12px;
   }
   .btn svg {
     width: 15px;
@@ -880,8 +914,5 @@ blockquote {
 @media (max-width: 370px) {
   h1 {
     font-size: 30px;
-  }
-  .hero .btn {
-    font-size: 11px;
   }
 }

@@ -124,6 +124,9 @@ h1 .word {
   .opening .hero .actions {
     animation-delay: 0.5s;
   }
+  .opening .hero .primary svg {
+    animation: glint 0.5s 0.65s var(--ease) backwards;
+  }
 
   .opening .evidence:not(:focus-within) {
     animation: metrics 0.3s ease-out 0.43s backwards;
@@ -154,7 +157,8 @@ h1 .word {
   .step h3.seen {
     animation: settle 0.26s var(--ease);
   }
-  .brief.seen:before {
+  .brief.seen:before,
+  .service-row.seen:before {
     content: "";
     position: absolute;
     left: 0;
@@ -201,7 +205,7 @@ h1 .word {
     transform: translateX(3px);
   }
   .hero .primary:is(:hover, :focus-visible) svg {
-    transform: translateY(3px);
+    transform: rotate(12deg) scale(1.12);
   }
   .dark:is(:hover, :focus-visible) svg,
   .split .link:is(:hover, :focus-visible) svg {
@@ -227,6 +231,15 @@ h1 .word {
     .capability:has(a):hover .link svg {
       transform: translate(2px, -2px);
     }
+  }
+}
+@keyframes glint {
+  from {
+    transform: scale(0.75) rotate(-18deg);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.15) rotate(8deg);
   }
 }
 @keyframes card-enter {
