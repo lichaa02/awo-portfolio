@@ -6,28 +6,22 @@
   ],
   "identity": "Lisandro Islas · Analista de negocio y diseñador de soluciones tecnológicas",
   "status": "Argentina · Disponible para trabajo remoto y proyectos independientes",
-  "headline": [
-    "Transformo tu empresa con",
-    "tecnología e inteligencia artificial."
-  ],
+  "headline": ["Automatizá con IA", "lo que frena a tu equipo."],
   "intro": [
-    "Trabajo con tu equipo para identificar oportunidades de mejora, automatizar procesos y conectar las herramientas que utiliza tu empresa.",
-    "Diseño e implemento soluciones a medida, desde aplicaciones internas hasta entornos de trabajo con inteligencia artificial."
+    "Si mañana se duplica la demanda, ¿qué se atrasa primero en tu empresa?",
+    "Un presupuesto que llega tarde puede costarte una venta. Conecto los sistemas que ya usás y automatizo las tareas que demoran las respuestas, los controles y las entregas."
   ],
   "actions": [
-    "Descubrí qué puede hacer la IA por tu empresa",
-    "Conocé mis proyectos",
-    "Explorá el potencial de la IA"
+    "Ver qué puedo automatizar",
+    "Ver proyectos reales",
+    "Probar el Lab"
   ],
   "experience": {
     "label": "EXPERIENCIA Y RESULTADOS",
-    "title": [
-      "De los problemas cotidianos a",
-      "las soluciones que desarrollé."
-    ],
+    "title": ["¿Qué pasa cuando", "hacerlo a mano deja de ser viable?"],
     "intro": [
-      "Mi experiencia diseñando soluciones tecnológicas empezó desde adentro de las operaciones. Gestionando ventas, analizando rentabilidad y coordinando equipos, me encontré con procesos que necesitaban una forma diferente de trabajar.",
-      "Estas son algunas de las soluciones que desarrollé para resolverlos."
+      "Lo viví al gestionar más de 8.000 publicaciones. Mientras revisábamos los precios, la competencia seguía cambiando los suyos.",
+      "También me pasó al comparar facturas y al coordinar devoluciones entre tres áreas. En cada caso empecé por la decisión que el equipo necesitaba tomar a tiempo."
     ]
   },
   "evidence": [
@@ -52,11 +46,11 @@
   ],
   "services": {
     "label": "Servicios",
-    "title": "¿Cómo puedo ayudar a tu empresa?",
+    "title": "¿Qué te gustaría resolver primero?",
     "items": [
       {
         "title": "Inteligencia artificial para empresas",
-        "body": "Ayudo a las empresas a incorporar inteligencia artificial en su trabajo diario. Diseño entornos compartidos, conectados con sus herramientas y fuentes de información, donde los equipos pueden utilizar asistentes especializados y automatizar tareas siguiendo criterios comunes.",
+        "body": "¿Tu equipo empieza de cero cada vez que abre un chat? Preparo un espacio de IA con tus documentos, permisos y asistentes para las tareas frecuentes. Capacito al equipo para usarlo.",
         "tags": [
           "Entornos de IA",
           "Asistentes personalizados",
@@ -66,15 +60,15 @@
       },
       {
         "title": "Automatización de procesos",
-        "body": "Identifico tareas repetitivas y desarrollo soluciones que permiten reducir la intervención manual, mejorar la trazabilidad y liberar capacidad de trabajo."
+        "body": "Cuando el volumen crece, revisar todo a mano puede volverse inviable. Automatizo los controles de rutina para que tu equipo se concentre en las excepciones."
       },
       {
         "title": "Integración de sistemas",
-        "body": "Conecto herramientas, plataformas y fuentes de información para facilitar la comunicación entre áreas y mantener los datos disponibles donde se necesitan."
+        "body": "¿Tu equipo carga el mismo dato dos veces? Conecto las herramientas que ya usan para que la información llegue al área que la necesita."
       },
       {
         "title": "Análisis y herramientas de negocio",
-        "body": "Desarrollo soluciones personalizadas para analizar información, gestionar operaciones y tomar decisiones comerciales con mayor precisión."
+        "body": "Partimos de una decisión que hoy te cuesta tomar. Reúno los datos y diseño una herramienta para que puedas comparar alternativas y ver qué cambia con cada una."
       }
     ]
   },
@@ -82,7 +76,7 @@
     "PROYECTO DESTACADO · MI FORMA DE TRABAJAR",
     "Automatización de precios en Mercado Libre",
     "¿Cómo mantener competitivas más de 8.000 publicaciones sin comprometer la rentabilidad del negocio?",
-    "Este proyecto refleja cómo abordo el desarrollo de una solución tecnológica, desde entender el problema comercial hasta implementar un sistema capaz de tomar decisiones automáticamente bajo reglas de negocio definidas."
+    "Imaginá que podés igualar el precio de la competencia. ¿Te conviene hacerlo? Esa era la decisión que necesitábamos tomar para cada publicación, dos veces al día."
   ],
   "guideTitle": "Cómo trabajo",
   "guide": ["01 Comprender", "02 Analizar", "03 Diseñar", "04 Implementar"],
@@ -106,7 +100,7 @@
   ],
   "projects": [
     "PROYECTOS SELECCIONADOS",
-    "Diferentes problemas. Una misma forma de trabajar."
+    "Cuando la información llega tarde, ¿qué queda pendiente?"
   ],
   "returnStates": ["Compensación rechazada", "Revisión técnica pendiente"],
   "cases": [
@@ -144,8 +138,8 @@
     }
   ],
   "lab": [
-    "¿Qué puede hacer la IA por tu empresa?",
-    "Elegí un área y descubrí qué tareas podrías automatizar, qué recibiría tu equipo y dónde seguiría haciendo falta su criterio."
+    "¿Qué tarea le lleva más tiempo a tu equipo?",
+    "Elegí el área que tenías en mente. Vas a ver cómo cambiaría una tarea con IA, qué seguiría decidiendo tu equipo y cuánto tiempo podrías recuperar con tu volumen de trabajo."
   ],
   "about": [
     "De gestionar ventas a diseñar las herramientas que necesitaba",
@@ -159,9 +153,9 @@
     "Antes de elegir una tecnología, reviso con el equipo cómo funciona el proceso actual. Identificamos quién se ocupa de cada tarea, qué dificultades encuentra y dónde se generan cuellos de botella. A partir de ahí, diseñamos la solución y elegimos las herramientas que mejor se adaptan a lo que queremos simplificar o automatizar."
   ],
   "contact": [
-    "¿Qué podríamos mejorar en tu empresa?",
-    "Contame qué tarea le está quitando tiempo a tu equipo, qué sistemas necesitás conectar o dónde te gustaría incorporar inteligencia artificial.",
-    "Agendemos una primera reunión sin cargo para conocer tu operación, identificar oportunidades de mejora y evaluar qué soluciones podrían aportar mayor valor a tu empresa.",
+    "¿Qué tarea te gustaría dejar de hacer a mano?",
+    "Contame qué pasó la última vez que tu equipo se atrasó. Con un ejemplo alcanza.",
+    "En 30 minutos revisamos dónde se trabó el proceso, qué parte convendría automatizar y cómo podrías comprobar si el cambio vale la pena.",
     "Disponible para proyectos independientes y oportunidades laborales remotas."
   ],
   "consultation": {
@@ -169,7 +163,7 @@
     "request": "Solicitá una reunión sin cargo",
     "details": "30 minutos por Google Meet · Sin cargo ni compromiso",
     "subject": "Solicitud de reunión inicial",
-    "message": "Hola, Lisandro. Me gustaría coordinar una reunión de 30 minutos para evaluar qué podríamos mejorar en mi empresa. ¿Qué horarios tenés disponibles?"
+    "message": "Hola, Lisandro. Me gustaría coordinar una reunión de 30 minutos para revisar una tarea que hoy hacemos a mano. ¿Qué horarios tenés disponibles?"
   },
   "contactActions": {
     "compose": "Escribime por correo",
