@@ -1,6 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+
+const origin = "https://lisandroislas.com";
+
+function checkRedirect(path, target) {
+  const html = readFileSync("dist" + path + "index.html", "utf8");
+  assert.ok(html.includes('name="robots" content="noindex"'), path);
+  assert.ok(
+    html.includes('http-equiv="refresh" content="0;url=' + target + '"'),
+    path,
+  );
+  assert.ok(html.includes('<a href="' + target + '"'), path);
+  assert.ok(
+    html.includes(
+      'rel="canonical" href="' + origin + target.split("#")[0] + '"',
+    ),
+    path,
+  );
+  assert.ok(html.includes('rel="icon" href="/li.svg"'), path);
+}
+
+test("the domain root redirects to Spanish", () => checkRedirect("/", "/es/"));
 
 // Do not insert spaces at tag boundaries: the animated H1 must supply its own.
 function textContent(markup) {
@@ -20,6 +41,39 @@ function links(markup) {
 for (const lang of ["es", "en"]) {
   const html = readFileSync("dist/" + lang + "/index.html", "utf8");
   const data = JSON.parse(readFileSync("src/i18n/" + lang + ".json", "utf8"));
+  test(
+    lang + " serves resources and language links from the domain root",
+    () => {
+      const canonical = origin + "/" + lang + "/";
+      assert.ok(html.includes('rel="canonical" href="' + canonical + '"'));
+      assert.ok(html.includes('property="og:url" content="' + canonical + '"'));
+      assert.ok(html.includes('rel="icon" href="/li.svg"'));
+      const other = lang === "es" ? "en" : "es";
+      assert.ok(html.includes('id="locale" href="/' + other + '/"'));
+      assert.ok(!/lichaa02\.github\.io|\/awo-portfolio\//i.test(html));
+      for (const [, url] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+        if (url.startsWith("#") || url === canonical) continue;
+        assert.match(url, /^\/(?!\/)/);
+        const file = "dist" + (url.endsWith("/") ? url + "index.html" : url);
+        assert.ok(existsSync(file), file);
+      }
+    },
+  );
+  test(lang + " keeps the original project and Lab deep links", () => {
+    const routes = {
+      projects: "proyectos",
+      "projects/meli-pricing": "pricing",
+      "projects/facturas": "facturas",
+      "projects/logistica-inversa": "devoluciones",
+      lab: "lab",
+      "lab/pricing": "lab",
+      "lab/dashboard": "lab",
+    };
+    for (const [route, id] of Object.entries(routes)) {
+      checkRedirect("/" + lang + "/" + route + "/", "/" + lang + "/#" + id);
+      assert.ok(html.includes('id="' + id + '"'), id);
+    }
+  });
   // Pricing contains nested sections. Read through its closing action as well.
   const sections = [...html.matchAll(/<section\b[^>]*\bdata-main\b[^>]*>/g)];
   const order = sections.map(([tag]) => tag.match(/\bid="([^"]+)"/)[1]);
