@@ -1,3 +1,4 @@
+import type { Estimate } from "./estimate.ts";
 import type { Language, Scene } from "./scenes.ts";
 const implementation = {
   es: [
@@ -49,6 +50,20 @@ const implementation = {
 export function copy(lang: Language) {
   const es = lang === "es";
   return {
+    share: es ? "Compartir ejemplo" : "Share example",
+    linkCopied: es ? "Enlace del ejemplo copiado" : "Example link copied",
+    linkLabel: es
+      ? "Enlace para compartir el ejemplo"
+      : "Shareable example link",
+    includePlan: es
+      ? "Incluir la estimación en el PDF y el resumen"
+      : "Include the estimate in the PDF and summary",
+    includeInquiry: es
+      ? "Incluir esta estimación en mi consulta"
+      : "Include this estimate in my inquiry",
+    unavailable: es
+      ? "Corregí los datos para incluir la estimación."
+      : "Correct the inputs to include the estimate.",
     change: es ? "Cambiar área" : "Change team",
     replay: es ? "Repetir demo" : "Replay demo",
     notice: es
@@ -125,7 +140,7 @@ export function proposal(scene: Scene, lang: Language) {
     [es ? "Equipo sugerido" : "Suggested team", team],
     [es ? "Fuentes" : "Sources", sources],
     [es ? "Herramientas posibles" : "Suggested tools", tools],
-    [es ? "Skill propuesta" : "Suggested skill", skill],
+    [es ? "Automatización propuesta" : "Proposed automation", skill],
     [es ? "Flujo propuesto" : "Proposed workflow", flow],
     [es ? "Entregable" : "Deliverable", title],
     [es ? "Revisión humana" : "Human review", human],
@@ -159,4 +174,31 @@ export function pdfFilename(scene: Scene, lang: Language) {
     topic +
     ".pdf"
   );
+}
+
+export function withEstimate(
+  summary: string,
+  result: Estimate | null,
+  lang: Language,
+) {
+  if (!result) return summary;
+  const es = lang === "es";
+  return [
+    summary,
+    result.status,
+    result.volume,
+    (es ? "Hoy" : "Today") + " · " + result.before + " · " + result.today,
+    (es ? "Con IA y revisión" : "With AI and review") +
+      " · " +
+      result.after +
+      " · " +
+      result.assisted,
+    result.label + " · " + result.difference,
+    result.scope,
+    result.note,
+  ].join("\n\n");
+}
+
+export function inquiryText(draft: string, result: Estimate | null) {
+  return result ? [draft, result.annex].filter(Boolean).join("\n\n") : draft;
 }

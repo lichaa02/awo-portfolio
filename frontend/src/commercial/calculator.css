@@ -1,0 +1,278 @@
+.cl-calculator {
+  color: var(--ink);
+  background: white;
+  border-bottom: 1px solid var(--line);
+  padding-block: 32px 24px;
+  scroll-margin-top: calc(var(--head) + 90px);
+}
+#lab .cl-calculator :focus-visible {
+  outline-color: var(--accent);
+}
+.cl-impact {
+  display: grid;
+  gap: 24px;
+}
+.cl-impact .eyebrow {
+  margin-bottom: 10px;
+  letter-spacing: 0.085em;
+  font-size: clamp(10px, 2.7vw, 12px);
+}
+.cl-impact h3 {
+  font-size: clamp(25px, 2.55vw, 39px);
+  line-height: 1.17;
+  letter-spacing: -0.04em;
+}
+.cl-amount {
+  margin-top: 18px;
+  display: grid;
+  gap: 6px;
+  font-weight: 620;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.cl-value {
+  font:
+    800 clamp(40px, 12vw, 62px)/1.08 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-height: clamp(43px, 13vw, 67px);
+  display: flex;
+  align-items: center;
+}
+.cl-value[data-long="true"] {
+  font-size: clamp(22px, 7.4vw, 40px);
+}
+.cl-compare dl {
+  display: grid;
+  gap: 14px;
+}
+.cl-compare dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font-size: 14px;
+  font-weight: 570;
+  line-height: 1.35;
+}
+.cl-compare dt + dd {
+  margin-left: auto;
+  font-weight: 730;
+  font-variant-numeric: tabular-nums;
+}
+.cl-meter {
+  height: 11px;
+  width: 100%;
+  border-radius: 4px;
+  background: #eeedf7;
+  overflow: hidden;
+}
+.cl-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #64647f;
+  transform-origin: left;
+}
+.cl-compare dl > div + div .cl-meter span {
+  background: linear-gradient(90deg, #4c29ba, #7550f0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cl-meter span {
+    transition: transform 260ms ease-out;
+  }
+  .cl-adjust svg:last-child {
+    transition: transform 180ms ease;
+  }
+}
+.cl-basis,
+.cl-scope-note,
+.cl-calculation-note p,
+#cl-input-help {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cl-basis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  color: var(--ink);
+  margin: 17px 0 5px;
+}
+.cl-basis strong {
+  font-weight: 660;
+}
+.cl-calculation-note {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.cl-adjust {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 11px;
+  border: 1px solid #cfc4f8;
+  background: #f8f6ff;
+  color: #5131bc;
+  padding: 9px 13px;
+  line-height: 1.3;
+  font-weight: 660;
+  font-size: 14px;
+  border-radius: 11px;
+}
+.cl-adjust:hover,
+.cl-adjust[aria-expanded="true"] {
+  background: #f0ecff;
+  border-color: #a390ee;
+}
+.cl-adjust[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+#cl-inputs {
+  padding-top: 20px;
+  scroll-margin-top: calc(var(--head) + 82px);
+}
+.cl-fields {
+  display: grid;
+  gap: 14px;
+  margin: 15px 0 6px;
+  font-size: 14px;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.cl-fields > div {
+  display: grid;
+  gap: 6px;
+  grid-template-rows: 1fr auto auto;
+}
+.cl-fields input {
+  border: 1px solid #8584a1;
+  border-radius: 11px;
+  background: #fff;
+  height: 46px;
+  padding-inline: 13px;
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+  font-weight: 550;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: calc(var(--head) + 128px);
+}
+.cl-fields input[aria-invalid="true"] {
+  border-color: #ad2843;
+}
+.cl-fields span {
+  font-weight: 500;
+  color: #a5193b;
+  font-size: 13px;
+}
+.cl-mobile-estimate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 610;
+  line-height: 1.35;
+}
+.cl-mobile-estimate strong {
+  font:
+    800 21px/1.15 "Manrope Variable",
+    sans-serif;
+  color: var(--accent);
+  letter-spacing: -0.035em;
+}
+.cl-action.cl-reset {
+  color: #5131bc;
+  font-size: 14px;
+}
+@media (min-width: 660px) {
+  .cl-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .cl-fields > div {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 8px;
+  }
+  .cl-fields label {
+    align-self: end;
+  }
+  .cl-adjust {
+    width: auto;
+  }
+}
+@media (min-width: 801px) {
+  .cl-mobile-estimate {
+    display: none;
+  }
+  .cl-calculator {
+    padding-block: clamp(41px, 4.5vw, 68px) clamp(32px, 3.3vw, 52px);
+  }
+  .cl-impact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
+    gap: clamp(29px, 5.2vw, 85px);
+  }
+  .cl-value {
+    min-height: clamp(50px, 5.16vw, 80px);
+    font-size: clamp(46px, 4.75vw, 74px);
+  }
+  .cl-value[data-long="true"] {
+    font-size: clamp(26px, 3vw, 43px);
+  }
+  .cl-amount {
+    margin-top: 23px;
+    font-size: 16px;
+  }
+  .cl-compare {
+    align-self: center;
+  }
+  .cl-compare dl {
+    gap: 17px;
+  }
+  .cl-compare dl > div {
+    font-size: 16px;
+    row-gap: 9px;
+  }
+  .cl-meter {
+    height: 13px;
+  }
+  .cl-basis,
+  .cl-scope-note,
+  .cl-calculation-note p,
+  #cl-input-help {
+    font-size: 15px;
+  }
+  .cl-basis {
+    margin-top: 20px;
+  }
+  .cl-calculation-note {
+    margin-top: 28px;
+    padding-top: 22px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 40px;
+  }
+  .cl-calculation-note p {
+    max-width: 79ch;
+  }
+}
+@media (min-width: 801px) and (max-width: 1010px) {
+  .cl-impact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

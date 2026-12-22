@@ -1,7 +1,9 @@
 import { jsPDF } from "jspdf";
-import { name, site, email } from "../contact.ts";
+import { name, email } from "../contact.ts";
+import type { Estimate } from "./estimate.ts";
+import { demoUrl } from "./links.ts";
 import { copy, proposal } from "./plan.ts";
-import type { Language, Scene } from "./scenes.ts";
+import { scenes, type Area, type Language } from "./scenes.ts";
 
 const ink = "#17182C",
   violet = "#613DDB",
@@ -22,13 +24,16 @@ async function fontFile(url: URL) {
 }
 
 export async function createProposalPdf(
-  scene: Scene,
+  area: Area,
   lang: Language,
+  estimate?: Estimate | null,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const [inter, manrope] = await Promise.all([
     fontFile(new URL("./fonts/Inter-Regular.ttf", import.meta.url)),
     fontFile(new URL("./fonts/Manrope-ExtraBold.ttf", import.meta.url)),
   ]);
+  const scene = scenes[area][lang];
+  const url = demoUrl(area, lang);
   const es = lang === "es";
   const locale = es ? "es-AR" : "en-US";
   const date = new Date().toLocaleDateString(locale, { dateStyle: "long" });
@@ -70,48 +75,64 @@ export async function createProposalPdf(
     doc.textWithLink(text, x, y, { url });
   };
 
-  // The two vector paths match public/li.svg.
-  doc.setFillColor(ink).lines(
-    [
-      [8, 0],
-      [-8, 22],
-      [12, 0],
-      [-3, 7],
-      [-18, 0],
-    ],
-    margin + 6.3,
-    33,
-    [0.7, 0.7],
-    "F",
-    true,
-  );
-  doc.setFillColor(violet).lines(
-    [
-      [8, 0],
-      [-10, 29],
-      [-8, 0],
-    ],
-    margin + 19.6,
-    33,
-    [0.7, 0.7],
-    "F",
-    true,
-  );
-  font(15, ink, true).text(name, margin + 34, 48);
-  font(11, violet, true).text(scene.area, right, 47, { align: "right" });
-  line(68);
-  font(10, violet, true).text(labels.status.toUpperCase(), margin, 94);
-  font(10, muted).text(date, right, 94, { align: "right" });
+  function header(status: string, heading: string) {
+    // The two vector paths match public/li.svg.
+    doc.setFillColor(ink).lines(
+      [
+        [8, 0],
+        [-8, 22],
+        [12, 0],
+        [-3, 7],
+        [-18, 0],
+      ],
+      margin + 6.3,
+      33,
+      [0.7, 0.7],
+      "F",
+      true,
+    );
+    doc.setFillColor(violet).lines(
+      [
+        [8, 0],
+        [-10, 29],
+        [-8, 0],
+      ],
+      margin + 19.6,
+      33,
+      [0.7, 0.7],
+      "F",
+      true,
+    );
+    font(15, ink, true).text(name, margin + 34, 48);
+    font(11, violet, true).text(scene.area, right, 47, { align: "right" });
+    line(68);
+    font(10, violet, true).text(status, margin, 94);
+    font(10, muted).text(date, right, 94, { align: "right" });
 
-  font(26, ink, true);
-  let title = wrap(scene.title, width);
-  if (title.length === 2) {
-    // Keep a long title balanced instead of leaving a single word on line two.
-    const balanced = wrap(scene.title, doc.getTextWidth(scene.title) * 0.58);
-    if (balanced.length === 2) title = balanced;
+    font(26, ink, true);
+    let title = wrap(heading, width);
+    if (title.length === 2) {
+      // Keep a long title balanced instead of leaving a single word on line two.
+      const balanced = wrap(heading, doc.getTextWidth(heading) * 0.58);
+      if (balanced.length === 2) title = balanced;
+    }
+    doc.text(title, margin, 127);
+    return 127 + (title.length - 1) * 30 + 24;
   }
-  doc.text(title, margin, 127);
-  let y = 127 + (title.length - 1) * 30 + 24;
+
+  function footer() {
+    doc.setDrawColor(violet).setLineWidth(1.5).line(margin, 741, right, 741);
+    font(15, ink, true).text(
+      es ? "Hablemos de tu proceso" : "Let’s discuss your workflow",
+      margin,
+      770,
+    );
+    font(11, body).text(name, margin, 792);
+    link(email, "mailto:" + email, 770);
+    link(url.replace("https://", ""), url, 792);
+  }
+
+  let y = header(labels.status.toUpperCase(), scene.title);
   font(11.5, body);
   const action = wrap(scene.action, width);
   doc.text(action, margin, y, { lineHeightFactor: 1.4 });
@@ -149,9 +170,12 @@ export async function createProposalPdf(
 
   // The title and decision are already featured above. Use the same task,
   // resources, workflow and pilot as the on-screen plan and the text summary.
-  const valueX = margin + 140;
+  const table = [...fields.slice(0, 6), fields[8]];
+  font(textSize, ink, true);
+  const valueX =
+    margin + 16 + Math.max(...table.map(([label]) => doc.getTextWidth(label)));
   font(textSize, body);
-  const rows = [...fields.slice(0, 6), fields[8]].map(([label, value]) => ({
+  const rows = table.map(([label, value]) => ({
     label,
     lines: wrap(value, right - valueX),
   }));
@@ -177,15 +201,89 @@ export async function createProposalPdf(
     maxWidth: width,
     lineHeightFactor: 1.4,
   });
-  doc.setDrawColor(violet).setLineWidth(1.5).line(margin, 741, right, 741);
-  font(15, ink, true).text(
-    es ? "Hablemos de tu proceso" : "Let’s discuss your workflow",
-    margin,
-    770,
-  );
-  font(11, body).text(name, margin, 792);
-  link(email, "mailto:" + email, 770);
-  const portfolio = site + "/" + lang + "/";
-  link(portfolio.replace("https://", ""), portfolio, 792);
+  footer();
+
+  if (estimate) {
+    doc.addPage();
+    y = header(estimate.status, estimate.question);
+    const divider = margin + width * 0.56;
+    const column = divider + 20;
+    doc.setFillColor(paper).roundedRect(margin, y, width, 106, 10, 10, "F");
+    doc.setDrawColor("#D8D0FB").line(divider, y + 20, divider, y + 86);
+    // Preserve every digit, including hours in very large team scenarios.
+    font(38, violet, true);
+    const room = divider - margin - 40;
+    const size = 38 * Math.min(1, room / doc.getTextWidth(estimate.difference));
+    font(size, violet, true).text(estimate.difference, margin + 20, y + 53);
+    font(13, ink, true).text(estimate.label, margin + 20, y + 78);
+    font(11, muted).text(
+      es ? "Volumen del equipo" : "Team volume",
+      column,
+      y + 35,
+    );
+    font(14, ink, true);
+    // Keep “per month” / “al mes” together on a wrapped line.
+    const volume = estimate.volume.replace(/ (?=\S+$)/, "\u00a0");
+    doc.text(wrap(volume, right - column - 15), column, y + 58, {
+      lineHeightFactor: 1.3,
+    });
+    y += 146;
+
+    font(18, ink, true).text(
+      es ? "Comparación mensual" : "Monthly comparison",
+      margin,
+      y,
+    );
+    y += 35;
+    function bar(
+      label: string,
+      total: string,
+      rate: string,
+      ratio: number,
+      color: string,
+    ) {
+      font(13, ink, true).text(label, margin, y);
+      font(15, color, true).text(total, right, y, { align: "right" });
+      const track = (length: number, fill: string) => {
+        const r = Math.min(length / 2, 5);
+        doc
+          .setFillColor(fill)
+          .roundedRect(margin, y + 12, length, 10, r, r, "F");
+      };
+      track(width, "#ECECF5");
+      if (ratio > 0) track(width * ratio, color);
+      font(11, body).text(rate, margin, y + 43);
+      y += 76;
+    }
+    bar(
+      es ? "Hoy" : "Today",
+      estimate.today,
+      estimate.before,
+      estimate.todayRatio,
+      ink,
+    );
+    bar(
+      es ? "Con IA y revisión" : "With AI and review",
+      estimate.assisted,
+      estimate.after,
+      estimate.assistedRatio,
+      violet,
+    );
+    line(y);
+    font(18, ink, true).text(
+      es ? "Alcance de la estimación" : "What the estimate covers",
+      margin,
+      y + 35,
+    );
+    font(12, body);
+    const scope = wrap(estimate.scope, width);
+    doc.text(scope, margin, y + 61, { lineHeightFactor: 1.5 });
+    y += 61 + scope.length * 18 + 10;
+    font(11.5, muted).text(estimate.note, margin, y, {
+      maxWidth: width,
+      lineHeightFactor: 1.5,
+    });
+    footer();
+  }
   return new Uint8Array(doc.output("arraybuffer"));
 }

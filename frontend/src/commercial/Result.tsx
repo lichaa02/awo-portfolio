@@ -13,10 +13,27 @@ import {
   Info,
   MessageSquareText,
   Sparkles,
+  Share2,
 } from "lucide-react";
 import { scenes, type Area, type Language } from "./scenes.ts";
 import { icons } from "./icons";
-import { copy, proposal, pdfFilename } from "./plan.ts";
+import { Calculator } from "./Calculator";
+import { estimate, defaults, type Estimate } from "./estimate.ts";
+import {
+  editInputs,
+  initialScenario,
+  resetInputs,
+  type Scenario,
+  type Panel,
+} from "./visit.ts";
+import { demoUrl } from "./links.ts";
+import {
+  copy,
+  proposal,
+  pdfFilename,
+  inquiryText,
+  withEstimate,
+} from "./plan.ts";
 import { email, mailto } from "../contact.ts";
 import { Marketing, Sales } from "./Creative";
 import { Finance, Logistics } from "./Operations";
@@ -30,32 +47,183 @@ const visuals = {
   support: Support,
   management: Management,
 };
-export type ProposalState = {
-  expanded: boolean;
-  implementation: boolean;
-  writing: boolean;
-  draft?: string;
-};
-type Props = {
-  area: Area;
-  lang: Language;
+type Demo = { area: Area; lang: Language };
+type Props = Demo & {
   exit: () => void;
-  restored?: ProposalState;
+  initial?: Scenario;
+  panel?: Panel;
+  save: (state: Scenario) => void;
 };
-function Plan({ area, lang, restored }: Omit<Props, "exit">) {
+
+function Share({ area, lang }: Demo) {
+  const c = copy(lang);
+  const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const url = demoUrl(area, lang);
+  useLayoutEffect(() => {
+    if (manual) {
+      input.current?.focus();
+      input.current?.select();
+    }
+  }, [manual]);
+  async function share() {
+    setCopied(false);
+    if (navigator.share) {
+      try {
+        await navigator.share({ url });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setManual(false);
+      setCopied(true);
+    } catch {
+      setManual(true);
+      input.current?.select();
+    }
+  }
+  return (
+    <>
+      <button type="button" className="cl-action cl-share" onClick={share}>
+        <Share2 size={15} aria-hidden="true" />
+        {c.share}
+      </button>
+      <span className="cl-share-status" role="status">
+        {copied && c.linkCopied}
+      </span>
+      {manual && (
+        <input
+          className="cl-share-link"
+          ref={input}
+          readOnly
+          aria-label={c.linkLabel}
+          onFocus={(e) => e.currentTarget.select()}
+          value={url}
+        />
+      )}
+    </>
+  );
+}
+
+// The keyed instance owns one exact export configuration. Changing the
+// numbers or consent unmounts it, disposing the URL and any pending export.
+function Downloads({
+  area,
+  lang,
+  result,
+  copySummary,
+  clear,
+  failed,
+}: Demo & {
+  result: Estimate | null;
+  copySummary: () => void;
+  clear: () => void;
+  failed: () => void;
+}) {
+  const c = copy(lang);
+  const downloadButton = useRef<HTMLButtonElement>(null);
+  const [pdfUrl, setPdfUrl] = useState("");
+  const [generating, setGenerating] = useState(false);
+  // Keep the preview available to browsers that use a native PDF viewer.
+  useLayoutEffect(
+    () => () => {
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    },
+    [pdfUrl],
+  );
+  async function download() {
+    clear();
+    setGenerating(true);
+    try {
+      let url = pdfUrl;
+      if (!url) {
+        const { createProposalPdf } = await import("./pdf.ts");
+        const bytes = await createProposalPdf(area, lang, result);
+        if (!downloadButton.current) return;
+        url = URL.createObjectURL(
+          new Blob([bytes], { type: "application/pdf" }),
+        );
+        setPdfUrl(url);
+      }
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = pdfFilename(scenes[area][lang], lang);
+      document.body.append(a);
+      a.click();
+      a.remove();
+    } catch {
+      if (downloadButton.current) failed();
+    } finally {
+      if (downloadButton.current) setGenerating(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="cl-secondary">
+        <button
+          ref={downloadButton}
+          className="cl-action"
+          onClick={download}
+          disabled={generating}
+          aria-busy={generating}
+        >
+          <Download size={16} />
+          {generating ? c.generating : c.download}
+        </button>
+        <button className="cl-action" onClick={copySummary}>
+          <Copy size={16} />
+          {c.summary}
+        </button>
+      </div>
+      {pdfUrl && (
+        <a
+          className="cl-action cl-preview"
+          href={pdfUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          {c.openPdf}
+        </a>
+      )}
+    </>
+  );
+}
+
+type PlanProps = Demo & {
+  state: Scenario;
+  result: Estimate | null;
+  patch: (changes: Partial<Scenario>) => void;
+};
+function Plan({ area, lang, state, result, patch }: PlanProps) {
   const scene = scenes[area][lang],
     c = copy(lang),
     { fields, ask, subject, summary } = proposal(scene, lang);
-  const [edited, edit] = useState(restored?.draft),
-    [writing, toggle] = useState(restored?.writing ?? false);
-  const draft = edited ?? ask;
+  const { writing, includePlan, includeInquiry } = state;
+  const draft = state.draft ?? ask;
+  const attachment = includeInquiry ? result : null;
+  const inquiry = inquiryText(draft, attachment);
+  const selected = includePlan ? result : null;
   const [notice, say] = useState(""),
     [fallback, manual] = useState("");
   const textarea = useRef<HTMLTextAreaElement>(null);
   const output = useRef<HTMLTextAreaElement>(null);
-  const downloadButton = useRef<HTMLButtonElement>(null);
-  const [pdfUrl, setPdfUrl] = useState("");
-  const [generating, setGenerating] = useState(false);
+  const focusEditor = useRef(false);
+  const clear = () => {
+    say("");
+    manual("");
+  };
+  useLayoutEffect(clear, [
+    state.inputs,
+    includePlan,
+    includeInquiry,
+    draft,
+    writing,
+  ]);
   const autoSize = (el: HTMLTextAreaElement) => {
     el.style.height = "auto";
     el.style.height = el.scrollHeight + 4 + "px";
@@ -64,8 +232,11 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
     const el = textarea.current;
     if (!writing || !el) return;
     autoSize(el);
-    el.focus({ preventScroll: true });
-    el.scrollIntoView({ block: "center", behavior: "instant" });
+    if (focusEditor.current) {
+      focusEditor.current = false;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ block: "center", behavior: "instant" });
+    }
     const resize = () => autoSize(el);
     window.addEventListener("resize", resize);
     return () => window.removeEventListener("resize", resize);
@@ -87,40 +258,6 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
       manual(value);
     }
   }
-  // Keep the preview available to browsers that use a native PDF viewer.
-  useLayoutEffect(
-    () => () => {
-      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
-    },
-    [pdfUrl],
-  );
-  async function download() {
-    say("");
-    manual("");
-    setGenerating(true);
-    try {
-      let url = pdfUrl;
-      if (!url) {
-        const { createProposalPdf } = await import("./pdf.ts");
-        const bytes = await createProposalPdf(scene, lang);
-        if (!downloadButton.current) return; // The visitor changed teams.
-        url = URL.createObjectURL(
-          new Blob([bytes], { type: "application/pdf" }),
-        );
-        setPdfUrl(url);
-      }
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = pdfFilename(scene, lang);
-      document.body.append(a);
-      a.click();
-      a.remove();
-    } catch {
-      say(c.failed);
-    } finally {
-      setGenerating(false);
-    }
-  }
   return (
     <div className="cl-offer">
       <div className="wrap cl-plan">
@@ -131,7 +268,11 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
         </div>
         <div className="cl-right">
           <p className="cl-flow">{scene.flow}</p>
-          <details className="cl-scope" open={restored?.expanded}>
+          <details
+            className="cl-scope"
+            open={state.expanded}
+            onToggle={(e) => patch({ expanded: e.currentTarget.open })}
+          >
             <summary>
               <span>{c.expand}</span>
               <span>{c.collapse}</span>
@@ -149,7 +290,8 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
           </details>
           <details
             className="cl-implementation"
-            open={restored?.implementation}
+            open={state.implementation}
+            onToggle={(e) => patch({ implementation: e.currentTarget.open })}
           >
             <summary>
               {c.implementation}
@@ -172,7 +314,8 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
             aria-expanded={writing}
             aria-controls="lab-draft"
             onClick={() => {
-              toggle(!writing);
+              focusEditor.current = !writing;
+              patch({ writing: !writing });
               say("");
               manual("");
             }}
@@ -188,60 +331,69 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
             <textarea
               ref={textarea}
               id="cl-mail"
-              data-edited={edited !== undefined ? "" : undefined}
               value={draft}
               onChange={(e) => {
-                edit(e.currentTarget.value);
+                patch({ draft: e.currentTarget.value });
                 autoSize(e.currentTarget);
                 say("");
                 manual("");
               }}
             />
+            <label className="cl-consent">
+              <input
+                type="checkbox"
+                id="cl-include-inquiry"
+                checked={!!attachment}
+                disabled={!result}
+                onChange={(e) => patch({ includeInquiry: e.target.checked })}
+              />
+              {c.includeInquiry}
+            </label>
+            {attachment && <p className="cl-annex">{attachment.annex}</p>}
             <span className="cl-address">{email}</span>
             <div className="cl-mail-actions">
-              <a className="cl-action" href={mailto(subject, draft)}>
+              <a className="cl-action" href={mailto(subject, inquiry)}>
                 <Mail size={16} aria-hidden="true" />
                 {c.openEmail}
               </a>
               <button
                 className="cl-action"
-                disabled={!draft.trim()}
-                onClick={() => write(draft, c.inquiry)}
+                disabled={!inquiry.trim()}
+                onClick={() => write(inquiry, c.inquiry)}
               >
                 <Copy size={16} />
                 {c.inquiry}
               </button>
             </div>
           </div>
-          <div className="cl-secondary">
-            <button
-              ref={downloadButton}
-              className="cl-action"
-              onClick={download}
-              disabled={generating}
-              aria-busy={generating}
-            >
-              <Download size={16} />
-              {generating ? c.generating : c.download}
-            </button>
-            <button
-              className="cl-action"
-              onClick={() => write(summary, c.summary)}
-            >
-              <Copy size={16} />
-              {c.summary}
-            </button>
-          </div>
-          {pdfUrl && (
-            <a
-              className="cl-action cl-preview"
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener"
-            >
-              {c.openPdf}
-            </a>
-          )}
+          <label className="cl-consent">
+            <input
+              type="checkbox"
+              id="cl-include-plan"
+              checked={!!selected}
+              disabled={!result}
+              onChange={(e) => patch({ includePlan: e.target.checked })}
+            />
+            {c.includePlan}
+          </label>
+          {!result && <p className="cl-note">{c.unavailable}</p>}
+          <Downloads
+            key={JSON.stringify([
+              area,
+              lang,
+              state.inputs,
+              state.custom,
+              includePlan,
+            ])}
+            area={area}
+            lang={lang}
+            result={selected}
+            clear={clear}
+            failed={() => say(c.failed)}
+            copySummary={() =>
+              write(withEstimate(summary, selected, lang), c.summary)
+            }
+          />
           <div role="status">
             {notice && (
               <>
@@ -264,7 +416,7 @@ function Plan({ area, lang, restored }: Omit<Props, "exit">) {
     </div>
   );
 }
-function Result({ area, lang, exit, restored }: Props) {
+function Result({ area, lang, exit, initial, save, panel }: Props) {
   const es = lang === "es",
     c = copy(lang),
     item = scenes[area][lang],
@@ -273,12 +425,32 @@ function Result({ area, lang, exit, restored }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
   const picture = useRef<HTMLDivElement>(null);
   const [iteration, replay] = useState(0);
+  const [state, setState] = useState(
+    () => initial ?? initialScenario(defaults(area)),
+  );
+  const patch = (changes: Partial<Scenario>) =>
+    setState((current) => ({ ...current, ...changes }));
+  const calculation = estimate(area, lang, state.inputs, state.custom);
+  useLayoutEffect(() => save(state), [state, save]);
   useLayoutEffect(() => {
-    if (restored?.writing) return; // The editor restores its own focus.
-    title.current?.focus({ preventScroll: true });
-    document
-      .getElementById("lab")
-      ?.scrollIntoView({ block: "start", behavior: "instant" });
+    const lab = document.getElementById("lab")!;
+    const target =
+      panel === "draft" && state.writing
+        ? "#lab-draft"
+        : panel === "plan"
+          ? ".cl-offer"
+          : panel === "calculator"
+            ? ".cl-calculator"
+            : "";
+    if (!target) title.current?.focus({ preventScroll: true });
+    const position = () => {
+      const el = (target && lab.querySelector<HTMLElement>(target)) || lab;
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+      lab.dispatchEvent(new Event("labchange"));
+    };
+    position();
+    const frame = requestAnimationFrame(position);
+    return () => cancelAnimationFrame(frame);
   }, []);
   function restart() {
     const box = picture.current?.getBoundingClientRect();
@@ -320,10 +492,13 @@ function Result({ area, lang, exit, restored }: Props) {
               <Info size={14} />
               {c.notice}
             </span>
-            <button className="cl-action" onClick={restart}>
-              <RotateCcw size={15} />
-              {c.replay}
-            </button>
+            <div className="cl-utilities">
+              <button className="cl-action" onClick={restart}>
+                <RotateCcw size={15} />
+                {c.replay}
+              </button>
+              <Share area={area} lang={lang} />
+            </div>
           </div>
         </div>
         <div className="cl-verdict">
@@ -337,19 +512,33 @@ function Result({ area, lang, exit, restored }: Props) {
           </div>
         </div>
       </div>
-      <Plan area={area} lang={lang} restored={restored} />
+      <Calculator
+        area={area}
+        lang={lang}
+        inputs={state.inputs}
+        custom={state.custom}
+        open={state.adjust}
+        calculation={calculation}
+        onToggle={(adjust) => patch({ adjust })}
+        onChange={(inputs) =>
+          setState((current) => editInputs(current, inputs))
+        }
+        onReset={() =>
+          setState((current) => resetInputs(current, defaults(area)))
+        }
+      />
+      <Plan
+        area={area}
+        lang={lang}
+        state={state}
+        patch={patch}
+        result={calculation.result}
+      />
     </>
   );
 }
 export function show(host: HTMLElement, props: Props) {
   const root = createRoot(host);
-  root.render(
-    <Result
-      {...props}
-      exit={() => {
-        root.unmount();
-        props.exit();
-      }}
-    />,
-  );
+  root.render(<Result {...props} />);
+  return () => root.unmount();
 }

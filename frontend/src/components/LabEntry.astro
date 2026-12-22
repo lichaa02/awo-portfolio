@@ -47,7 +47,8 @@ const [title, description] = content[lang].lab;
 </section>
 <script>
   import type { Area, Language } from "../commercial/scenes";
-  import type { ProposalState } from "../commercial/Result";
+  import { areaFor, fragments } from "../commercial/links";
+  import { readVisit, type Panel, type Visit } from "../commercial/visit";
   const section = document.getElementById("lab")!;
   const choices = section.querySelector<HTMLElement>(".lab-choices")!;
   const host = document.getElementById("lab-result")!;
@@ -56,9 +57,123 @@ const [title, description] = content[lang].lab;
   );
   const lang = document.documentElement.lang as Language;
   const storageKey = "lab-locale";
+  let visit: Visit = {};
+  let resume: Panel | undefined;
+  try {
+    const raw = sessionStorage.getItem(storageKey);
+    sessionStorage.removeItem(storageKey);
+    const nav = performance.getEntriesByType("navigation")[0] as
+      PerformanceNavigationTiming | undefined;
+    const saved = readVisit(
+      raw,
+      location.href,
+      Date.now(),
+      nav?.type === "reload",
+    );
+    if (saved) ({ visit, panel: resume } = saved);
+  } catch {
+    /* Storage is optional for navigation. */
+  }
+
   let selected: Area | undefined;
-  let opening = false;
-  // Rotating a phone can change the height of every case above the Lab.
+  let dispose: (() => void) | undefined;
+  let revision = 0;
+  const message = document.getElementById("lab-message")!;
+  const buttonFor = (area: Area) =>
+    buttons.find((b) => b.dataset.area === area)!;
+  function changed() {
+    section.dispatchEvent(new Event("labchange"));
+  }
+
+  // Keep only the public destination in browser history.
+  function navigate(hash: string) {
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    route();
+  }
+  function selector(focus = false) {
+    const previous = selected;
+    ++revision;
+    selected = undefined;
+    delete section.dataset.demo;
+    dispose?.();
+    dispose = undefined;
+    choices.hidden = false;
+    landmark = section;
+    changed();
+    if (focus) {
+      const target = previous ? buttonFor(previous) : section;
+      target.focus({ preventScroll: true });
+      section.scrollIntoView({ behavior: "instant", block: "start" });
+      if (previous && target.getBoundingClientRect().bottom > innerHeight)
+        target.scrollIntoView({ behavior: "instant", block: "center" });
+    }
+  }
+
+  async function openArea(area: Area, panel?: Panel) {
+    if (selected === area) return;
+    const ticket = ++revision;
+    const button = buttonFor(area);
+    selected = area;
+    section.dataset.demo = fragments[area];
+    message.textContent = "";
+    button.setAttribute("aria-busy", "true");
+    try {
+      const { show } = await import("../commercial/Result");
+      if (ticket !== revision) return;
+      dispose?.();
+      choices.hidden = true;
+      landmark = section;
+      dispose = show(host, {
+        area,
+        lang,
+        panel,
+        initial: visit[area],
+        save: (state) => {
+          visit[area] = state;
+        },
+        exit: () => navigate("#lab"),
+      });
+    } catch {
+      if (ticket !== revision) return;
+      history.replaceState(null, "", "#lab");
+      selector(true);
+      message.textContent =
+        lang === "es"
+          ? "No se pudo cargar el ejemplo. Volvé a intentarlo."
+          : "Unable to load the example. Please try again.";
+    } finally {
+      button.removeAttribute("aria-busy");
+    }
+  }
+
+  function route() {
+    const hash = location.hash;
+    const area = areaFor(hash);
+    if (area) {
+      void openArea(area, resume);
+    } else if (hash.startsWith("#lab-")) {
+      history.replaceState(null, "", "#lab");
+      selector(true);
+    } else if (hash === "#lab" && selected) {
+      selector(true);
+    } else if (history.state?.labPicker && selected) {
+      selector(false);
+    } else if (selected && !dispose) {
+      // An unrelated anchor was followed while the chunk was still loading.
+      selector(false);
+    }
+    resume = undefined;
+  }
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (location.hash !== "#lab")
+        history.replaceState({ ...history.state, labPicker: true }, "");
+      navigate(fragments[button.dataset.area as Area]);
+    });
+  }
+  window.addEventListener("hashchange", route);
+
+  // Preserve the visible panel on rotation.
   // Track the visible part before reflow. Ignore keyboard and address bar resizes.
   let width = innerWidth;
   let landmark: HTMLElement | null = null;
@@ -70,7 +185,7 @@ const [title, description] = content[lang].lab;
     if (box.top > line || box.bottom <= line) return;
     landmark = section;
     for (const node of section.querySelectorAll<HTMLElement>(
-      ".cl-offer,.cl-right details,#lab-draft:not([hidden])",
+      ".cl-calculator,.cl-offer,.cl-right details,#lab-draft:not([hidden])",
     )) {
       if (node.getBoundingClientRect().top <= line) landmark = node;
     }
@@ -85,47 +200,10 @@ const [title, description] = content[lang].lab;
     remember();
   });
   window.addEventListener("load", remember);
-  async function choose(button: HTMLButtonElement, restored?: ProposalState) {
-    if (opening) return;
-    opening = true;
-    const area = button.dataset.area as Area;
-    const message = document.getElementById("lab-message")!;
-    try {
-      message.textContent = "";
-      button.setAttribute("aria-busy", "true");
-      const { show } = await import("../commercial/Result");
-      selected = area;
-      landmark = section;
-      choices.hidden = true;
-      const exit = () => {
-        selected = undefined;
-        choices.hidden = false;
-        landmark = section;
-        button.focus({ preventScroll: true });
-        section.scrollIntoView({ behavior: "instant", block: "start" });
-        if (button.getBoundingClientRect().bottom > innerHeight)
-          button.scrollIntoView({ behavior: "instant", block: "center" });
-      };
-      show(host, { area, lang, restored, exit });
-    } catch {
-      selected = undefined;
-      choices.hidden = false;
-      message.textContent =
-        lang === "es"
-          ? "No se pudo cargar el ejemplo. Volvé a intentarlo."
-          : "Unable to load the example. Please try again.";
-    } finally {
-      opening = false;
-      button.removeAttribute("aria-busy");
-    }
-  }
-  buttons.forEach((button) =>
-    button.addEventListener("click", () => choose(button)),
-  );
-  // Hand off only edits to the next locale. Untouched templates are translated.
+
   document.addEventListener("click", (event) => {
     if (
-      !selected ||
+      !Object.keys(visit).length ||
       event.ctrlKey ||
       event.metaKey ||
       event.shiftKey ||
@@ -134,42 +212,22 @@ const [title, description] = content[lang].lab;
     )
       return;
     const link = event.target.closest<HTMLAnchorElement>("#locale");
-    if (link?.hash !== "#lab") return;
-    const proposal: ProposalState = {
-      expanded: !!host.querySelector(".cl-scope[open]"),
-      implementation: !!host.querySelector(".cl-implementation[open]"),
-      writing: !!host.querySelector("#lab-draft:not([hidden])"),
-      draft: host.querySelector<HTMLTextAreaElement>("#cl-mail[data-edited]")
-        ?.value,
-    };
+    if (!link) return;
+    remember();
+    let panel: Panel | undefined;
+    if (areaFor(link.hash)) {
+      if (landmark?.matches("#lab-draft")) panel = "draft";
+      else if (landmark?.closest(".cl-offer")) panel = "plan";
+      else if (landmark?.matches(".cl-calculator")) panel = "calculator";
+    }
     try {
       sessionStorage.setItem(
         storageKey,
-        JSON.stringify({
-          area: selected,
-          url: link.href,
-          proposal,
-          at: Date.now(),
-        }),
+        JSON.stringify({ url: link.href, at: Date.now(), visit, panel }),
       );
-    } catch {}
-  });
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-    sessionStorage.removeItem(storageKey);
-    const button = buttons.find((b) => b.dataset.area === saved?.area);
-    if (
-      button &&
-      saved.url === location.href &&
-      Date.now() - saved.at < 15000
-    ) {
-      const state = saved.proposal;
-      choose(button, {
-        expanded: state?.expanded === true,
-        implementation: state?.implementation === true,
-        writing: state?.writing === true,
-        draft: typeof state?.draft === "string" ? state.draft : undefined,
-      });
+    } catch {
+      /* The selected demo can still open by its public URL. */
     }
-  } catch {}
+  });
+  route();
 </script>

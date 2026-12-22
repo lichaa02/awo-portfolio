@@ -19,7 +19,7 @@
   min-height: 44px;
   touch-action: manipulation;
 }
-#lab :where(button, summary, textarea, a) {
+#lab :where(button, summary, input, textarea, a) {
   scroll-margin-top: calc(var(--head) + 90px);
 }
 #lab :focus-visible {
@@ -255,15 +255,55 @@
   margin-top: 5px;
 }
 .cl-under {
-  justify-content: space-between;
-  margin-top: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 14px;
   color: #ddd7ff;
-  gap: 12px;
+}
+.cl-utilities {
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  column-gap: 8px;
+}
+.cl-utilities button {
+  min-width: 0;
+}
+.cl-share-status,
+.cl-share-link {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  text-align: right;
+}
+.cl-share-link {
+  background: white;
+  border-radius: 9px;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  font-size: 16px;
+  text-align: left;
+}
+.cl-utilities .cl-share {
+  color: var(--lab-lilac);
+}
+@media (min-width: 560px) {
+  .cl-utilities {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: 24px;
+  }
+  .cl-share-status {
+    align-self: center;
+  }
 }
 .cl-notice {
   font-size: 11px;
   line-height: 1.42;
-  max-width: 365px;
+
   color: var(--lab-copy);
 }
 .cl-under button {
@@ -401,7 +441,7 @@
 .cl-secondary {
   justify-content: space-around;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 4px;
   flex-wrap: wrap;
 }
 .cl-right .cl-action {
@@ -444,6 +484,33 @@
   font-weight: 630;
   line-height: 1.4;
   margin: 20px 0 10px;
+}
+.cl-right .cl-consent {
+  min-height: 44px;
+  margin: 8px 0 0;
+  font-weight: 540;
+  color: #433c63;
+  gap: 10px;
+  cursor: pointer;
+}
+.cl-consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+.cl-consent:has(:disabled) {
+  cursor: default;
+}
+.cl-annex {
+  margin: 2px 0 14px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #433c63;
+  border-left: 3px solid #8970e4;
+  background: #ece8ff;
 }
 .cl-right textarea {
   resize: none;

@@ -114,7 +114,11 @@ function update() {
     alias?.classList.contains("alias") && alias.parentElement?.id === active
       ? fragment
       : active;
-  if (locale.hash !== "#" + target) locale.hash = target;
+  const languageHash =
+    active === "lab" && labSection.dataset.demo
+      ? labSection.dataset.demo
+      : "#" + target;
+  if (locale.hash !== languageHash) locale.hash = languageHash;
   progress.style.transform =
     "scaleX(" + scrollY / Math.max(1, root.scrollHeight - innerHeight) + ")";
 }
@@ -128,6 +132,7 @@ window.addEventListener("scroll", queue, { passive: true });
 window.addEventListener("resize", queue);
 window.addEventListener("pageshow", queue);
 window.addEventListener("hashchange", queue);
+labSection.addEventListener("labchange", update);
 observeMotion();
 document.fonts.ready.then(queue);
 // Restore by section (or pricing phase), not by a page-wide paragraph index.
