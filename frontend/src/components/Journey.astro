@@ -48,15 +48,22 @@ const c = content[lang];
     <div class="closing">
       <div class="eyebrow">{c.result[0]}</div>
       <p>{c.result[1]}</p>
-      <ul class="tags">
-        {c.pricingTags.map((tag) => (
-          <li>{tag}</li>
+      <dl class="pricing-metrics">
+        {c.pricingMetrics.map(({ value, label }) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
       <div class="actions">
-        <strong>{c.result[2]}</strong>
+        <ul class="tags">
+          {c.pricingTags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
         <a class="btn primary" href="#proyectos-seleccionados">
-          {c.result[3]} <ArrowDownRight size={18} />
+          {c.result[2]} <ArrowDownRight size={18} />
         </a>
       </div>
     </div>

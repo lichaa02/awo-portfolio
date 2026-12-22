@@ -89,7 +89,7 @@
   "phases": [
     {
       "name": "01 Conocimiento de negocio",
-      "body": "Gestionaba un catálogo de más de 8.000 publicaciones en Mercado Libre. Los precios cambiaban constantemente y revisar cada oferta a mano hacía difícil reaccionar a tiempo."
+      "body": "Gestionaba más de 8.000 publicaciones en Mercado Libre. Los precios de la competencia cambiaban a lo largo del día. Revisar todo el catálogo a mano con la frecuencia que necesitábamos era inviable."
     },
     {
       "name": "02 Capacidad analítica",
@@ -101,7 +101,7 @@
     },
     {
       "name": "04 Implementación tecnológica",
-      "body": "Desarrollé un sistema que comparaba nuestras publicaciones con las ofertas de la competencia en Mercado Libre. Ajustaba los precios para competir por la posición destacada en catálogo siempre que se cumplieran las condiciones comerciales y se respetara la rentabilidad mínima.\n\nPor decisión del equipo comercial, el sistema revisaba el catálogo completo dos veces al día, todos los días. Cada ejecución duraba unos diez minutos y aplicaba los cambios sin intervención de un operador."
+      "body": "Diseñé un sistema que comparaba nuestras ofertas con las de la competencia y ajustaba los precios para competir por la posición destacada en el catálogo de Mercado Libre. Solo aplicaba cambios que respetaban las reglas comerciales y la rentabilidad mínima definida por el equipo."
     }
   ],
   "projects": [
@@ -182,9 +182,26 @@
   "links": ["Saltar al contenido", "Menú"],
   "result": [
     "Resultado",
-    "El equipo podía concentrarse en definir la estrategia comercial mientras el sistema evaluaba el catálogo y actualizaba los precios de forma autónoma.",
-    "2 ejecuciones diarias · ≈10 min por ejecución",
+    "Por decisión del equipo comercial, el sistema revisaba todo el catálogo dos veces al día, todos los días. Cada ejecución llevaba unos diez minutos y aplicaba los cambios válidos sin intervención de un operador.",
     "Ver otros proyectos"
+  ],
+  "pricingMetrics": [
+    {
+      "value": "8.000+",
+      "label": "Publicaciones gestionadas"
+    },
+    {
+      "value": "16.000+",
+      "label": "Evaluaciones diarias"
+    },
+    {
+      "value": "≈10 min",
+      "label": "Por ejecución"
+    },
+    {
+      "value": "0",
+      "label": "Intervenciones manuales en una ejecución normal"
+    }
   ],
   "pricingTags": [
     "Google Sheets",

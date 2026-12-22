@@ -461,6 +461,43 @@ for (const lang of ["es", "en"]) {
       }
     },
   );
+  test(
+    lang + " distinguishes daily listing checks from automatic price changes",
+    () => {
+      const pricing = section("metodo");
+      const closing = pricing.split('<div class="closing">')[1];
+      const metrics = closing.match(
+        /<dl class="pricing-metrics">([\s\S]*?)<\/dl>/,
+      );
+      assert.ok(metrics);
+      assert.ok(metrics.index < closing.indexOf('<ul class="tags">'));
+      const rows = [
+        ...metrics[1].matchAll(/<dt>([^<]+)<\/dt>\s*<dd>([^<]+)<\/dd>/g),
+      ];
+      assert.deepEqual(
+        rows.map(([, label, value]) => [value, label]),
+        lang === "es"
+          ? [
+              ["8.000+", "Publicaciones gestionadas"],
+              ["16.000+", "Evaluaciones diarias"],
+              ["≈10 min", "Por ejecución"],
+              ["0", "Intervenciones manuales en una ejecución normal"],
+            ]
+          : [
+              ["8,000+", "Listings managed"],
+              ["16,000+", "Listing checks per day"],
+              ["~10 min", "Per run"],
+              ["0", "Manual interventions during a standard run"],
+            ],
+      );
+      const outcome =
+        lang === "es"
+          ? "dos veces al día, todos los días"
+          : "twice a day, every day";
+      assert.ok(textContent(closing).includes(outcome));
+      assert.doesNotMatch(textContent(pricing), /\b(?:IA|AI)\b/);
+    },
+  );
   test(lang + " separates project tools from functional copy", () => {
     const pillLists = [
       ...html.matchAll(/<ul class="tags">([\s\S]*?)<\/ul>/g),
