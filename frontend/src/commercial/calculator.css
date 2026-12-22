@@ -44,6 +44,40 @@
 .cl-value[data-long="true"] {
   font-size: clamp(22px, 7.4vw, 40px);
 }
+.cl-details-space {
+  display: flow-root;
+  min-height: 83px;
+}
+.cl-indicators {
+  display: flex;
+  align-items: stretch;
+  margin-top: 21px;
+  gap: clamp(14px, 3.8vw, 34px);
+}
+.cl-indicators > div {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text);
+  font-weight: 560;
+  text-wrap: balance;
+}
+.cl-indicators .cl-throughput {
+  padding-left: clamp(14px, 3.8vw, 34px);
+  border-left: 1px solid #dfd9f3;
+}
+.cl-indicators strong {
+  font:
+    780 clamp(23px, 5.2vw, 30px)/1.15 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
 .cl-compare dl {
   display: grid;
   gap: 14px;
@@ -56,6 +90,13 @@
   font-size: 14px;
   font-weight: 570;
   line-height: 1.35;
+}
+.cl-compare dt span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 480;
 }
 .cl-compare dt + dd {
   margin-left: auto;
@@ -87,27 +128,48 @@
     transition: transform 180ms ease;
   }
 }
-.cl-basis,
 .cl-scope-note,
 .cl-calculation-note p,
+.cl-boundary,
+.cl-intervention,
 #cl-input-help {
   font-size: 14px;
   line-height: 1.5;
 }
 .cl-basis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 12px;
+  font-size: 16px;
   color: var(--ink);
-  margin: 17px 0 5px;
+  font-weight: 680;
+  margin: 0 0 16px;
 }
-.cl-basis strong {
-  font-weight: 660;
+.cl-scope-note,
+.cl-intervention {
+  margin-top: 14px;
+}
+.cl-intervention {
+  font-weight: 640;
+}
+.cl-boundary {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #48435f;
+  background: #f7f6fc;
+  border-radius: 12px;
+  margin-top: 24px;
+  padding: 14px 16px;
+}
+.cl-boundary svg {
+  flex: none;
+  margin-top: 3px;
+  color: #5131bc;
+}
+.cl-calculation-note p {
+  font-weight: 600;
+  color: var(--ink);
 }
 .cl-calculation-note {
   margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
@@ -152,6 +214,10 @@
   display: grid;
   gap: 6px;
   grid-template-rows: 1fr auto auto;
+}
+/* Keep the focused field and its outline clear of WebKit's viewport edge. */
+html:has(.cl-fields:focus-within) {
+  scroll-padding-bottom: 36px;
 }
 .cl-fields input {
   border: 1px solid #8584a1;
@@ -251,21 +317,36 @@
   .cl-meter {
     height: 13px;
   }
-  .cl-basis,
   .cl-scope-note,
   .cl-calculation-note p,
   #cl-input-help {
     font-size: 15px;
   }
   .cl-basis {
-    margin-top: 20px;
+    font-size: 18px;
+  }
+  .cl-indicators > div,
+  .cl-compare dt span {
+    font-size: 14px;
+  }
+  .cl-indicators {
+    margin-top: 26px;
+  }
+  .cl-boundary {
+    margin-top: 32px;
+    padding: 16px 20px;
+  }
+  .cl-calculation-note p {
+    font-size: 17px;
   }
   .cl-calculation-note {
-    margin-top: 28px;
-    padding-top: 22px;
+    margin-top: 21px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 40px;
+  }
+  .cl-calculation-note button {
+    grid-column: 2;
   }
   .cl-calculation-note p {
     max-width: 79ch;
@@ -274,5 +355,25 @@
 @media (min-width: 801px) and (max-width: 1010px) {
   .cl-impact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cl-indicators[data-compact="true"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.cl-indicators[data-compact="true"] .cl-throughput {
+  padding-left: 12px;
+}
+.cl-indicators[data-compact="true"] strong {
+  font-size: clamp(18px, 4.6vw, 25px);
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .cl-indicators {
+    gap: 16px;
+  }
+  .cl-indicators .cl-throughput {
+    padding-left: 16px;
   }
 }

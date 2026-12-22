@@ -109,7 +109,7 @@ for (const lang of ["es", "en"] as const) {
           ? "Quiero implementar esto en mi empresa"
           : "I’d like to implement this at my company",
       );
-      const ready = withEstimate(summary, result, lang);
+      const ready = withEstimate(summary, result);
       for (const line of [
         result.status,
         result.volume,
@@ -119,6 +119,11 @@ for (const lang of ["es", "en"] as const) {
         result.assisted,
         result.label,
         result.difference,
+        result.workdays,
+        result.workdaysLabel,
+        result.throughput!,
+        result.throughputLabel,
+        result.application,
         result.scope,
         result.note,
       ])
@@ -129,7 +134,7 @@ for (const lang of ["es", "en"] as const) {
         ),
       );
       assert.ok(!ready.includes(result.annex));
-      assert.equal(withEstimate(summary, null, lang), summary);
+      assert.equal(withEstimate(summary, null), summary);
       assert.equal(inquiryText(ask, null), ask);
       assert.equal(
         inquiryText("Keep my words.", result),

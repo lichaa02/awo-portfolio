@@ -17,6 +17,14 @@ export type Estimate = {
   difference: string;
   scope: string;
   note: string;
+  workdays: string;
+  workdaysLabel: string;
+  throughput: string | null;
+  throughputLabel: string;
+  capacityDescription: string;
+  application: string;
+  intervention: string;
+  report: string;
   annex: string;
 };
 
@@ -26,16 +34,16 @@ type Scenario = {
   unit: string;
   example: string;
   scope: string;
-  customScope?: string;
+  application: string;
 };
 
 const samples: Record<Area, [number, number, number]> = {
-  marketing: [4, 180, 75],
-  sales: [60, 10, 4],
-  finance: [21, 4, 1],
-  logistics: [20, 45, 15],
-  support: [240, 6, 2],
-  management: [4, 120, 30],
+  marketing: [16, 240, 60],
+  sales: [600, 10, 2],
+  finance: [2000, 5, 0.5],
+  logistics: [60, 90, 15],
+  support: [1500, 6, 1],
+  management: [16, 180, 30],
 };
 
 export function defaults(area: Area): Inputs {
@@ -50,136 +58,161 @@ export function defaults(area: Area): Inputs {
 const scenarios: Record<Area, Record<Language, Scenario>> = {
   marketing: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías al preparar campañas?",
       plural: "Campañas",
       unit: "campaña",
+      question: "¿Qué impacto tendría agilizar la preparación de campañas?",
       example:
-        "Una campaña semanal durante cuatro semanas. Cada campaña reúne dos publicaciones, un correo y el calendario.",
+        "Cuatro campañas por semana durante cuatro semanas. Cada campaña incluye dos publicaciones, un correo y el calendario. El equipo revisa las piezas y confirma las ofertas.",
       scope:
-        "Cada campaña se cuenta una sola vez e incluye la revisión de las piezas y la validación de las ofertas.",
+        "Cada campaña incluye dos publicaciones, un correo y el calendario. El equipo revisa las piezas y confirma las ofertas.",
+      application:
+        "Tu equipo podría probar nuevas ideas y analizar qué campañas generan más consultas.",
     },
     en: {
-      question: "How much time could you save preparing campaigns?",
       plural: "Campaigns",
       unit: "campaign",
+      question:
+        "How much time could your team free up when planning campaigns?",
       example:
-        "One campaign per week for four weeks. Each includes two posts, an email and the campaign calendar.",
+        "Four campaigns a week for four weeks. Each includes two posts, an email and a schedule. The team reviews the drafts and checks each offer.",
       scope:
-        "Each campaign counts once and includes reviewing the content and checking the offers.",
+        "Each campaign includes two posts, an email and a schedule. The team reviews the drafts and checks each offer.",
+      application:
+        "Your team could test new ideas and see which campaigns generate more inquiries.",
     },
   },
   sales: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías en el seguimiento comercial?",
       plural: "Seguimientos",
       unit: "seguimiento",
+      question: "¿Qué impacto tendría agilizar el seguimiento de clientes?",
       example:
-        "De 12 oportunidades abiertas, 3 requieren respuesta hoy. El ejemplo toma 3 seguimientos diarios durante 20 días.",
+        "El equipo prepara 30 seguimientos por día durante 20 días. Cada mensaje pasa por una revisión comercial. El cálculo excluye reuniones y tiempos de espera.",
       scope:
-        "Incluye la revisión de cada mensaje. Quedan fuera las reuniones y la espera de la respuesta.",
+        "Cada mensaje pasa por una revisión comercial. El cálculo excluye reuniones y tiempos de espera.",
+      application:
+        "Tu equipo podría retomar oportunidades que hoy quedan sin respuesta y dedicar más tiempo a negociar.",
     },
     en: {
-      question: "How much time could you save on sales follow-ups?",
       plural: "Sales follow-ups",
       unit: "sales follow-up",
+      question: "How much time could your team free up on sales follow-ups?",
       example:
-        "Of 12 open opportunities, 3 need a response today. The example assumes 3 follow-ups a day for 20 days.",
+        "The team prepares 30 follow-ups a day over 20 working days. A sales rep reviews each message. Meetings and time spent waiting for replies are excluded.",
       scope:
-        "This includes reviewing each message and excludes meetings and time spent waiting for a reply.",
+        "A sales rep reviews each message. Meetings and time spent waiting for replies are excluded.",
+      application:
+        "Your team could reconnect with prospects who are still waiting and spend more time negotiating.",
     },
   },
   finance: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías al conciliar gastos?",
       plural: "Movimientos conciliables",
       unit: "movimiento",
+      question: "¿Qué impacto tendría automatizar la conciliación de gastos?",
       example:
-        "De 24 movimientos del cierre, 21 tienen un comprobante asociado.",
-      scope: "Los 2 sin comprobante y el posible duplicado se revisan aparte.",
-      customScope:
-        "Solo se cuenta la conciliación de movimientos con sus comprobantes. Los casos sin respaldo y los posibles duplicados se revisan aparte.",
+        "El equipo coteja 2.000 movimientos con sus comprobantes. Los casos sin respaldo y los posibles duplicados se investigan aparte.",
+      scope:
+        "Se cotejan los movimientos con sus comprobantes. Los casos sin respaldo y los posibles duplicados se investigan aparte.",
+      application:
+        "Tu equipo podría dedicar más tiempo a investigar diferencias y controlar gastos antes del cierre.",
     },
     en: {
-      question: "How much time could you save reconciling expenses?",
       plural: "Eligible transactions",
       unit: "transaction",
-      example: "At month-end, 21 of 24 transactions match receipts.",
+      question:
+        "What impact could automating expense reconciliation have on your team?",
+      example:
+        "The team matches 2,000 transactions to receipts. Missing receipts and potential duplicates require a separate review.",
       scope:
-        "The 2 missing receipts and 1 possible duplicate require separate review.",
-      customScope:
-        "Only transactions that can be matched to receipts count. Missing receipts and possible duplicates require separate review.",
+        "The team matches transactions to receipts. Missing receipts and potential duplicates require a separate review.",
+      application:
+        "Your team could spend more time investigating discrepancies and reviewing expenses before month-end close.",
     },
   },
   logistics: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías al revisar el plan de entregas?",
       plural: "Planes de entrega",
       unit: "plan de entregas",
+      question: "¿Qué impacto tendría anticipar conflictos en las entregas?",
       example:
-        "Un plan diario durante 20 días. Cada plan reúne 18 entregas y la revisión de 2 alertas.",
+        "El equipo revisa tres planes de entrega por día durante 20 días. Cada plan incluye la revisión de sus alertas. Se cuenta una vez, independientemente de la cantidad de entregas. Se excluye el tiempo de transporte.",
       scope:
-        "La planificación se cuenta una vez por jornada, incluida la revisión de alertas. Se excluye el tiempo de transporte.",
+        "Cada plan incluye la revisión de sus alertas. Se cuenta una vez, independientemente de la cantidad de entregas. Se excluye el tiempo de transporte.",
+      application:
+        "Tu equipo podría coordinar cambios de horario antes de que el vehículo salga a reparto.",
     },
     en: {
-      question: "How much time could you save reviewing delivery plans?",
       plural: "Delivery plans",
       unit: "delivery plan",
+      question:
+        "How much time could your team free up by spotting delivery conflicts early?",
       example:
-        "One plan a day for 20 days. Each plan covers 18 deliveries and a review of 2 alerts.",
+        "The team reviews three delivery plans a day over 20 working days. Each plan includes checking alerts and counts once, regardless of the number of deliveries. Travel time is excluded.",
       scope:
-        "Planning counts once per day and includes reviewing alerts. Travel time is excluded.",
+        "Each plan includes checking alerts and counts once, regardless of the number of deliveries. Travel time is excluded.",
+      application:
+        "Your team could resolve scheduling conflicts before drivers leave for their routes.",
     },
   },
   support: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías al responder consultas?",
       plural: "Respuestas",
       unit: "respuesta",
+      question: "¿Qué impacto tendría preparar respuestas con IA?",
       example:
-        "Durante 20 días, la IA prepara borradores para 12 de las 15 consultas diarias.",
+        "El equipo revisa 75 borradores diarios durante 20 días. Las consultas que requieren una gestión especial, como autorizar un reintegro, quedan fuera del cálculo.",
       scope:
-        "Se incluye la revisión antes del envío y se excluyen los 3 casos derivados, como la autorización de un reintegro.",
-      customScope:
-        "Incluye la revisión de los borradores antes del envío. Se excluyen las consultas derivadas, como la autorización de un reintegro.",
+        "El equipo revisa los borradores antes del envío. Las consultas que requieren una gestión especial, como autorizar un reintegro, quedan fuera del cálculo.",
+      application:
+        "Tu equipo podría dedicar más tiempo a resolver casos complejos y acompañar a cada cliente.",
     },
     en: {
-      question: "How much time could you save replying to customers?",
       plural: "Replies",
       unit: "reply",
-      example: "Over 20 days, 12 of 15 daily inquiries get a draft reply.",
+      question:
+        "How much time could your team free up with AI-drafted replies?",
+      example:
+        "The team reviews 75 drafts a day over 20 working days. Requests that require special handling, such as refund approvals, are excluded.",
       scope:
-        "The estimate includes review before sending and excludes the 3 escalations, such as refund approvals.",
-      customScope:
-        "This includes reviewing drafts before sending them. Escalated cases, such as refund approvals, are excluded.",
+        "The team reviews drafts before sending them. Requests that require special handling, such as refund approvals, are excluded.",
+      application:
+        "Your team could spend more time resolving complex cases and following up with customers.",
     },
   },
   management: {
     es: {
-      question: "¿Cuánto tiempo ahorrarías al preparar el informe semanal?",
       plural: "Informes",
       unit: "informe",
-      example: "Un informe semanal durante cuatro semanas.",
+      question: "¿Qué impacto tendría agilizar los informes de gestión?",
+      example:
+        "Cuatro áreas preparan un informe semanal cada una durante cuatro semanas. Se incluye recopilar, consolidar y validar los indicadores. Se excluyen las reuniones y la toma de decisiones.",
       scope:
-        "Incluye recopilar, consolidar y validar los indicadores. Se excluyen la reunión y la toma de decisiones.",
+        "Se incluye recopilar, consolidar y validar los indicadores. Se excluyen las reuniones y la toma de decisiones.",
+      application:
+        "El equipo directivo podría investigar por qué cambió el margen y decidir dónde intervenir.",
     },
     en: {
-      question: "How much time could you save preparing the weekly report?",
       plural: "Reports",
       unit: "report",
-      example: "One report a week for four weeks.",
+      question:
+        "How much time could your team free up on management reporting?",
+      example:
+        "Four teams each prepare one weekly report over four weeks. The estimate includes collecting, consolidating and validating metrics. Meetings and decision-making are excluded.",
       scope:
-        "This includes gathering, consolidating and validating metrics. Meetings and decision-making are excluded.",
+        "The estimate includes collecting, consolidating and validating metrics. Meetings and decision-making are excluded.",
+      application:
+        "Leadership could investigate why margins changed and decide where to take action.",
     },
   },
 };
 
 export function calculatorCopy(area: Area, lang: Language, custom: boolean) {
   const es = lang === "es";
-  const { plural, unit, question, example, scope, customScope } =
-    scenarios[area][lang];
+  const { plural, unit, question, example, scope } = scenarios[area][lang];
   return {
     question,
-    scope: custom ? (customScope ?? scope) : example + " " + scope,
+    scope: custom ? scope : example,
     status: es
       ? custom
         ? "Simulación · Escenario personalizado"
@@ -197,8 +230,8 @@ export function calculatorCopy(area: Area, lang: Language, custom: boolean) {
         : "Minutes per " + unit + " with AI and review",
     },
     note: es
-      ? "Esta estimación incluye el tiempo de revisión de tu equipo. Para saber cuánto podrías ahorrar en tu operación, podemos probar el proceso con una muestra de tu trabajo."
-      : "This estimate includes your team’s review time. We can test the workflow on a sample of your work to see how much time your team could save.",
+      ? "Comparamos el mismo volumen con y sin IA, incluida la revisión. Si hoy cubrís solo una parte, la estimación también incluye tareas que podrías empezar a hacer."
+      : "We compare the same workload with and without AI, including review. If you only handle part of this volume today, the difference includes work you could now take on as well as time you could save on current tasks.",
   };
 }
 
@@ -216,34 +249,39 @@ const formats = {
 };
 
 function duration(hundredths: number, lang: Language) {
-  const es = lang === "es";
-  if (hundredths > 0 && hundredths < 100) {
-    return {
-      text: "< 1 min",
-      words: es ? "menos de un minuto" : "less than a minute",
-    };
-  }
+  if (hundredths === 0) return lang === "es" ? "0 h" : "0 hr";
+  if (hundredths < 100) return "< 1 min";
   const total = Math.round(hundredths / 100);
   const hours = Math.floor(total / 60);
-  const h = formats[lang].format(hours);
   const minutes = total % 60;
-  const text = [
-    hours ? h + (es ? " h" : " hr") : "",
-    !hours || minutes
-      ? String(minutes).padStart(hours ? 2 : 1, "0") + " min"
-      : "",
+  return [
+    hours ? formats[lang].format(hours) + (lang === "es" ? " h" : " hr") : "",
+    minutes ? String(minutes).padStart(hours ? 2 : 1, "0") + " min" : "",
   ]
     .filter(Boolean)
     .join(" ");
-  const words = [
-    hours ? h + (es ? " hora" : " hour") + (hours === 1 ? "" : "s") : "",
-    !hours || minutes
-      ? minutes + (es ? " minuto" : " minute") + (minutes === 1 ? "" : "s")
-      : "",
-  ]
-    .filter(Boolean)
-    .join(es ? " y " : " and ");
-  return { text, words };
+}
+
+// Non-negative integer ratios. Keep ties exact (including 9.375 and 15.625)
+// and flag any positive amount below the displayed hundredth.
+function ratio(value: number, divisor: number, lang: Language) {
+  const scaled = value * 100;
+  if (scaled > 0 && scaled < divisor)
+    return lang === "es" ? "< 0,01" : "< 0.01";
+  const rounded = Math.floor((scaled + divisor / 2) / divisor);
+  return formats[lang].format(rounded / 100);
+}
+
+function perUnit(hundredths: number, unit: string, lang: Language) {
+  const es = lang === "es";
+  const seconds = hundredths > 0 && hundredths < 100;
+  const value = formats[lang].format((hundredths * (seconds ? 60 : 1)) / 100);
+  return (
+    value +
+    (seconds ? (es ? " s" : " sec") : " min") +
+    (es ? " por " : " per ") +
+    unit
+  );
 }
 
 export function estimate(
@@ -269,56 +307,87 @@ export function estimate(
   if (Object.keys(errors).length) return { errors, result: null };
 
   const { status, question, note, scope } = calculatorCopy(area, lang, custom);
-  const { plural, unit } = scenarios[area][lang];
+  const { plural, unit, application: use } = scenarios[area][lang];
   const current = n * a;
   const reviewed = n * b;
   const change = current - reviewed;
   const largest = Math.max(current, reviewed);
-  const difference = duration(Math.abs(change), lang);
   const kind = change === 0 ? "none" : change < 0 ? "additional" : "saving";
   const label = {
     none: es ? "Sin ahorro estimado" : "No estimated time savings",
     additional: es ? "Tiempo adicional estimado" : "Estimated additional time",
-    saving: es ? "Ahorro mensual estimado" : "Estimated monthly time savings",
+    saving: es ? "Ahorro mensual potencial" : "Potential monthly time savings",
   }[kind];
   const number = formats[lang].format;
-  const count = number(n);
   const units = n === 1 ? unit : plural.toLowerCase();
-  const volume = count + " " + units + (es ? " al mes" : " per month");
-  const before = number(a / 100);
-  const after = number(b / 100);
-  const per = (es ? " min por " : " min per ") + unit;
-  const monthly = difference.words;
-  const interval = monthly.endsWith("s") ? "mensuales" : "al mes";
-  const unitCount =
-    area === "finance" && n !== 1
+  const volume = number(n) + " " + units + (es ? " al mes" : " per month");
+  const before = perUnit(a, unit, lang);
+  const after = perUnit(b, unit, lang);
+  const today = duration(current, lang);
+  const assisted = duration(reviewed, lang);
+  const difference = duration(Math.abs(change), lang);
+  const workdays = ratio(Math.abs(change), 480 * 100, lang);
+  const workdaysLabel =
+    kind === "additional"
       ? es
-        ? "movimientos"
-        : "transactions"
-      : units;
-  const annex = es
-    ? [
-        a === b
-          ? `Para ${count} ${unitCount} al mes, estimamos el mismo tiempo con y sin IA, ${before} ${a === 100 ? "minuto" : "minutos"} por ${unit}, incluida la revisión.`
-          : `Para ${count} ${unitCount} al mes, estimamos pasar de ${before} a ${after} ${b === 100 ? "minuto" : "minutos"} por ${unit}, incluida la revisión.`,
-        kind === "saving"
-          ? `El ahorro potencial sería de ${monthly} ${interval}.`
-          : kind === "additional"
-            ? `Esto supondría ${monthly} de trabajo adicional al mes.`
-            : "Con estos datos no habría ahorro de tiempo.",
-        "Me gustaría validar estos supuestos con vos.",
-      ].join(" ")
-    : [
-        a === b
-          ? `For ${count} ${unitCount} a month, we estimate the same workload with and without AI at ${before} ${a === 100 ? "minute" : "minutes"} per ${unit}, including review.`
-          : `For ${count} ${unitCount} a month, we estimate ${a > b ? "a drop" : "an increase"} from ${before} to ${after} ${b === 100 ? "minute" : "minutes"} per ${unit}, including review.`,
-        kind === "saving"
-          ? `That could save us ${monthly} a month.`
-          : kind === "additional"
-            ? `That could mean ${monthly} of additional work a month.`
-            : "We estimate no time savings at this volume.",
-        "I’d like to review these assumptions with you.",
-      ].join(" ");
+        ? "Jornadas adicionales de 8 h"
+        : "Additional 8-hour workdays"
+      : es
+        ? "Jornadas de 8 h"
+        : "8-hour workdays";
+  const throughputLabel = es
+    ? "Capacidad por hora de trabajo"
+    : "Throughput per labor hour";
+  const factor = n && a && b ? ratio(a, b, lang) : null;
+  const throughput = factor ? factor + "×" : null;
+  let capacityDescription = "";
+  if (factor) {
+    if (a === b) {
+      capacityDescription = es
+        ? "La capacidad por hora para esta tarea se mantiene."
+        : "Hourly throughput for this task stays the same.";
+    } else if (6000 % a === 0 && 6000 % b === 0) {
+      const output = b === 6000 ? unit : plural.toLowerCase();
+      capacityDescription = es
+        ? `En una hora de trabajo, el equipo pasaría de procesar ${number(6000 / a)} a ${number(6000 / b)} ${output}.`
+        : `In one labor hour, the team would go from processing ${number(6000 / a)} to ${number(6000 / b)} ${output}.`;
+    } else {
+      const multiple = factor.replace("< ", es ? "menos de " : "less than ");
+      capacityDescription = es
+        ? `En el mismo tiempo de trabajo, el equipo podría procesar ${multiple} veces el volumen actual de ${plural.toLowerCase()}.`
+        : `In the same amount of time, the team could process ${multiple} times the current volume of ${plural.toLowerCase()}.`;
+    }
+  }
+  const intervention =
+    b === 0
+      ? es
+        ? "Este escenario supone cero minutos de intervención humana con IA."
+        : "This scenario assumes zero minutes of human involvement with AI."
+      : "";
+  const application = kind === "saving" ? use : "";
+  const report = [
+    status,
+    volume,
+    (es ? "Hoy" : "Today") + " · " + before + " · " + today,
+    (es ? "Con IA y revisión" : "With AI and review") +
+      " · " +
+      after +
+      " · " +
+      assisted,
+    label + " · " + difference,
+    workdaysLabel + " · " + workdays,
+    throughput && throughputLabel + " · " + throughput,
+    intervention,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const annex = [
+    report,
+    note,
+    es
+      ? "Me gustaría validar estos supuestos con vos."
+      : "I’d like to review these assumptions with you.",
+  ].join("\n\n");
   return {
     errors,
     result: {
@@ -328,14 +397,22 @@ export function estimate(
       note,
       label,
       kind,
-      today: duration(current, lang).text,
-      assisted: duration(reviewed, lang).text,
+      today,
+      assisted,
       todayRatio: largest ? current / largest : 0,
       assistedRatio: largest ? reviewed / largest : 0,
-      difference: difference.text,
-      before: before + per,
-      after: after + per,
+      difference,
+      before,
+      after,
       scope,
+      workdays,
+      workdaysLabel,
+      throughput,
+      throughputLabel,
+      capacityDescription,
+      application,
+      intervention,
+      report,
       annex,
     },
   };

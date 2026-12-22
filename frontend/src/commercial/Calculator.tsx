@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, RotateCcw, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Info, RotateCcw, SlidersHorizontal } from "lucide-react";
 import type { Area, Language } from "./scenes.ts";
 import { calculatorCopy, type estimate, type Inputs } from "./estimate.ts";
 import "./calculator.css";
@@ -30,7 +30,7 @@ function Announcement({ message }: { message: string }) {
   }, [message]);
   return (
     <span className="sr-only" role="status" aria-atomic="true">
-      {spoken}
+      {spoken === message ? spoken : ""}
     </span>
   );
 }
@@ -65,7 +65,12 @@ export function Calculator({
         result.label + " " + result.difference,
         today + " " + result.today,
         assisted + " " + result.assisted,
-      ].join(". ")
+        result.workdaysLabel + " " + result.workdays,
+        result.throughput && result.throughputLabel + " " + result.throughput,
+        result.intervention,
+      ]
+        .filter(Boolean)
+        .join(". ")
     : incomplete;
 
   return (
@@ -84,12 +89,43 @@ export function Calculator({
               </strong>
               <span>{result?.label ?? incomplete}</span>
             </div>
+            <div className="cl-details-space">
+              {result && (
+                <div
+                  className="cl-indicators"
+                  data-compact={
+                    result.workdays.length + (result.throughput?.length ?? 0) >
+                    13
+                  }
+                >
+                  <div className="cl-workdays">
+                    <strong>{result.workdays}</strong>
+                    <span>{result.workdaysLabel}</span>
+                  </div>
+                  {result.throughput && (
+                    <div className="cl-throughput">
+                      <strong>{result.throughput}</strong>
+                      <span>{result.throughputLabel}</span>
+                      <span className="sr-only">
+                        {result.capacityDescription}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
           <div className="cl-compare">
+            <p className="cl-basis">{result?.volume ?? labels.volume}</p>
             <dl>
               {(["today", "assisted"] as const).map((id) => (
                 <div key={id}>
-                  <dt>{id === "today" ? today : assisted}</dt>
+                  <dt>
+                    {id === "today" ? today : assisted}
+                    <span>
+                      {result?.[id === "today" ? "before" : "after"] ?? "—"}
+                    </span>
+                  </dt>
                   <dd>{result?.[id] ?? "—"}</dd>
                   <dd className="cl-meter" aria-hidden="true">
                     <span
@@ -106,16 +142,19 @@ export function Calculator({
                 </div>
               ))}
             </dl>
-            <p className="cl-basis">
-              <strong>{result?.volume ?? labels.volume + " —"}</strong>
-              <span>{result ? result.before + " → " + result.after : "—"}</span>
-            </p>
             <p className="cl-scope-note">{scope}</p>
+            {result?.intervention && (
+              <p className="cl-intervention">{result.intervention}</p>
+            )}
           </div>
+        </div>
+        <div className="cl-boundary">
+          <Info size={16} aria-hidden="true" />
+          <p>{note}</p>
         </div>
         <Announcement message={description} />
         <div className="cl-calculation-note">
-          <p>{note}</p>
+          {result?.application && <p>{result.application}</p>}
           <button
             type="button"
             className="cl-adjust"

@@ -176,27 +176,11 @@ export function pdfFilename(scene: Scene, lang: Language) {
   );
 }
 
-export function withEstimate(
-  summary: string,
-  result: Estimate | null,
-  lang: Language,
-) {
+export function withEstimate(summary: string, result: Estimate | null) {
   if (!result) return summary;
-  const es = lang === "es";
-  return [
-    summary,
-    result.status,
-    result.volume,
-    (es ? "Hoy" : "Today") + " · " + result.before + " · " + result.today,
-    (es ? "Con IA y revisión" : "With AI and review") +
-      " · " +
-      result.after +
-      " · " +
-      result.assisted,
-    result.label + " · " + result.difference,
-    result.scope,
-    result.note,
-  ].join("\n\n");
+  return [summary, result.report, result.scope, result.note, result.application]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export function inquiryText(draft: string, result: Estimate | null) {

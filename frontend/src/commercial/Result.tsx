@@ -391,7 +391,7 @@ function Plan({ area, lang, state, result, patch }: PlanProps) {
             clear={clear}
             failed={() => say(c.failed)}
             copySummary={() =>
-              write(withEstimate(summary, selected, lang), c.summary)
+              write(withEstimate(summary, selected), c.summary)
             }
           />
           <div role="status">

@@ -504,6 +504,7 @@
   cursor: default;
 }
 .cl-annex {
+  white-space: pre-line;
   margin: 2px 0 14px;
   padding: 10px 16px;
   font-size: 14px;

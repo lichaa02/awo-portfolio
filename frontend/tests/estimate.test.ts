@@ -8,13 +8,13 @@ import {
 } from "../src/commercial/estimate.ts";
 import { areas, type Area } from "../src/commercial/scenes.ts";
 
-const scenarios: Record<Area, [string, string, string]> = {
-  marketing: ["12 h", "5 h", "7 h"],
-  sales: ["10 h", "4 h", "6 h"],
-  finance: ["1 h 24 min", "21 min", "1 h 03 min"],
-  logistics: ["15 h", "5 h", "10 h"],
-  support: ["24 h", "8 h", "16 h"],
-  management: ["8 h", "2 h", "6 h"],
+const scenarios: Record<Area, [string, string, string, string, string]> = {
+  marketing: ["64 h", "16 h", "48 h", "6", "4×"],
+  sales: ["100 h", "20 h", "80 h", "10", "5×"],
+  finance: ["166 h 40 min", "16 h 40 min", "150 h", "18,75", "10×"],
+  logistics: ["90 h", "15 h", "75 h", "9,38", "6×"],
+  support: ["150 h", "25 h", "125 h", "15,63", "6×"],
+  management: ["48 h", "8 h", "40 h", "5", "6×"],
 };
 const custom = { volume: "120", today: "7", assisted: "3" };
 
@@ -35,11 +35,44 @@ for (const lang of ["es", "en"] as const) {
         assert.equal(result.todayRatio, 1);
         assert.ok(result.assistedRatio > 0 && result.assistedRatio < 1);
         assert.deepEqual(
-          [result.today, result.assisted, result.difference],
-          scenarios[area].map((t) => (es ? t : t.replace(" h", " hr"))),
+          [
+            result.today,
+            result.assisted,
+            result.difference,
+            result.workdays,
+            result.throughput,
+          ],
+          scenarios[area].map((t) =>
+            es ? t : t.replace(" h", " hr").replace(",", "."),
+          ),
         );
         assert.match(result.note, es ? /revisión/ : /review/);
         assert.ok(result.scope.length > 30);
+        assert.equal(
+          result.label,
+          es ? "Ahorro mensual potencial" : "Potential monthly time savings",
+        );
+        assert.ok(
+          result.capacityDescription.length && result.application.length,
+        );
+        if (area === "finance") {
+          assert.equal(
+            result.after,
+            es ? "30 s por movimiento" : "30 sec per transaction",
+          );
+          assert.match(result.capacityDescription, /12.*120/);
+        }
+        for (const field of [
+          result.volume,
+          result.today,
+          result.assisted,
+          result.difference,
+          result.workdays,
+          result.throughput!,
+          result.note,
+        ]) {
+          assert.ok(result.annex.includes(field), field);
+        }
       },
     );
   }
@@ -59,16 +92,14 @@ for (const lang of ["es", "en"] as const) {
         [edited.today, edited.assisted, edited.difference],
         es ? ["14 h", "6 h", "8 h"] : ["14 hr", "6 hr", "8 hr"],
       );
-      assert.equal(
-        edited.annex,
-        es
-          ? "Para 120 movimientos al mes, estimamos pasar de 7 a 3 minutos por movimiento, incluida la revisión. El ahorro potencial sería de 8 horas mensuales. Me gustaría validar estos supuestos con vos."
-          : "For 120 transactions a month, we estimate a drop from 7 to 3 minutes per transaction, including review. That could save us 8 hours a month. I’d like to review these assumptions with you.",
-      );
+      assert.equal(edited.workdays, "1");
+      assert.equal(edited.throughput, es ? "2,33×" : "2.33×");
+      assert.ok(edited.annex.includes(edited.report));
+      assert.ok(edited.annex.includes(edited.note));
       assert.doesNotMatch(edited.scope, /21|24/);
       const other = defaults("finance");
       other.volume = "120";
-      assert.equal(defaults("finance").volume, "21");
+      assert.equal(defaults("finance").volume, "2000");
       assert.equal(
         calculatorCopy("finance", lang, true).labels.volume,
         es
@@ -81,7 +112,7 @@ for (const lang of ["es", "en"] as const) {
         { ...defaults("support"), assisted: "4" },
         true,
       ).result!;
-      assert.equal(support.difference, edited.difference);
+      assert.equal(support.difference, es ? "50 h" : "50 hr");
       assert.doesNotMatch(support.scope, /15|12|20/);
     },
   );
@@ -98,7 +129,9 @@ for (const lang of ["es", "en"] as const) {
       es ? "Sin ahorro estimado" : "No estimated time savings",
     );
     assert.deepEqual([zero.todayRatio, zero.assistedRatio], [0, 0]);
-    assert.equal(zero.difference, "0 min");
+    assert.equal(zero.difference, es ? "0 h" : "0 hr");
+    assert.equal(zero.workdays, "0");
+    assert.equal(zero.throughput, null);
     const equal = estimate(
       "support",
       lang,
@@ -106,6 +139,7 @@ for (const lang of ["es", "en"] as const) {
       true,
     ).result!;
     assert.equal(equal.kind, "none");
+    assert.equal(equal.throughput, "1×");
     assert.deepEqual([equal.todayRatio, equal.assistedRatio], [1, 1]);
     const extra = estimate(
       "support",
@@ -119,7 +153,13 @@ for (const lang of ["es", "en"] as const) {
     );
     assert.equal(extra.difference, es ? "1 h" : "1 hr");
     assert.deepEqual([extra.todayRatio, extra.assistedRatio], [0.5, 1]);
-    assert.match(extra.annex, es ? /trabajo adicional/ : /additional work/);
+    assert.equal(extra.workdays, es ? "0,13" : "0.13");
+    assert.equal(extra.throughput, es ? "0,5×" : "0.5×");
+    assert.match(extra.workdaysLabel, es ? /adicionales/ : /Additional/);
+    for (const result of [zero, equal, extra]) {
+      assert.equal(result.application, "");
+      assert.doesNotMatch(result.report, /NaN|Infinity/);
+    }
   });
 }
 
@@ -132,7 +172,7 @@ test("decimal separators, hundredths and independent rounding", () => {
     [v.today, v.assisted, v.difference],
     ["44 min", "42 min", "2 min"],
   );
-  assert.equal(v.before, "0,29 min por seguimiento");
+  assert.equal(v.before, "17,4 s por seguimiento");
   assert.equal(calc("1", "1.51", "1,49").difference, "< 1 min");
   assert.equal(calc("1", "2,01", ".99").assisted, "< 1 min");
   assert.equal(calc("100", "0", "0.01").difference, "1 min");
@@ -170,5 +210,38 @@ test("empty, malformed and out-of-range data never produce an estimate", () => {
       assert.equal(result, null, field + "=" + raw);
       assert.deepEqual(Object.keys(errors), [field]);
     }
+  }
+});
+
+test("workdays and capacity use original minutes with positive half ties rounded up", () => {
+  const run = (n: number, a: number, b: number) =>
+    estimate(
+      "finance",
+      "es",
+      { volume: String(n), today: String(a), assisted: String(b) },
+      true,
+    ).result!;
+  assert.equal(run(1, 3.21, 0.01).workdays, "< 0,01");
+  assert.equal(run(1, 7.21, 0.01).workdays, "0,02");
+  assert.equal(run(1, 2.01, 2).throughput, "1,01×");
+  assert.equal(run(1, 0.01, 9999).throughput, "< 0,01×");
+  assert.equal(run(1, 0.01, 0).difference, "< 1 min");
+  assert.equal(run(1, 480.51, 1).workdays, "1");
+  assert.equal(run(999999, 9999, 0.01).throughput, "999.900×");
+  assert.equal(run(999999, 9999, 0).workdays, "20.831.229,17");
+  for (const r of [run(1, 0, 1), run(1, 1, 0), run(0, 1, 1), run(1, 0, 0)]) {
+    assert.equal(r.throughput, null);
+    assert.doesNotMatch(r.annex, /×|NaN|Infinity/);
+  }
+  assert.match(run(1, 1, 0).intervention, /cero minutos/);
+  assert.ok(run(1, 1, 0).annex.includes(run(1, 1, 0).intervention));
+  assert.equal(run(1, 0, 1).intervention, "");
+});
+
+test("custom logistics estimates count plans, not days or deliveries", () => {
+  for (const lang of ["es", "en"] as const) {
+    const r = estimate("logistics", lang, custom, true).result!;
+    assert.doesNotMatch(r.scope, /día|jornada|day|20|60/);
+    assert.match(r.scope, /transporte|[Tt]ravel/);
   }
 });

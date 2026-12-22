@@ -113,7 +113,10 @@ export async function createProposalPdf(
     let title = wrap(heading, width);
     if (title.length === 2) {
       // Keep a long title balanced instead of leaving a single word on line two.
-      const balanced = wrap(heading, doc.getTextWidth(heading) * 0.58);
+      const balanced = wrap(
+        heading,
+        Math.min(width, doc.getTextWidth(heading) * 0.58),
+      );
       if (balanced.length === 2) title = balanced;
     }
     doc.text(title, margin, 127);
@@ -206,35 +209,49 @@ export async function createProposalPdf(
   if (estimate) {
     doc.addPage();
     y = header(estimate.status, estimate.question);
-    const divider = margin + width * 0.56;
-    const column = divider + 20;
+    const first = margin + width * (estimate.throughput ? 0.405 : 0.56);
+    const second = estimate.throughput ? margin + width * 0.67 : right;
     doc.setFillColor(paper).roundedRect(margin, y, width, 106, 10, 10, "F");
-    doc.setDrawColor("#D8D0FB").line(divider, y + 20, divider, y + 86);
-    // Preserve every digit, including hours in very large team scenarios.
-    font(38, violet, true);
-    const room = divider - margin - 40;
-    const size = 38 * Math.min(1, room / doc.getTextWidth(estimate.difference));
-    font(size, violet, true).text(estimate.difference, margin + 20, y + 53);
-    font(13, ink, true).text(estimate.label, margin + 20, y + 78);
-    font(11, muted).text(
-      es ? "Volumen del equipo" : "Team volume",
-      column,
-      y + 35,
-    );
-    font(14, ink, true);
-    // Keep “per month” / “al mes” together on a wrapped line.
-    const volume = estimate.volume.replace(/ (?=\S+$)/, "\u00a0");
-    doc.text(wrap(volume, right - column - 15), column, y + 58, {
-      lineHeightFactor: 1.3,
-    });
-    y += 146;
-
+    let secondarySize = 25;
+    function metric(
+      left: number,
+      end: number,
+      value: string,
+      label: string,
+      primary = false,
+    ) {
+      const x = left + inset;
+      const room = end - left - 2 * inset;
+      if (left !== margin)
+        doc.setDrawColor("#D8D0FB").line(left, y + 19, left, y + 87);
+      // Keep the full precision supplied by the simulator even for large teams.
+      const size = primary ? 38 : secondarySize;
+      font(size, primary ? violet : ink, true);
+      const fitted = size * Math.min(1, room / doc.getTextWidth(value));
+      if (primary) secondarySize = Math.min(secondarySize, fitted * 0.8);
+      doc.setFontSize(fitted).text(value, x, y + 50);
+      font(primary ? 12 : 11, ink, true);
+      doc.text(wrap(label, room), x, y + 72, { lineHeightFactor: 1.25 });
+    }
+    metric(margin, first, estimate.difference, estimate.label, true);
+    metric(first, second, estimate.workdays, estimate.workdaysLabel);
+    if (estimate.throughput)
+      metric(second, right, estimate.throughput, estimate.throughputLabel);
+    y += 106;
+    if (estimate.capacityDescription) {
+      font(10.5, body);
+      const capacity = wrap(estimate.capacityDescription, width);
+      doc.text(capacity, margin, y + 18, { lineHeightFactor: 1.4 });
+      y += capacity.length * 14.7 + 6;
+    }
+    y += 36;
     font(18, ink, true).text(
       es ? "Comparación mensual" : "Monthly comparison",
       margin,
       y,
     );
-    y += 35;
+    font(11.5, body).text(estimate.volume, margin, y + 21);
+    y += 54;
     function bar(
       label: string,
       total: string,
@@ -252,8 +269,8 @@ export async function createProposalPdf(
       };
       track(width, "#ECECF5");
       if (ratio > 0) track(width * ratio, color);
-      font(11, body).text(rate, margin, y + 43);
-      y += 76;
+      font(11, body).text(rate, margin, y + 39);
+      y += 63;
     }
     bar(
       es ? "Hoy" : "Today",
@@ -273,16 +290,27 @@ export async function createProposalPdf(
     font(18, ink, true).text(
       es ? "Alcance de la estimación" : "What the estimate covers",
       margin,
-      y + 35,
+      y + 31,
     );
-    font(12, body);
-    const scope = wrap(estimate.scope, width);
-    doc.text(scope, margin, y + 61, { lineHeightFactor: 1.5 });
-    y += 61 + scope.length * 18 + 10;
-    font(11.5, muted).text(estimate.note, margin, y, {
-      maxWidth: width,
-      lineHeightFactor: 1.5,
-    });
+    y += 55;
+    function description(
+      text: string,
+      size: number,
+      color: string,
+      bold = false,
+    ) {
+      font(size, color, bold);
+      const lines = wrap(text, width);
+      doc.text(lines, margin, y, { lineHeightFactor: 1.4 });
+      y += lines.length * size * 1.4 + 9;
+    }
+    description(estimate.scope, 11.5, body);
+    if (estimate.intervention)
+      description(estimate.intervention, 11, ink, true);
+    description(estimate.note, 10.5, muted);
+    if (estimate.application)
+      description(estimate.application, 11.5, violet, true);
+    if (y - 9 > 741) throw new Error("Impact exceeds the A4 layout");
     footer();
   }
   return new Uint8Array(doc.output("arraybuffer"));
