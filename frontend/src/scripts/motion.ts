@@ -1,6 +1,6 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
-function countListings(metric: HTMLElement) {
+function countMetric(metric: HTMLElement) {
   const layer = metric.querySelector<HTMLElement>(".count")!;
   const final = layer.previousElementSibling!.textContent!;
   const amount = Number(final.replace(/\D/g, ""));
@@ -70,7 +70,8 @@ export function observeMotion() {
         }
         if (target.matches(".capability"))
           target.style.setProperty("--delay", stagger++ * 60 + "ms");
-        if (target.matches(".evidence a:first-child")) countListings(target);
+        if (target.matches(".evidence a") && target.querySelector(".count"))
+          countMetric(target);
         reveal(target);
       }
     },

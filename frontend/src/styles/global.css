@@ -320,8 +320,8 @@ a:hover .link svg,
 }
 .evidence {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 2.7vw, 38px);
   padding: 34px 0 46px;
   border-top: 1px solid var(--line);
 }
@@ -332,7 +332,28 @@ a:hover .link svg,
 }
 .evidence a + a {
   border-left: 1px solid var(--line);
-  padding-left: 44px;
+  padding-left: clamp(22px, 2.7vw, 38px);
+}
+.evidence b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.045em;
+  line-height: 1.45;
+}
+@media (min-width: 801px) {
+  .evidence a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    gap: 22px 12px;
+  }
+  .evidence strong {
+    width: fit-content;
+  }
+  .evidence a > div {
+    grid-area: 2 / 1 / auto / -1;
+    align-self: start;
+  }
 }
 .evidence strong {
   font:
@@ -434,6 +455,10 @@ a:hover .link svg,
 }
 .chapter .lead {
   max-width: 80ch;
+}
+.chapter .link {
+  margin-top: 16px;
+  min-height: 32px;
 }
 .track,
 .about {
@@ -637,13 +662,36 @@ blockquote {
   max-width: 62ch;
   margin-top: 22px;
 }
-#contacto a.btn {
+#contacto .availability {
+  color: #cbbfff;
+  font-size: 15px;
+}
+#contact-address {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin-top: 32px;
+  font:
+    700 clamp(20px, 2.3vw, 32px)/1.3 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+  user-select: all;
+}
+#contacto .actions {
+  margin-top: 22px;
+}
+#contacto .outline-btn {
   background: transparent;
   border-color: #ffffff66;
   color: white;
 }
-#contacto a.btn:is(:hover, :focus-visible) {
+#contacto .outline-btn:is(:hover, :focus-visible) {
   background: #ffffff14;
+}
+#contacto .back {
+  color: #e4e3f2;
+  padding: 12px 0;
+  margin-left: auto;
 }
 #contacto :focus-visible {
   outline-color: #cbbfff;
@@ -654,14 +702,6 @@ blockquote {
   color: #e4e3f2;
   font-size: 14px;
 }
-#inquiry {
-  width: min(100%, 54ch);
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 10px;
-  background: white;
-  color: var(--ink);
-}
 @media (max-width: 1000px) {
   .wrap {
     width: 91%;
@@ -670,7 +710,7 @@ blockquote {
     gap: 20px;
   }
   .evidence a {
-    gap: 12px;
+    gap: 20px 12px;
   }
   .evidence a + a {
     padding-left: 20px;
@@ -824,8 +864,7 @@ blockquote {
     justify-content: center;
   }
   .evidence b {
-    display: block;
-    font-size: 14px;
+    font-size: 12px;
     text-wrap: balance;
   }
   .evidence p {
@@ -911,10 +950,15 @@ blockquote {
     gap: 22px;
   }
 }
-@media (max-width: 440px) {
+@media (max-width: 590px) {
   #contacto .actions {
     display: grid;
   }
+  #contacto .back {
+    margin: 0 auto;
+  }
+}
+@media (max-width: 440px) {
   .btn svg {
     width: 15px;
   }

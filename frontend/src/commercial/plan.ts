@@ -1,4 +1,51 @@
 import type { Language, Scene } from "./scenes.ts";
+const implementation = {
+  es: [
+    [
+      "Relevamiento.",
+      "Revisamos la tarea con quienes la hacen y acordamos qué mejorar.",
+    ],
+    [
+      "Configuración.",
+      "Definimos las fuentes de información, los accesos y los permisos.",
+    ],
+    [
+      "Desarrollo.",
+      "Adapto el asistente o la automatización a las reglas del equipo.",
+    ],
+    [
+      "Validación.",
+      "Probamos casos reales autorizados y definimos qué requiere revisión humana.",
+    ],
+    [
+      "Entrega.",
+      "Dejo una guía de uso y capacito al equipo que va a operar la solución.",
+    ],
+  ],
+  en: [
+    [
+      "Discovery.",
+      "We review the task with the people who do it and agree on what to improve.",
+    ],
+    [
+      "Setup.",
+      "We define the data sources, who needs access and what they can do.",
+    ],
+    [
+      "Development.",
+      "I tailor the assistant or automation to your team’s rules.",
+    ],
+    [
+      "Validation.",
+      "We test approved real-world examples and decide what needs human review.",
+    ],
+    [
+      "Handover.",
+      "I provide a user guide and train the team that will use the solution.",
+    ],
+  ],
+};
+
 export function copy(lang: Language) {
   const es = lang === "es";
   return {
@@ -16,11 +63,21 @@ export function copy(lang: Language) {
       : "I work with your team to adapt the process to your existing tools, define what information the AI needs and agree on which decisions stay with your team.",
     expand: es ? "Ver propuesta completa" : "View full plan",
     collapse: es ? "Ocultar propuesta" : "Hide plan",
-    status: es ? "Propuesta preliminar" : "Preliminary plan",
+    implementation: es
+      ? "¿Qué incluye la implementación?"
+      : "What’s included in the implementation?",
+    steps: implementation[lang],
+    status: es ? "Propuesta preliminar" : "Preliminary proposal",
     discuss: es
-      ? "Quiero algo así para mi empresa"
-      : "I’d like this for my business",
-    download: es ? "Descargar propuesta" : "Download plan",
+      ? "Quiero implementar esto en mi empresa"
+      : "I’d like to implement this at my company",
+    openEmail: es ? "Abrir en mi correo" : "Open in my email app",
+    download: es ? "Descargar propuesta en PDF" : "Download PDF proposal",
+    generating: es ? "Preparando PDF…" : "Preparing PDF…",
+    openPdf: es ? "Abrir PDF" : "Open PDF",
+    failed: es
+      ? "No se pudo crear el PDF. Volvé a intentarlo o copiá el resumen."
+      : "We couldn’t create the PDF. Try again or copy the summary.",
     summary: es ? "Copiar resumen" : "Copy summary",
     inquiry: es ? "Copiar consulta" : "Copy inquiry",
     label: es
@@ -62,6 +119,7 @@ export function proposal(scene: Scene, lang: Language) {
       " demo and would like to explore how we could " +
       task +
       " with the tools we already use. Could we review the process together?";
+  const subject = es ? "Consulta sobre IA en " + area : "AI inquiry — " + area;
   const fields: [string, string][] = [
     [es ? "Tarea" : "Task", task.charAt(0).toUpperCase() + task.slice(1)],
     [es ? "Equipo sugerido" : "Suggested team", team],
@@ -86,13 +144,19 @@ export function proposal(scene: Scene, lang: Language) {
     ...fields.map(([k, v]) => k + " — " + v),
     c.validation,
   ].join("\n\n");
-  return { ask, fields, summary };
+  return { ask, subject, fields, summary };
 }
-// Self-contained printable document, independent of the portfolio and of user edits.
-export function asHtml(scene: Scene, lang: Language) {
-  const { fields } = proposal(scene, lang),
-    c = copy(lang);
-  const escape = (s: string) =>
-    s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-  return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${c.status} · ${escape(scene.area)}</title><style>body{font:16px/1.5 system-ui;margin:6vw auto;padding:0 6%;max-width:750px;color:#18192e}h1,h2{line-height:1.18}small,dt{color:#5534c4;font-weight:650}h2{font-size:20px}article{border-left:4px solid #613ddb;background:#f4f2ff;padding:1px 20px 16px}dl>div{display:grid;grid-template-columns:30% 1fr;gap:12px;border-top:1px solid #e4e4ec;padding:10px 0;break-inside:avoid}dd{margin:0}footer{font-size:.88em}@media(max-width:540px){dl>div{display:block}}@media print{body{font-size:10pt;margin:0;padding:0}}</style><body><small>A WAY OUT / INTERACTIVE LAB · ${c.status}</small><h1>${escape(scene.area)}</h1><article><h2>${escape(scene.title)}</h2><p>${escape(scene.action)}</p><p>${escape(scene.sample)}</p><small>${c.notice}</small></article><h2>${c.heading}</h2><p>${c.intro}</p><dl>${fields.map(([k, v]) => "<div><dt>" + escape(k) + "</dt><dd>" + escape(v) + "</dd></div>").join("")}</dl><footer>${c.validation}<br>Lisandro Islas · A Way Out</footer></body></html>`;
+
+export function pdfFilename(scene: Scene, lang: Language) {
+  const topic = scene.area
+    .split(/ y | & /)[0]
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-");
+  return (
+    "Lisandro-Islas-" +
+    (lang === "es" ? "Propuesta-IA-" : "AI-Proposal-") +
+    topic +
+    ".pdf"
+  );
 }

@@ -6,6 +6,7 @@ import {
   ChevronDown,
   Copy,
   Download,
+  Mail,
   RotateCcw,
   Repeat2,
   UserRoundCheck,
@@ -15,7 +16,8 @@ import {
 } from "lucide-react";
 import { scenes, type Area, type Language } from "./scenes.ts";
 import { icons } from "./icons";
-import { copy, proposal, asHtml } from "./plan.ts";
+import { copy, proposal, pdfFilename } from "./plan.ts";
+import { email, mailto } from "../contact.ts";
 import { Marketing, Sales } from "./Creative";
 import { Finance, Logistics } from "./Operations";
 import { Support, Management } from "./Insights";
@@ -28,22 +30,32 @@ const visuals = {
   support: Support,
   management: Management,
 };
+export type ProposalState = {
+  expanded: boolean;
+  implementation: boolean;
+  writing: boolean;
+  draft?: string;
+};
 type Props = {
   area: Area;
   lang: Language;
   exit: () => void;
-  expanded: boolean;
+  restored?: ProposalState;
 };
-function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
+function Plan({ area, lang, restored }: Omit<Props, "exit">) {
   const scene = scenes[area][lang],
     c = copy(lang),
-    { fields, ask, summary } = proposal(scene, lang);
-  const [draft, edit] = useState(ask),
-    [writing, toggle] = useState(false);
+    { fields, ask, subject, summary } = proposal(scene, lang);
+  const [edited, edit] = useState(restored?.draft),
+    [writing, toggle] = useState(restored?.writing ?? false);
+  const draft = edited ?? ask;
   const [notice, say] = useState(""),
     [fallback, manual] = useState("");
   const textarea = useRef<HTMLTextAreaElement>(null);
   const output = useRef<HTMLTextAreaElement>(null);
+  const downloadButton = useRef<HTMLButtonElement>(null);
+  const [pdfUrl, setPdfUrl] = useState("");
+  const [generating, setGenerating] = useState(false);
   const autoSize = (el: HTMLTextAreaElement) => {
     el.style.height = "auto";
     el.style.height = el.scrollHeight + 4 + "px";
@@ -61,6 +73,7 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
   useLayoutEffect(() => {
     if (fallback && output.current) {
       autoSize(output.current);
+      output.current.focus();
       output.current.select();
     }
   }, [fallback]);
@@ -74,15 +87,39 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
       manual(value);
     }
   }
-  function download() {
-    const url = URL.createObjectURL(
-      new Blob([asHtml(scene, lang)], { type: "text/html;charset=utf-8" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "AWO-" + area + "-" + lang + ".html";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  // Keep the preview available to browsers that use a native PDF viewer.
+  useLayoutEffect(
+    () => () => {
+      if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    },
+    [pdfUrl],
+  );
+  async function download() {
+    say("");
+    manual("");
+    setGenerating(true);
+    try {
+      let url = pdfUrl;
+      if (!url) {
+        const { createProposalPdf } = await import("./pdf.ts");
+        const bytes = await createProposalPdf(scene, lang);
+        if (!downloadButton.current) return; // The visitor changed teams.
+        url = URL.createObjectURL(
+          new Blob([bytes], { type: "application/pdf" }),
+        );
+        setPdfUrl(url);
+      }
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = pdfFilename(scene, lang);
+      document.body.append(a);
+      a.click();
+      a.remove();
+    } catch {
+      say(c.failed);
+    } finally {
+      setGenerating(false);
+    }
   }
   return (
     <div className="cl-offer">
@@ -94,7 +131,7 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
         </div>
         <div className="cl-right">
           <p className="cl-flow">{scene.flow}</p>
-          <details open={expanded || undefined}>
+          <details className="cl-scope" open={restored?.expanded}>
             <summary>
               <span>{c.expand}</span>
               <span>{c.collapse}</span>
@@ -109,6 +146,25 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
               ))}
             </dl>
             <p className="cl-note">{c.validation}</p>
+          </details>
+          <details
+            className="cl-implementation"
+            open={restored?.implementation}
+          >
+            <summary>
+              {c.implementation}
+              <ChevronDown size={18} aria-hidden="true" />
+            </summary>
+            <ol>
+              {c.steps.map(([stage, description], index) => (
+                <li key={stage}>
+                  <span aria-hidden="true">0{index + 1}</span>
+                  <div>
+                    <strong>{stage}</strong> {description}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </details>
           <button
             type="button"
@@ -132,6 +188,7 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
             <textarea
               ref={textarea}
               id="cl-mail"
+              data-edited={edited !== undefined ? "" : undefined}
               value={draft}
               onChange={(e) => {
                 edit(e.currentTarget.value);
@@ -140,19 +197,32 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
                 manual("");
               }}
             />
-            <button
-              className="cl-action"
-              disabled={!draft.trim()}
-              onClick={() => write(draft, c.inquiry)}
-            >
-              <Copy size={16} />
-              {c.inquiry}
-            </button>
+            <span className="cl-address">{email}</span>
+            <div className="cl-mail-actions">
+              <a className="cl-action" href={mailto(subject, draft)}>
+                <Mail size={16} aria-hidden="true" />
+                {c.openEmail}
+              </a>
+              <button
+                className="cl-action"
+                disabled={!draft.trim()}
+                onClick={() => write(draft, c.inquiry)}
+              >
+                <Copy size={16} />
+                {c.inquiry}
+              </button>
+            </div>
           </div>
           <div className="cl-secondary">
-            <button className="cl-action" onClick={download}>
+            <button
+              ref={downloadButton}
+              className="cl-action"
+              onClick={download}
+              disabled={generating}
+              aria-busy={generating}
+            >
               <Download size={16} />
-              {c.download}
+              {generating ? c.generating : c.download}
             </button>
             <button
               className="cl-action"
@@ -162,10 +232,20 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
               {c.summary}
             </button>
           </div>
+          {pdfUrl && (
+            <a
+              className="cl-action cl-preview"
+              href={pdfUrl}
+              target="_blank"
+              rel="noopener"
+            >
+              {c.openPdf}
+            </a>
+          )}
           <div role="status">
             {notice && (
               <>
-                {!fallback && <Check size={16} />}
+                {!fallback && notice !== c.failed && <Check size={16} />}
                 {notice}
               </>
             )}
@@ -184,7 +264,7 @@ function Plan({ area, lang, expanded }: Omit<Props, "exit">) {
     </div>
   );
 }
-function Result({ area, lang, exit, expanded }: Props) {
+function Result({ area, lang, exit, restored }: Props) {
   const es = lang === "es",
     c = copy(lang),
     item = scenes[area][lang],
@@ -194,6 +274,7 @@ function Result({ area, lang, exit, expanded }: Props) {
   const picture = useRef<HTMLDivElement>(null);
   const [iteration, replay] = useState(0);
   useLayoutEffect(() => {
+    if (restored?.writing) return; // The editor restores its own focus.
     title.current?.focus({ preventScroll: true });
     document
       .getElementById("lab")
@@ -256,7 +337,7 @@ function Result({ area, lang, exit, expanded }: Props) {
           </div>
         </div>
       </div>
-      <Plan area={area} lang={lang} expanded={expanded} />
+      <Plan area={area} lang={lang} restored={restored} />
     </>
   );
 }

@@ -11,8 +11,8 @@
     "tecnología e inteligencia artificial."
   ],
   "intro": [
-    "Trabajo con empresas para entender cómo funcionan sus operaciones, identificar oportunidades de mejora y desarrollar soluciones que permitan automatizar tareas, conectar sistemas y aumentar la productividad de sus equipos.",
-    "Desde la creación de herramientas internas hasta la implementación de entornos de trabajo con inteligencia artificial, adapto cada solución a las necesidades reales del negocio."
+    "Trabajo con tu equipo para identificar oportunidades de mejora, automatizar procesos y conectar las herramientas que utiliza tu empresa.",
+    "Diseño e implemento soluciones a medida, desde aplicaciones internas hasta entornos de trabajo con inteligencia artificial."
   ],
   "actions": [
     "Descubrí qué puede hacer la IA por tu empresa",
@@ -33,14 +33,20 @@
   "evidence": [
     {
       "value": "8.000+",
-      "label": "Publicaciones de Mercado Libre",
-      "detail": "Evaluación automática de precios y rentabilidad.",
+      "label": "PUBLICACIONES GESTIONADAS",
+      "detail": "Precios y rentabilidad evaluados dos veces al día.",
       "id": "pricing"
     },
     {
+      "value": "20+",
+      "label": "REGLAS DE PROVEEDOR",
+      "detail": "Facturas de distintos formatos listas para revisar.",
+      "id": "facturas"
+    },
+    {
       "value": "3",
-      "label": "Áreas coordinadas",
-      "detail": "Ecommerce, depósito y servicio técnico trabajando sobre un mismo registro.",
+      "label": "ÁREAS CONECTADAS",
+      "detail": "Un registro compartido para cada devolución.",
       "id": "devoluciones"
     }
   ],
@@ -50,7 +56,13 @@
     "items": [
       {
         "title": "Inteligencia artificial para empresas",
-        "body": "Diseño entornos de trabajo con inteligencia artificial, conectados con las herramientas y la información que utilizan tus equipos. Desarrollo asistentes y skills personalizadas para tareas específicas de tu negocio."
+        "body": "Ayudo a las empresas a incorporar inteligencia artificial en su trabajo diario. Diseño entornos compartidos, conectados con sus herramientas y fuentes de información, donde los equipos pueden utilizar asistentes especializados y automatizar tareas siguiendo criterios comunes.",
+        "tags": [
+          "Entornos de IA",
+          "Asistentes personalizados",
+          "Integraciones",
+          "Capacitación"
+        ]
       },
       {
         "title": "Automatización de procesos",
@@ -85,11 +97,11 @@
     },
     {
       "name": "03 Diseño de soluciones",
-      "body": "Diseñé un sistema de pricing que evaluaba todo el catálogo con criterios comerciales que el equipo podía ajustar sin modificar el código."
+      "body": "Diseñé un sistema de gestión de precios con criterios comerciales configurables. El equipo podía ajustar su estrategia de competitividad y rentabilidad sin modificar el código."
     },
     {
       "name": "04 Implementación tecnológica",
-      "body": "Diseñé un sistema de pricing que comparaba nuestras publicaciones con las ofertas de la competencia en Mercado Libre. Su objetivo era alcanzar la posición destacada en catálogo sin comprometer las condiciones comerciales ni el margen mínimo de cada publicación.\n\nEn ejecuciones programadas, el sistema evaluaba las ofertas y ajustaba automáticamente los precios que cumplían esos requisitos, sin intervención de un operador."
+      "body": "Desarrollé un sistema que comparaba nuestras publicaciones con las ofertas de la competencia en Mercado Libre. Ajustaba los precios para competir por la posición destacada en catálogo siempre que se cumplieran las condiciones comerciales y se respetara la rentabilidad mínima.\n\nPor decisión del equipo comercial, el sistema revisaba el catálogo completo dos veces al día, todos los días. Cada ejecución duraba unos diez minutos y aplicaba los cambios sin intervención de un operador."
     }
   ],
   "projects": [
@@ -102,12 +114,12 @@
       "id": "facturas",
       "context": "01 / ADMINISTRACIÓN Y COMPRAS · PROTOTIPO FUNCIONAL",
       "title": "Procesamiento automático de facturas",
-      "challenge": "Reducir la carga administrativa y mejorar el control de costos frente a un proceso manual de revisión de facturas de múltiples proveedores.",
+      "challenge": "Cada proveedor enviaba sus facturas en un formato distinto. Revisar los costos artículo por artículo llevaba tiempo y dificultaba detectar diferencias con el sistema de gestión.",
       "solution": [
-        "Desarrollé una aplicación web capaz de procesar automáticamente facturas de distintos proveedores, interpretar sus diferentes formatos e identificar variaciones de costos respecto del sistema de gestión de la empresa.",
-        "La herramienta centraliza las propuestas de actualización y permite al equipo administrativo concentrarse en la validación de cambios y la resolución de excepciones."
+        "Desarrollé una aplicación web que interpreta cada factura según reglas configurables por proveedor y compara los costos de cada artículo con los del ERP. Se pueden incorporar nuevas reglas a medida que cambian los formatos.",
+        "La aplicación reúne los cambios propuestos y señala las variaciones que superan el límite definido por el equipo. El operador puede revisar las excepciones y aplicar los cambios aprobados en un solo paso."
       ],
-      "indicator": "Cambios listos para validar",
+      "indicator": "20+ reglas configuradas · ≈40 artículos por factura en promedio",
       "tags": [
         "Python",
         "Flask",
@@ -122,12 +134,12 @@
       "id": "devoluciones",
       "context": "02 / POSVENTA Y OPERACIONES · HERRAMIENTA INTERNA",
       "title": "Seguimiento de devoluciones",
-      "challenge": "Coordinar la gestión de devoluciones entre tres áreas que trabajaban de manera independiente, con información fragmentada y dificultades para conocer el estado de cada operación.",
+      "challenge": "Para saber en qué estado estaba una devolución, un operador tenía que consultar por separado a ecommerce, depósito y servicio técnico.",
       "solution": [
-        "Diseñé e implementé un sistema de gestión de logística inversa que integraba ecommerce, depósito y servicio técnico en un entorno de trabajo compartido, con responsabilidades y permisos específicos para cada área.",
-        "La herramienta permitía mantener la trazabilidad de cada devolución, gestionar reclamos y evaluar alternativas de recuperación económica de los productos."
+        "Diseñé una herramienta de logística inversa que reunió a las tres áreas en un registro compartido, con responsabilidades y permisos definidos para cada una.",
+        "Centralizar la información redujo considerablemente el tiempo de seguimiento. El equipo podía ver qué faltaba resolver y evaluar si convenía reparar el producto y volver a venderlo, incluso después de que la plataforma resolviera el reclamo."
       ],
-      "indicator": "3 áreas, 1 registro compartido",
+      "indicator": "≈50 devoluciones mensuales · 3 áreas · 1 registro compartido",
       "tags": ["Google Sheets", "ERP", "Workflow Design", "Access Control"]
     }
   ],
@@ -148,16 +160,23 @@
   ],
   "contact": [
     "¿Qué podríamos mejorar en tu empresa?",
-    "Si querés incorporar inteligencia artificial a tu equipo, automatizar un proceso o desarrollar una herramienta para resolver una necesidad específica, contame cómo trabajan hoy.",
-    "También estoy disponible para oportunidades laborales remotas y proyectos independientes."
+    "Contame qué tarea le está quitando tiempo a tu equipo, qué sistemas necesitás conectar o dónde te gustaría incorporar inteligencia artificial.",
+    "Podemos empezar con una conversación para entender el problema y evaluar qué solución tendría sentido para tu empresa.",
+    "Disponible para proyectos independientes y oportunidades laborales remotas."
   ],
-  "contactActions": ["Copiar consulta", "Volver al inicio"],
-  "inquiry": "Hola, Lisandro. Me gustaría explorar qué podemos automatizar en mi empresa. La tarea que más tiempo nos lleva es…",
+  "contactActions": {
+    "compose": "Escribime por correo",
+    "copy": "Copiar correo",
+    "back": "Volver al inicio",
+    "subject": "Consulta sobre un proyecto",
+    "copied": "Correo copiado",
+    "fallback": "Seleccioná la dirección para copiarla."
+  },
   "links": ["Saltar al contenido", "Menú"],
   "result": [
-    "El resultado",
-    "El equipo definía la estrategia de precios y el sistema la aplicaba a escala, sin tener que revisar cada publicación por separado.",
-    "2 SISTEMAS CONECTADOS · EJECUCIÓN AUTOMÁTICA",
+    "Resultado",
+    "El equipo podía concentrarse en definir la estrategia comercial mientras el sistema evaluaba el catálogo y actualizaba los precios de forma autónoma.",
+    "2 ejecuciones diarias · ≈10 min por ejecución",
     "Ver otros proyectos"
   ],
   "pricingTags": [
@@ -208,8 +227,10 @@
       "target": "facturas"
     },
     {
-      "title": "Desarrollo asistido por IA",
-      "body": "Uso IA para explorar alternativas, desarrollar prototipos y diagnosticar errores. Defino los requisitos y compruebo los resultados."
+      "title": "Inteligencia artificial aplicada",
+      "body": "Diseño entornos de trabajo con inteligencia artificial, desarrollo asistentes especializados y utilizo herramientas de IA para acelerar el diseño, la implementación y la validación de soluciones tecnológicas.",
+      "link": "Explorar aplicaciones de IA",
+      "target": "lab"
     },
     {
       "title": "Desarrollo web",
@@ -217,5 +238,6 @@
       "link": "Ver revisión de facturas",
       "target": "facturas"
     }
-  ]
+  ],
+  "moreProjects": "Ver otros proyectos"
 }

@@ -19,7 +19,15 @@ const groups = [
   { Icon: Workflow, tools: ["Python", "JavaScript", "Google Apps Script"] },
   { Icon: Cable, tools: ["REST APIs", "JSON", "ERP"] },
   { Icon: CloudCog, tools: ["Google Cloud", "Cloud Run", "Docker"] },
-  { Icon: BrainCircuit, tools: ["Codex", "ChatGPT"] },
+  {
+    Icon: BrainCircuit,
+    tools: [
+      "ChatGPT",
+      "Codex",
+      "Skills",
+      Astro.props.lang === "es" ? "Conectores" : "Connectors",
+    ],
+  },
   { Icon: PanelsTopLeft, tools: ["Flask", "HTML", "CSS", "JavaScript"] },
 ];
 const logos: Record<string, string> = {

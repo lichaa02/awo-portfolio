@@ -8,8 +8,8 @@
   "status": "Based in Argentina · Open to remote roles and freelance projects",
   "headline": ["I transform your business with", "technology and AI."],
   "intro": [
-    "I work with companies to understand their operations, identify opportunities for improvement and build solutions that automate tasks, connect systems and improve team productivity.",
-    "From developing internal tools to implementing AI-powered workspaces, I tailor each solution to the way the business operates."
+    "I work with your team to identify opportunities for improvement, automate processes and connect the tools your business relies on.",
+    "I design and implement tailored solutions, from internal applications to AI-powered workspaces."
   ],
   "actions": [
     "Explore what AI can do for your business",
@@ -27,14 +27,20 @@
   "evidence": [
     {
       "value": "8,000+",
-      "label": "Mercado Libre listings",
-      "detail": "Automated price and profitability checks.",
+      "label": "LISTINGS MANAGED",
+      "detail": "Prices and margins reviewed twice a day.",
       "id": "pricing"
     },
     {
+      "value": "20+",
+      "label": "SUPPLIER RULES",
+      "detail": "Invoices in different formats prepared for review.",
+      "id": "facturas"
+    },
+    {
       "value": "3",
-      "label": "Teams working together",
-      "detail": "Ecommerce, warehouse and repair teams shared a single record for each return.",
+      "label": "TEAMS CONNECTED",
+      "detail": "One shared record for each return.",
       "id": "devoluciones"
     }
   ],
@@ -43,8 +49,14 @@
     "title": "How can I help your business?",
     "items": [
       {
-        "title": "AI FOR BUSINESS",
-        "body": "I build AI workspaces that connect to the tools and information your teams use. I also create custom assistants and skills for tasks specific to your business."
+        "title": "AI for business",
+        "body": "I help businesses bring AI into their day-to-day work. I build shared workspaces that connect to their tools and data so teams can use specialized assistants and automate tasks using a common set of rules.",
+        "tags": [
+          "AI workspaces",
+          "Custom assistants",
+          "Integrations",
+          "Training"
+        ]
       },
       {
         "title": "PROCESS AUTOMATION",
@@ -79,11 +91,11 @@
     },
     {
       "name": "03 Solution design",
-      "body": "I designed a pricing system that evaluated the entire catalog against business rules the team could adjust without changing the code."
+      "body": "I designed a pricing system with configurable business rules. The team could adjust how it balanced competitiveness and profitability without changing the code."
     },
     {
-      "name": "04 Implementation",
-      "body": "I designed a pricing system that compared our Mercado Libre listings with competing offers. The goal was to secure the featured position in the catalog while meeting the commercial requirements and minimum margin for each listing.\n\nThe system ran on a schedule, evaluating offers and automatically adjusting eligible prices without manual intervention."
+      "name": "04 Technical implementation",
+      "body": "I built a system that compared our Mercado Libre listings with competing offers. It adjusted prices to compete for the featured spot in the catalog whenever the new price met our business rules and minimum margin requirements.\n\nThe commercial team chose to run a full catalog review twice a day, seven days a week. Each run took about ten minutes and applied eligible price changes automatically."
     }
   ],
   "projects": ["SELECTED PROJECTS", "Different challenges. The same approach."],
@@ -91,14 +103,14 @@
   "cases": [
     {
       "id": "facturas",
-      "context": "01 / ADMINISTRATION AND PURCHASING · FUNCTIONAL PROTOTYPE",
+      "context": "01 / ADMINISTRATION & PURCHASING · FUNCTIONAL PROTOTYPE",
       "title": "Automated supplier invoice processing",
-      "challenge": "Reduce the administrative workload and improve cost control for a team that reviewed invoices from multiple suppliers by hand.",
+      "challenge": "Suppliers sent invoices in different formats. Checking costs item by item took time and made it harder to spot discrepancies with the company’s ERP.",
       "solution": [
-        "I built a web app that automatically processes supplier invoices in different formats and identifies differences between invoiced costs and those recorded in the company’s management system.",
-        "The app brings proposed updates together in one place so the administrative team can focus on reviewing changes and resolving exceptions."
+        "I built a web app that reads invoices using configurable supplier rules and compares each item’s cost with the ERP. New rules can be added as formats change.",
+        "The app lists proposed updates and flags changes above a threshold set by the team. The operator can review exceptions and apply approved changes in one step."
       ],
-      "indicator": "Changes ready for review",
+      "indicator": "20+ rules configured · ~40 items per invoice on average",
       "tags": [
         "Python",
         "Flask",
@@ -111,14 +123,14 @@
     },
     {
       "id": "devoluciones",
-      "context": "02 / AFTER-SALES OPERATIONS · INTERNAL TOOL",
+      "context": "02 / AFTER-SALES & OPERATIONS · INTERNAL TOOL",
       "title": "Returns tracking",
-      "challenge": "Coordinate returns across three teams that worked independently, with information scattered across departments and limited visibility into the status of each return.",
+      "challenge": "To check the status of a return, a staff member had to contact ecommerce, the warehouse and technical support separately.",
       "solution": [
-        "I designed and implemented a reverse logistics system that brought the ecommerce, warehouse and repair teams into a shared workspace with clearly defined responsibilities and permissions for each team.",
-        "The system let teams track each return, manage claims and assess options for recovering value from returned products."
+        "I built a reverse logistics tool that brought all three teams together in one shared record, with defined responsibilities and permissions for each team.",
+        "Having the information in one place significantly reduced follow-up time. The team could see what was pending and assess repair and resale options even after the marketplace had resolved the claim."
       ],
-      "indicator": "3 teams, 1 shared record",
+      "indicator": "~50 returns per month · 3 teams · 1 shared record",
       "tags": ["Google Sheets", "ERP", "Workflow Design", "Access Control"]
     }
   ],
@@ -138,17 +150,24 @@
     "Before choosing a technology, I walk through the current process with the team. We look at who handles each task, what challenges they face and where bottlenecks occur. From there, we design a solution and choose the tools best suited to the work we want to simplify or automate."
   ],
   "contact": [
-    "What could we improve in your business?",
-    "If you’d like to bring AI into your team’s day-to-day work, automate a process or build a custom tool, tell me how your team works today.",
-    "I’m also available for remote roles and freelance projects."
+    "What could we improve at your company?",
+    "Tell me which task is taking up your team’s time, which systems you need to connect or where you’d like to use AI.",
+    "We can start with a conversation to understand the problem and explore what would work for your business.",
+    "Available for freelance projects and remote roles."
   ],
-  "contactActions": ["Copy inquiry", "Back to top"],
-  "inquiry": "Hi Lisandro, I’d like to explore what we could automate at my company. The task that takes up most of our time is…",
+  "contactActions": {
+    "compose": "Email me",
+    "copy": "Copy email address",
+    "back": "Back to top",
+    "subject": "Project inquiry",
+    "copied": "Email address copied",
+    "fallback": "Select the address to copy it."
+  },
   "links": ["Skip to content", "Menu"],
   "result": [
-    "The result",
-    "The team set the pricing strategy. The system applied it across the catalog, eliminating the need to review each listing individually.",
-    "2 CONNECTED SYSTEMS · AUTOMATED PRICE UPDATES",
+    "Outcome",
+    "The team could focus on pricing strategy while the system reviewed the catalog and applied price changes automatically.",
+    "2 daily runs · ~10 min per run",
     "Explore other projects"
   ],
   "pricingTags": [
@@ -199,8 +218,10 @@
       "target": "facturas"
     },
     {
-      "title": "AI-Assisted Development",
-      "body": "I use AI to explore options, build prototypes and troubleshoot issues. I define the requirements and verify the results."
+      "title": "Applied AI",
+      "body": "I build AI workspaces and specialized assistants. I also use AI tools to speed up how I design, implement and test technology solutions.",
+      "link": "Explore AI use cases",
+      "target": "lab"
     },
     {
       "title": "Web Development",
@@ -208,5 +229,6 @@
       "link": "Explore invoice review",
       "target": "facturas"
     }
-  ]
+  ],
+  "moreProjects": "View other projects"
 }

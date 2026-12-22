@@ -5,10 +5,11 @@ import Journey from "../../components/Journey.astro";
 import Technology from "../../components/Technology.astro";
 import Projects from "../../components/Projects.astro";
 import Services from "../../components/Services.astro";
-import { copy } from "../../commercial/plan";
+import { email, mailto } from "../../contact";
 import { languages, content } from "../../i18n/content";
 import {
   Copy,
+  Mail,
   Sparkles,
   ArrowRight,
   ArrowUp,
@@ -19,7 +20,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.params;
 const c = content[lang];
-const { copied, fallback } = copy(lang);
+const { contactActions } = c;
 ---
 
 <Site lang={lang}>
@@ -90,7 +91,7 @@ const { copied, fallback } = copy(lang);
         <a href={"#" + metric.id}>
           <strong>
             <span>{metric.value}</span>
-            {metric.id === "pricing" ? (
+            {metric.id !== "devoluciones" ? (
               <span class="count" aria-hidden="true"></span>
             ) : (
               <svg
@@ -145,51 +146,51 @@ const { copied, fallback } = copy(lang);
     <div class="wrap">
       <div class="eyebrow">{c.nav[5]}</div>
       <h2>{c.contact[0]}</h2>
-      {c.contact.slice(1).map((s) => (
+      {c.contact.slice(1, 3).map((s) => (
         <p>{s}</p>
       ))}
+      <p class="availability">{c.contact[3]}</p>
+      <div id="contact-address" tabindex="-1">
+        {email}
+      </div>
       <div class="actions">
+        <a class="btn" href={mailto(contactActions.subject)}>
+          <Mail size={18} aria-hidden="true" />
+          {contactActions.compose}
+        </a>
         <button
           type="button"
-          class="btn"
-          id="copy-inquiry"
-          data-copied={copied}
+          class="btn outline-btn"
+          id="copy-email"
+          data-copied={contactActions.copied}
+          data-fallback={contactActions.fallback}
         >
           <Copy size={18} aria-hidden="true" />
-          {c.contactActions[0]}
+          {contactActions.copy}
         </button>
-        <a class="btn" href="#inicio">
-          {c.contactActions[1]}
-          <ArrowUp size={18} />
+        <a class="link back" href="#inicio">
+          {contactActions.back}
+          <ArrowUp size={18} aria-hidden="true" />
         </a>
       </div>
       <div id="copy-status" role="status"></div>
-      <textarea
-        id="inquiry"
-        hidden
-        readonly
-        rows="4"
-        aria-label={fallback}
-      >{c.inquiry}</textarea>
     </div>
   </section>
 </Site>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>("#copy-inquiry")!;
-  const inquiry = document.querySelector<HTMLTextAreaElement>("#inquiry")!;
+  const button = document.querySelector<HTMLButtonElement>("#copy-email")!;
+  const address = document.querySelector<HTMLElement>("#contact-address")!;
   const status = document.querySelector<HTMLElement>("#copy-status")!;
   button.addEventListener("click", async () => {
     status.textContent = "";
     try {
-      await navigator.clipboard.writeText(inquiry.value);
-      inquiry.hidden = true;
+      await navigator.clipboard.writeText(address.textContent!.trim());
       status.textContent = button.dataset.copied!;
     } catch {
-      status.textContent = inquiry.getAttribute("aria-label");
-      inquiry.hidden = false;
-      inquiry.focus();
-      inquiry.select();
+      status.textContent = button.dataset.fallback!;
+      address.focus();
+      window.getSelection()?.selectAllChildren(address);
     }
   });
 </script>

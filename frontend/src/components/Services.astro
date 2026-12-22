@@ -13,11 +13,20 @@ const examples = ["lab", "pricing", "facturas", "proyectos"];
 <section id="servicios" data-main class="wrap services">
   <div class="eyebrow">{services.label}</div>
   <h2>{services.title}</h2>
-  {services.items.map(({ title, body }, i) => (
+  {services.items.map(({ title, body, tags }, i) => (
     <a class="service-row" href={"#" + examples[i]}>
       <span class="number">0{i + 1}</span>
       <h3>{title}</h3>
-      <p>{body}</p>
+      <div class="service-copy">
+        <p>{body}</p>
+        {tags && (
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )}
+      </div>
       <span class="direction" aria-hidden="true">
         <ArrowDownRight size={19} />
       </span>
@@ -52,6 +61,17 @@ const examples = ["lab", "pricing", "facturas", "proyectos"];
   }
   h3 {
     font-size: clamp(21px, 1.73vw, 25px);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 15px;
+  }
+  .tags li {
+    margin: 0;
+    line-height: 1.4;
+    white-space: normal;
   }
   :global(html[lang="en"]) h3 {
     font-size: clamp(18px, 1.48vw, 22px);
@@ -93,9 +113,13 @@ const examples = ["lab", "pricing", "facturas", "proyectos"];
       grid-area: 1 / 3;
       width: 34px;
     }
-    p {
+    .service-copy {
       grid-column: 1 / -1;
       font-size: 15px;
+    }
+    .tags li {
+      font-size: 12px;
+      padding-inline: 10px;
     }
   }
 </style>

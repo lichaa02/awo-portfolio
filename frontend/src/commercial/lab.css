@@ -19,7 +19,7 @@
   min-height: 44px;
   touch-action: manipulation;
 }
-#lab :where(button, summary, textarea) {
+#lab :where(button, summary, textarea, a) {
   scroll-margin-top: calc(var(--head) + 90px);
 }
 #lab :focus-visible {
@@ -340,11 +340,36 @@
   display: none;
 }
 .cl-right details {
-  margin: 12px 0 22px;
-  border-block: 1px solid #dcd6ef;
+  border-bottom: 1px solid #dcd6ef;
 }
-.cl-right details:not([open]) summary span + span,
-.cl-right details[open] summary span:first-child {
+.cl-right .cl-scope {
+  margin-top: 12px;
+  border-top: 1px solid #dcd6ef;
+}
+.cl-right .cl-implementation {
+  margin-bottom: 22px;
+}
+.cl-implementation ol {
+  padding-bottom: 12px;
+}
+.cl-implementation li {
+  display: flex;
+  gap: 13px;
+  font-size: 14px;
+  color: var(--text);
+  padding: 9px 0;
+}
+.cl-implementation li span {
+  color: var(--accent);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.cl-implementation strong {
+  color: var(--ink);
+  font-weight: 660;
+}
+.cl-scope:not([open]) summary span + span,
+.cl-scope[open] summary span:first-child {
   display: none;
 }
 .cl-right details[open] summary svg {
@@ -371,6 +396,7 @@
   width: 100%;
   font-size: 14px;
   padding-inline: 12px;
+  text-wrap: balance;
 }
 .cl-secondary {
   justify-content: space-around;
@@ -380,6 +406,38 @@
 }
 .cl-right .cl-action {
   color: #5131bc;
+  min-height: 44px;
+}
+.cl-address {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 4px;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 560;
+  user-select: all;
+  -webkit-user-select: all;
+}
+.cl-mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dcd6ef;
+}
+.cl-mail-actions a {
+  background: white;
+  padding-inline: 14px;
+  border: 1px solid #c8c0e7;
+  border-radius: 10px;
+}
+.cl-preview {
+  width: fit-content;
+  margin: auto;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .cl-right label {
   font-size: 13px;
@@ -408,6 +466,12 @@
 .cl-right [role="status"] {
   font-size: 13px;
   color: #3d3666;
+}
+@media (max-width: 440px) {
+  .cl-secondary {
+    gap: 0;
+    flex-direction: column;
+  }
 }
 @media (max-width: 370px) {
   .cl-choice {

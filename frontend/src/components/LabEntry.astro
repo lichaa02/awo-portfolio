@@ -47,6 +47,7 @@ const [title, description] = content[lang].lab;
 </section>
 <script>
   import type { Area, Language } from "../commercial/scenes";
+  import type { ProposalState } from "../commercial/Result";
   const section = document.getElementById("lab")!;
   const choices = section.querySelector<HTMLElement>(".lab-choices")!;
   const host = document.getElementById("lab-result")!;
@@ -84,7 +85,7 @@ const [title, description] = content[lang].lab;
     remember();
   });
   window.addEventListener("load", remember);
-  async function choose(button: HTMLButtonElement, expanded = false) {
+  async function choose(button: HTMLButtonElement, restored?: ProposalState) {
     if (opening) return;
     opening = true;
     const area = button.dataset.area as Area;
@@ -105,7 +106,7 @@ const [title, description] = content[lang].lab;
         if (button.getBoundingClientRect().bottom > innerHeight)
           button.scrollIntoView({ behavior: "instant", block: "center" });
       };
-      show(host, { area, lang, expanded, exit });
+      show(host, { area, lang, restored, exit });
     } catch {
       selected = undefined;
       choices.hidden = false;
@@ -121,7 +122,7 @@ const [title, description] = content[lang].lab;
   buttons.forEach((button) =>
     button.addEventListener("click", () => choose(button)),
   );
-  // Transfer only the example and disclosure state when following the site's language link.
+  // Hand off only edits to the next locale. Untouched templates are translated.
   document.addEventListener("click", (event) => {
     if (
       !selected ||
@@ -134,13 +135,20 @@ const [title, description] = content[lang].lab;
       return;
     const link = event.target.closest<HTMLAnchorElement>("#locale");
     if (link?.hash !== "#lab") return;
+    const proposal: ProposalState = {
+      expanded: !!host.querySelector(".cl-scope[open]"),
+      implementation: !!host.querySelector(".cl-implementation[open]"),
+      writing: !!host.querySelector("#lab-draft:not([hidden])"),
+      draft: host.querySelector<HTMLTextAreaElement>("#cl-mail[data-edited]")
+        ?.value,
+    };
     try {
       sessionStorage.setItem(
         storageKey,
         JSON.stringify({
           area: selected,
           url: link.href,
-          expanded: !!host.querySelector("details[open]"),
+          proposal,
           at: Date.now(),
         }),
       );
@@ -150,7 +158,18 @@ const [title, description] = content[lang].lab;
     const saved = JSON.parse(sessionStorage.getItem(storageKey) || "null");
     sessionStorage.removeItem(storageKey);
     const button = buttons.find((b) => b.dataset.area === saved?.area);
-    if (button && saved.url === location.href && Date.now() - saved.at < 15000)
-      choose(button, !!saved.expanded);
+    if (
+      button &&
+      saved.url === location.href &&
+      Date.now() - saved.at < 15000
+    ) {
+      const state = saved.proposal;
+      choose(button, {
+        expanded: state?.expanded === true,
+        implementation: state?.implementation === true,
+        writing: state?.writing === true,
+        draft: typeof state?.draft === "string" ? state.draft : undefined,
+      });
+    }
   } catch {}
 </script>

@@ -8,11 +8,6 @@ const progress = byId("reading");
 const navLine = byId("nav-line");
 const header = document.querySelector("header")!;
 const labSection = byId("lab");
-// Both languages render the same blocks in the same order. The visible
-// paragraph can belong to a different section than the highlighted anchor.
-const readingElements = document.querySelectorAll<HTMLElement>(
-  "main :is(p,h1,h2,h3,blockquote,figure,.actions,.evidence a,.insight,.tags,.eyebrow,.tools,.capability a)",
-);
 const blocks = Array.from(
   document.querySelectorAll<HTMLElement>("[data-main],.step"),
 );
@@ -20,6 +15,9 @@ const links = Array.from(nav.querySelectorAll("a"));
 const menuSections = new Set(links.map((link) => link.hash.slice(1)));
 const guides = Array.from(document.querySelectorAll<HTMLElement>(".guide"));
 const mobile = matchMedia("(max-width: 800px)");
+// A fragment link should leave keyboard focus on its destination when
+// the mobile menu disappears, without adding sections to the tab order.
+for (const id of menuSections) byId(id).tabIndex = -1;
 root.classList.add("enhanced");
 function menu(open: boolean) {
   toggle.setAttribute("aria-expanded", String(open));
@@ -28,7 +26,7 @@ function menu(open: boolean) {
 toggle.onclick = () => {
   const open = !nav.classList.contains("open");
   menu(open);
-  if (open) links[0].focus({ preventScroll: true });
+  (open ? links[0] : toggle).focus({ preventScroll: true });
 };
 document.addEventListener("click", (e) => {
   if (!toggle.contains(e.target as Node)) menu(false);
@@ -36,7 +34,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("open")) {
     menu(false);
-    toggle.focus();
+    toggle.focus({ preventScroll: true });
   }
 });
 document.addEventListener("focusin", (e) => {
@@ -58,20 +56,27 @@ const journeys = guides.map((el) => ({
 }));
 let active = "inicio",
   pending = false;
-function update() {
-  pending = false;
-  const top = header.offsetHeight;
-  const line =
+function readingLine(top: number, block?: HTMLElement) {
+  // A short, one-line project heading can sit above the first case. Keep
+  // its own link active until the case approaches the sticky header.
+  if (block?.classList.contains("brief")) return top + 48;
+  return (
     top +
     Math.max(
       mobile.matches ? 126 : 55,
       Math.min(185, (innerHeight - top) * 0.24),
-    );
+    )
+  );
+}
+function update() {
+  pending = false;
+  const top = header.offsetHeight;
+  const line = readingLine(top);
   const bottom = scrollY + innerHeight >= root.scrollHeight - 2;
   let section = "inicio";
   active = "inicio";
   for (const block of blocks) {
-    if (block.getBoundingClientRect().top > line) break;
+    if (block.getBoundingClientRect().top > readingLine(top, block)) break;
     active = block.id;
     // Keep the parent menu entry active for its cases and deep links.
     if (menuSections.has(active)) section = active;
@@ -125,80 +130,86 @@ window.addEventListener("pageshow", queue);
 window.addEventListener("hashchange", queue);
 observeMotion();
 document.fonts.ready.then(queue);
-// Preserve the reading point within a paragraph as well as the phase anchor.
+// Restore by section (or pricing phase), not by a page-wide paragraph index.
+// The next block can be a nested phase or article, so use its activation
+// point rather than the full height of the current section.
+function readingRange(block: HTMLElement) {
+  const next = blocks[blocks.indexOf(block) + 1];
+  const start =
+    block.getBoundingClientRect().top +
+    scrollY -
+    parseFloat(getComputedStyle(block).scrollMarginTop);
+  const end = next
+    ? next.getBoundingClientRect().top +
+      scrollY -
+      readingLine(header.offsetHeight, next) -
+      2
+    : root.scrollHeight - innerHeight;
+  return { start, distance: Math.max(0, end - start) };
+}
 const key = "reading-point";
 locale.addEventListener("click", (e) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   update();
-  const anchor = byId(active);
-  const atStart =
-    Math.abs(
-      anchor.getBoundingClientRect().top -
-        parseFloat(getComputedStyle(anchor).scrollMarginTop),
-    ) <= 2;
-  const guide = guides[0].getBoundingClientRect();
-  const line =
-    (guide.top <= header.offsetHeight + 2 && mobile.matches
-      ? Math.max(header.offsetHeight, guide.bottom)
-      : header.offsetHeight) + 20;
-  let index = -1,
-    nearest = Infinity;
-  // The Lab restores its selected example separately. Its static selector is hidden.
-  const inExample =
-    active === "lab" && labSection.querySelector(".lab-choices[hidden]");
-  if (!atStart && !inExample && scrollY > 2 && active !== "contacto") {
-    readingElements.forEach((el, i) => {
-      // The sticky column stays in view while the reader moves down the text.
-      if (!mobile.matches && el.closest(".about > div:first-child")) return;
-      const r = el.getBoundingClientRect();
-      const distance = Math.max(r.top - line, line - r.bottom, 0);
-      if (r.height && distance < nearest) {
-        index = i;
-        nearest = distance;
-      }
-    });
-  }
-  const r = readingElements[index]?.getBoundingClientRect();
   try {
+    sessionStorage.removeItem(key);
+    // The Lab handles its own demo, disclosure state and editable inquiry.
+    if (active === "lab") return;
+    const { start, distance } = readingRange(byId(active));
+    const offset = distance
+      ? Math.min(1, Math.max(0, (scrollY - start) / distance))
+      : 0;
     sessionStorage.setItem(
       key,
       JSON.stringify({
         url: locale.href,
-        index,
-        line,
-        offset: r ? (line - r.top) / r.height : 0,
+        id: active,
+        offset,
         time: Date.now(),
       }),
     );
-  } catch {}
+  } catch {
+    // Native fragment navigation still works without session storage.
+  }
 });
-async function restore() {
+
+function restore() {
   try {
-    const state = JSON.parse(sessionStorage.getItem(key) ?? "null");
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return;
     sessionStorage.removeItem(key);
+    const state = JSON.parse(raw);
+    const target = byId(location.hash.slice(1));
+    const block = target?.closest<HTMLElement>("[data-main], .step");
     if (
-      !state ||
+      !block ||
+      block === labSection ||
+      state?.id !== block.id ||
       state.url !== location.href ||
+      !Number.isFinite(state.time) ||
+      state.time > Date.now() ||
       Date.now() - state.time > 15000 ||
-      state.index < 0
+      !Number.isFinite(state.offset) ||
+      state.offset < 0 ||
+      state.offset > 1
     )
       return;
-    await document.fonts.ready;
-    const el = readingElements[state.index];
-    if (!el || !Number.isFinite(state.line)) return;
-    const r = el.getBoundingClientRect();
-    window.scrollBy({
-      top: r.top + state.offset * r.height - state.line,
+    const { start, distance } = readingRange(block);
+    window.scrollTo({
+      top: start + state.offset * distance,
       behavior: "instant",
     });
-  } catch {}
+  } catch {
+    // A missing or stale checkpoint must never override the URL fragment.
+  }
 }
-// Deep links and history restoration must not animate through the entire article.
 window.addEventListener("load", async () => {
   await document.fonts.ready;
+  // WebKit can finish native fragment positioning on the first paint.
   await new Promise(requestAnimationFrame);
-  await restore();
-  queue();
+  await new Promise(requestAnimationFrame);
+  restore();
+  update();
 });
 function enableScrolling() {
   root.classList.add("ready");
