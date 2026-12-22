@@ -9,7 +9,7 @@
   "headline": ["Use AI to automate", "the work that slows your team down."],
   "intro": [
     "If demand doubled tomorrow, where would your team fall behind first?",
-    "A late quote can cost you a sale. I connect the tools you already use and automate the work that holds up customer replies, routine checks and deliveries."
+    "A late quote can cost you a sale. Connect the tools you already use and automate the work that holds up customer replies, routine checks and deliveries."
   ],
   "actions": ["See what I can automate", "See real projects", "Try the Lab"],
   "experience": {
@@ -56,11 +56,11 @@
       },
       {
         "title": "PROCESS AUTOMATION",
-        "body": "As volume grows, checking everything by hand can become impractical. I automate routine checks so your team can focus on exceptions."
+        "body": "As volume grows, checking everything by hand can become impractical. Automate routine checks so your team can focus on exceptions."
       },
       {
         "title": "SYSTEMS INTEGRATION",
-        "body": "Does your team enter the same information twice? I connect the tools you already use so the right team gets the data it needs."
+        "body": "Does your team enter the same information twice? Connect the tools you already use so the right team gets the data it needs."
       },
       {
         "title": "BUSINESS ANALYSIS AND CUSTOM TOOLS",
