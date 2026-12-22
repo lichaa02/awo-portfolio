@@ -35,7 +35,6 @@ export function observeMotion() {
     document.fonts.ready.then(measure);
   }
   if (reduced.matches || !("IntersectionObserver" in window)) return;
-  const sceneDelay = 1200;
   const pending = new Map<HTMLElement, number>();
   function reveal(target: HTMLElement) {
     observer.unobserve(target);
@@ -59,8 +58,11 @@ export function observeMotion() {
           continue;
         }
         // A quick pass should not consume the scene's single playback.
-        if (scene) {
+        if (scene || target.matches(".pricing-art")) {
           if (!pending.has(target)) {
+            const sceneDelay = target.closest("#facturas, #devoluciones")
+              ? 200
+              : 1200;
             pending.set(
               target,
               window.setTimeout(() => reveal(target), sceneDelay),
@@ -79,11 +81,15 @@ export function observeMotion() {
   );
   document
     .querySelectorAll(
-      "[data-graphic],[data-motion],.evidence a,.step h3,.capability,.about blockquote,#contacto h2,.brief,.service-row",
+      "[data-graphic],[data-motion],.evidence a,.step h3,.capability,.about blockquote,#contacto h2,.brief,.service-row,.tags",
     )
     .forEach((el) => {
       observer.observe(el);
-      if (el.matches("[data-motion],.capability,blockquote"))
+      if (el.matches(".tags"))
+        el.querySelectorAll("li").forEach((tag, index) => {
+          tag.style.setProperty("--pill-delay", index * 50 + "ms");
+        });
+      if (el.matches("[data-motion],.pricing-art,.tags,.capability,blockquote"))
         el.classList.add("waiting");
     });
   // Keep the change listener independent of the counter's per-frame media reads.

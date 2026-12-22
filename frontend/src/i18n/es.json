@@ -150,7 +150,7 @@
   "about": [
     "De gestionar ventas a diseñar las herramientas que necesitaba",
     "Mi primer contacto con el ecommerce fue atender consultas, preparar publicaciones y coordinar envíos. Después me hice cargo de devoluciones y reclamos. Ahí aprendí que para resolver el problema de un cliente muchas veces tenía que entender cómo trabajaban varias áreas de la empresa.",
-    "Empecé a construir herramientas para responder preguntas que me encontraba todos los días. Con el tiempo, empecé a hacerme esas mismas preguntas al trabajar con otros equipos. ¿Qué necesitan saber para avanzar? ¿Qué parte del trabajo les lleva más tiempo del que debería?",
+    "Empecé a construir herramientas para responder preguntas que surgían en mi trabajo diario. Con el tiempo, trasladé esa misma mirada a los procesos de otros equipos. ¿Qué necesitan saber para avanzar? ¿Qué parte del trabajo les lleva más tiempo del que debería?",
     "Mi interés por la inteligencia artificial también surgió de una necesidad propia. Empecé utilizándola para resolver tareas individuales y, con el tiempo, descubrí el potencial de integrarla en procesos completos de trabajo. Hoy diseño entornos que combinan información, herramientas y asistentes especializados para que los equipos puedan aprovechar esas capacidades de forma organizada y consistente.",
     "Lo que más disfruto es sentarme con alguien que conoce una tarea de memoria, entender dónde se complica y volver con una primera versión que podamos probar juntos."
   ],
@@ -161,9 +161,16 @@
   "contact": [
     "¿Qué podríamos mejorar en tu empresa?",
     "Contame qué tarea le está quitando tiempo a tu equipo, qué sistemas necesitás conectar o dónde te gustaría incorporar inteligencia artificial.",
-    "Podemos empezar con una conversación para entender el problema y evaluar qué solución tendría sentido para tu empresa.",
+    "Agendemos una primera reunión sin cargo para conocer tu operación, identificar oportunidades de mejora y evaluar qué soluciones podrían aportar mayor valor a tu empresa.",
     "Disponible para proyectos independientes y oportunidades laborales remotas."
   ],
+  "consultation": {
+    "book": "Agendá una reunión sin cargo",
+    "request": "Solicitá una reunión sin cargo",
+    "details": "30 minutos por Google Meet · Sin cargo ni compromiso",
+    "subject": "Solicitud de reunión inicial",
+    "message": "Hola, Lisandro. Me gustaría coordinar una reunión de 30 minutos para evaluar qué podríamos mejorar en mi empresa. ¿Qué horarios tenés disponibles?"
+  },
   "contactActions": {
     "compose": "Escribime por correo",
     "copy": "Copiar correo",

@@ -652,7 +652,7 @@ blockquote {
 #contacto {
   background: #211b40;
   color: white;
-  padding: 95px 0;
+  padding: clamp(62px, 6vw, 88px) 0;
 }
 #contacto .eyebrow {
   color: #cbbfff;
@@ -662,17 +662,29 @@ blockquote {
   max-width: 62ch;
   margin-top: 22px;
 }
+#contacto .consultation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 28px 0;
+  padding-bottom: 32px;
+  border-bottom: 1px solid #ffffff2e;
+  font-size: 15px;
+  color: #e4e3f2;
+  text-wrap: balance;
+}
 #contacto .availability {
   color: #cbbfff;
   font-size: 15px;
+  margin-top: 0;
 }
 #contact-address {
   width: fit-content;
   max-width: 100%;
   overflow-wrap: anywhere;
-  margin-top: 32px;
   font:
-    700 clamp(20px, 2.3vw, 32px)/1.3 "Manrope Variable",
+    700 clamp(20px, 2vw, 27px)/1.3 "Manrope Variable",
     sans-serif;
   letter-spacing: -0.025em;
   user-select: all;
@@ -951,6 +963,11 @@ blockquote {
   }
 }
 @media (max-width: 590px) {
+  #contacto .consultation {
+    display: grid;
+    text-align: center;
+    font-size: 14px;
+  }
   #contacto .actions {
     display: grid;
   }

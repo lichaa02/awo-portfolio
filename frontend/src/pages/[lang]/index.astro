@@ -5,9 +5,10 @@ import Journey from "../../components/Journey.astro";
 import Technology from "../../components/Technology.astro";
 import Projects from "../../components/Projects.astro";
 import Services from "../../components/Services.astro";
-import { email, mailto } from "../../contact";
+import { calendarBookingUrl, email, mailto } from "../../contact";
 import { languages, content } from "../../i18n/content";
 import {
+  CalendarDays,
   Copy,
   Mail,
   Sparkles,
@@ -20,7 +21,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.params;
 const c = content[lang];
-const { contactActions } = c;
+const { contactActions, consultation } = c;
 ---
 
 <Site lang={lang}>
@@ -149,12 +150,25 @@ const { contactActions } = c;
       {c.contact.slice(1, 3).map((s) => (
         <p>{s}</p>
       ))}
-      <p class="availability">{c.contact[3]}</p>
+      <div class="consultation">
+        <a
+          class="btn"
+          aria-describedby="consultation-details"
+          href={
+            calendarBookingUrl ||
+            mailto(consultation.subject, consultation.message)
+          }
+        >
+          <CalendarDays size={18} aria-hidden="true" />
+          {calendarBookingUrl ? consultation.book : consultation.request}
+        </a>
+        <span id="consultation-details">{consultation.details}</span>
+      </div>
       <div id="contact-address" tabindex="-1">
         {email}
       </div>
       <div class="actions">
-        <a class="btn" href={mailto(contactActions.subject)}>
+        <a class="btn outline-btn" href={mailto(contactActions.subject)}>
           <Mail size={18} aria-hidden="true" />
           {contactActions.compose}
         </a>
@@ -174,6 +188,7 @@ const { contactActions } = c;
         </a>
       </div>
       <div id="copy-status" role="status"></div>
+      <p class="availability">{c.contact[3]}</p>
     </div>
   </section>
 </Site>

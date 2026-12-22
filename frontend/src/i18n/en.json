@@ -141,7 +141,7 @@
   "about": [
     "From managing sales to building the tools I needed",
     "I got my start in ecommerce answering customer questions, creating listings and coordinating shipments. Later I took responsibility for returns and claims. Solving one customer’s problem often meant understanding how several teams worked together.",
-    "I started building tools to answer questions I faced every day. As I worked with other teams, I began asking similar questions about their work. What information do they need to move forward? Which tasks take longer than they should?",
+    "I started building tools to answer questions that came up in my day-to-day work. Over time, I took the same approach to other teams’ workflows. What information do they need to move forward? Which tasks take longer than they should?",
     "My interest in AI grew out of my own experience. I started using it for individual tasks and gradually saw how much more it could do as part of an entire workflow. Today, I bring information, tools and specialized assistants together in shared workspaces so teams can use AI consistently in their day-to-day work.",
     "What I enjoy most is sitting down with someone who knows a task inside out, finding out where things get difficult and coming back with a first version we can test together."
   ],
@@ -152,9 +152,16 @@
   "contact": [
     "What could we improve at your company?",
     "Tell me which task is taking up your team’s time, which systems you need to connect or where you’d like to use AI.",
-    "We can start with a conversation to understand the problem and explore what would work for your business.",
+    "Let’s talk about how your team works, where there’s room for improvement and which solutions could make the biggest difference for your business.",
     "Available for freelance projects and remote roles."
   ],
+  "consultation": {
+    "book": "Book a free consultation",
+    "request": "Request a free consultation",
+    "details": "30 minutes on Google Meet · Free, with no obligation",
+    "subject": "Free consultation request",
+    "message": "Hi Lisandro, I’d like to schedule a 30-minute call to explore what we could improve at my company. What times do you have available?"
+  },
   "contactActions": {
     "compose": "Email me",
     "copy": "Copy email address",

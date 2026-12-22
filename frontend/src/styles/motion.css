@@ -75,6 +75,39 @@ h1 .word {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Keep the graphics at their first frame until the scene starts. */
+  .pricing-art.waiting .catalog > div {
+    opacity: 0.1;
+    transform: translateX(28%) scale(0.89);
+  }
+  .pricing-art.waiting .offer i {
+    transform: scaleX(0);
+  }
+  .pricing-art.waiting :is(.branching > svg, .options div, .complete) {
+    opacity: 0;
+  }
+  .tags.waiting li {
+    opacity: 0;
+  }
+  .tags.seen li {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    animation: pill-enter 0.35s var(--ease) var(--pill-delay) backwards;
+  }
+  .tags.seen li::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+      108deg,
+      transparent 25%,
+      #ffffff28 50%,
+      transparent 75%
+    );
+    animation: pill-sheen 0.56s ease-out calc(var(--pill-delay) + 160ms) both;
+  }
   .about blockquote.waiting span {
     background-size: 0 52%;
   }
@@ -218,6 +251,15 @@ h1 .word {
     transform: translateY(0);
   }
   @media (hover: hover) and (pointer: fine) {
+    .tags li {
+      transition:
+        transform 0.18s var(--ease),
+        box-shadow 0.18s;
+    }
+    .tags li:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px #613ddb30;
+    }
     .capability:has(a):hover {
       transform: translateY(-4px);
     }
@@ -227,6 +269,20 @@ h1 .word {
     .capability:has(a):hover .link svg {
       transform: translate(2px, -2px);
     }
+  }
+}
+@keyframes pill-enter {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes pill-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
   }
 }
 @keyframes glint {

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { calendarBookingUrl, mailto } from "../src/contact.ts";
 
 const origin = "https://lisandroislas.com";
 
@@ -76,6 +77,7 @@ for (const lang of ["es", "en"]) {
         if (
           url.startsWith("#") ||
           url.startsWith("mailto:") ||
+          url === calendarBookingUrl ||
           url.startsWith(origin + "/")
         )
           continue;
@@ -296,7 +298,8 @@ for (const lang of ["es", "en"]) {
     },
   );
   test(
-    lang + " preserves the original quote and separates inquiry from return",
+    lang +
+      " preserves the original quote and gives consultation requests priority",
     () => {
       const about = section("sobre-mi");
       const quote = textContent(
@@ -316,6 +319,24 @@ for (const lang of ["es", "en"]) {
         assert.ok(textContent(contact).includes(label), label);
       const email = "lisandro@lisandroislas.com";
       const { compose, copy, subject, back } = data.contactActions;
+      const meeting = data.consultation;
+      assert.ok(textContent(contact).includes(meeting.details));
+      assert.ok(contact.includes('aria-describedby="consultation-details"'));
+      if (calendarBookingUrl) {
+        assert.match(
+          calendarBookingUrl,
+          /^https:\/\/(?:calendar\.app\.google\/|calendar\.google\.com\/calendar\/appointments\/schedules\/)\S+$/,
+        );
+      } else {
+        assert.equal(
+          meeting.subject,
+          lang === "es"
+            ? "Solicitud de reunión inicial"
+            : "Free consultation request",
+        );
+        assert.match(meeting.message, /30 (?:minutos)|30-minute/);
+        assert.ok(!textContent(contact).includes(meeting.book));
+      }
       assert.equal(
         subject,
         lang === "es" ? "Consulta sobre un proyecto" : "Project inquiry",
@@ -324,8 +345,15 @@ for (const lang of ["es", "en"]) {
       assert.ok(contact.includes('id="copy-email"'));
       assert.ok(textContent(contact).includes(copy));
       assert.deepEqual(
-        links(contact).map(([, href, inner]) => [href, textContent(inner)]),
+        links(contact).map(([, href, inner]) => [
+          href.replaceAll("&amp;", "&"),
+          textContent(inner),
+        ]),
         [
+          [
+            calendarBookingUrl || mailto(meeting.subject, meeting.message),
+            calendarBookingUrl ? meeting.book : meeting.request,
+          ],
           [
             "mailto:" + email + "?subject=" + encodeURIComponent(subject),
             compose,
