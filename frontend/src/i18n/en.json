@@ -6,22 +6,18 @@
   ],
   "identity": "Lisandro Islas · Business Analyst & Technology Solutions Designer",
   "status": "Based in Argentina · Open to remote roles and freelance projects",
-  "headline": ["I transform your business with", "technology and AI."],
+  "headline": ["Use AI to automate", "the work that slows your team down."],
   "intro": [
-    "I work with your team to identify opportunities for improvement, automate processes and connect the tools your business relies on.",
-    "I design and implement tailored solutions, from internal applications to AI-powered workspaces."
+    "If demand doubled tomorrow, where would your team fall behind first?",
+    "A late quote can cost you a sale. I work with your team to pinpoint delays, connect the systems you already use and automate the tasks that keep you from responding quickly."
   ],
-  "actions": [
-    "Explore what AI can do for your business",
-    "Explore my work",
-    "Explore what AI can do"
-  ],
+  "actions": ["See what I can automate", "See real projects", "See what I can automate"],
   "experience": {
     "label": "EXPERIENCE AND RESULTS",
-    "title": ["From everyday challenges to", "the solutions I built."],
+    "title": ["What happens when", "manual work can’t keep up?"],
     "intro": [
-      "I started designing technology solutions while working in operations. Managing sales, analyzing profitability and coordinating teams helped me see where we needed a different way to work.",
-      "Here are some of the solutions I built to address those challenges."
+      "I managed more than 8,000 listings. By the time we checked our prices, competitors had already changed theirs.",
+      "I saw the same problem when checking invoices and coordinating returns across three teams. Each time, I started with a decision the team needed to make in time."
     ]
   },
   "evidence": [
@@ -46,11 +42,11 @@
   ],
   "services": {
     "label": "Services",
-    "title": "How can I help your business?",
+    "title": "What would you like to tackle first?",
     "items": [
       {
         "title": "AI for business",
-        "body": "I help businesses bring AI into their day-to-day work. I build shared workspaces that connect to their tools and data so teams can use specialized assistants and automate tasks using a common set of rules.",
+        "body": "Does your team start from scratch with every new chat? I set up a shared AI workspace with your documents, permissions and assistants for recurring tasks, then train your team to use it.",
         "tags": [
           "AI workspaces",
           "Custom assistants",
@@ -60,15 +56,15 @@
       },
       {
         "title": "PROCESS AUTOMATION",
-        "body": "I identify repetitive tasks and build solutions that reduce manual work, make it easier to track progress and free up your team’s time."
+        "body": "As your workload grows, checking everything by hand can become impractical. I automate routine checks so your team can focus on exceptions and make timely decisions."
       },
       {
         "title": "SYSTEMS INTEGRATION",
-        "body": "I connect tools, platforms and data sources so teams can share information across departments and access it where they need it."
+        "body": "Does your team enter the same information twice? I connect the tools you already use so the right people get the information automatically."
       },
       {
         "title": "BUSINESS ANALYSIS AND CUSTOM TOOLS",
-        "body": "I build custom tools to help teams analyze data, manage day-to-day operations and make better-informed business decisions."
+        "body": "We start with a decision you find hard to make today. I bring the data together and build a tool that lets you compare options and see what changes with each one."
       }
     ]
   },
@@ -76,7 +72,7 @@
     "FEATURED PROJECT · HOW I WORK",
     "Automated pricing on Mercado Libre",
     "How could we keep more than 8,000 listings competitive while protecting our margins?",
-    "This project shows how I approach a technology solution, from understanding the business challenge to building a system that makes pricing decisions automatically within agreed business rules."
+    "You can match a competitor’s price. Should you? We needed to make that call for every listing, twice a day."
   ],
   "guideTitle": "How I work",
   "guide": ["01 Understand", "02 Analyze", "03 Design", "04 Implement"],
@@ -98,7 +94,10 @@
       "body": "I designed a system that compared our offers with competing listings and adjusted prices to compete for the featured spot in Mercado Libre’s catalog. It applied changes only when they met the team’s business rules and minimum margin requirements."
     }
   ],
-  "projects": ["SELECTED PROJECTS", "Different challenges. The same approach."],
+  "projects": [
+    "SELECTED PROJECTS",
+    "When information arrives late, what has to wait?"
+  ],
   "returnStates": ["Claim denied", "Technical assessment pending"],
   "cases": [
     {
@@ -135,8 +134,8 @@
     }
   ],
   "lab": [
-    "What could AI do for your business?",
-    "Choose a team to see which tasks you could automate, what your team would receive and where human judgment still matters."
+    "What could your team do with more capacity?",
+    "Choose an area of your business and see how AI could help your team save time, run more checks and handle a larger workload."
   ],
   "about": [
     "From managing sales to building the tools I needed",
@@ -150,9 +149,9 @@
     "Before choosing a technology, I walk through the current process with the team. We look at who handles each task, what challenges they face and where bottlenecks occur. From there, we design a solution and choose the tools best suited to the work we want to simplify or automate."
   ],
   "contact": [
-    "What could we improve at your company?",
-    "Tell me which task is taking up your team’s time, which systems you need to connect or where you’d like to use AI.",
-    "Let’s talk about how your team works, where there’s room for improvement and which solutions could make the biggest difference for your business.",
+    "What would you like your team to do that they don’t have time for today?",
+    "Tell me about a task that takes too much time, a process that keeps getting delayed or a check you’d like to run more often. One example is enough.",
+    "In 30 minutes, we’ll look at what we could automate, how it could affect your day-to-day operations and how to tell whether it’s worth implementing.",
     "Available for freelance projects and remote roles."
   ],
   "consultation": {
@@ -160,7 +159,7 @@
     "request": "Request a free consultation",
     "details": "30 minutes on Google Meet · Free, with no obligation",
     "subject": "Free consultation request",
-    "message": "Hi Lisandro, I’d like to schedule a 30-minute call to explore what we could improve at my company. What times do you have available?"
+    "message": "Hi Lisandro, I’d like to schedule a 30-minute call to discuss a task we handle manually today. What times do you have available?"
   },
   "contactActions": {
     "compose": "Email me",

@@ -23,7 +23,7 @@ export const scenes = {
       area: "Marketing y comunicación",
       title: "Una campaña lista para revisar",
       action:
-        "La IA reúne las ofertas vigentes y la guía de marca para preparar las publicaciones, un correo y un calendario de campaña.",
+        "La campaña sale el lunes y falta confirmar una oferta. La IA prepara las piezas con las promociones vigentes y deja esa oferta pendiente para que la revises.",
       sample:
         "Lunes, presentación de la colección. Miércoles, selección de productos. Viernes, correo «Últimos días de la colección de temporada». Una oferta sin fecha de vigencia quedó fuera de los borradores.",
       human:
@@ -39,7 +39,7 @@ export const scenes = {
       area: "Marketing & Communications",
       title: "A campaign ready for review",
       action:
-        "AI uses current offers and brand guidelines to draft social media posts, an email and a campaign calendar.",
+        "Your campaign launches Monday, but one offer still needs confirmation. AI drafts the campaign using current offers and holds that one for your review.",
       sample:
         "Monday, collection launch. Wednesday, product highlights. Friday, email titled “Last days of the seasonal collection.” One offer had no end date and was left out.",
       human:
@@ -57,7 +57,7 @@ export const scenes = {
       area: "Ventas y comercial",
       title: "Seguimientos comerciales priorizados",
       action:
-        "La IA identifica qué clientes necesitan una respuesta hoy y prepara un mensaje para cada uno.",
+        "Ayer te pidieron un presupuesto. ¿Llegaste a responder? La IA ordena las oportunidades que requieren atención hoy y te propone un mensaje para cada cliente.",
       sample: `De 12 oportunidades abiertas, 3 requieren atención hoy. Ana pidió ayer un presupuesto para 20 sillas y todavía espera respuesta. Borrador «${salesDraft.es}».`,
       human: "El vendedor decide si corresponde enviarlo.",
       task: "priorizar los seguimientos comerciales",
@@ -71,7 +71,7 @@ export const scenes = {
       area: "Sales",
       title: "Prioritized sales follow-ups",
       action:
-        "AI identifies which customers need a response today and drafts a message for each one.",
+        "A customer asked for a quote yesterday. Did you get back to them? AI prioritizes the opportunities that need attention today and drafts a message for each customer.",
       sample: `Of 12 open opportunities, 3 need attention today. Ana requested a quote for 20 chairs yesterday and is still waiting for a reply. Draft “${salesDraft.en}”`,
       human: "The sales rep decides whether to send it.",
       task: "prioritize sales follow-ups",
@@ -87,7 +87,7 @@ export const scenes = {
       area: "Administración y finanzas",
       title: "Un cierre de gastos con las diferencias a la vista",
       action:
-        "La IA contrasta los movimientos del mes con los comprobantes disponibles y reúne las excepciones para revisión.",
+        "Estás por cerrar el mes y te faltan comprobantes. La IA compara los movimientos con los respaldos disponibles y te muestra cuáles conviene revisar primero.",
       sample:
         "24 movimientos, 21 conciliados, 2 sin comprobante y 1 posible duplicado.",
       human: "Administración decide qué corregir antes del cierre.",
@@ -102,7 +102,7 @@ export const scenes = {
       area: "Finance & Administration",
       title: "A month-end expense review with exceptions highlighted",
       action:
-        "AI checks monthly transactions against available receipts and flags exceptions for review.",
+        "It’s time to close the books and some receipts are missing. AI matches transactions to the receipts you have and shows you what to check first.",
       sample:
         "24 transactions, 21 matched, 2 missing receipts and 1 possible duplicate.",
       human: "Finance decides what to correct before closing the month.",
@@ -119,7 +119,7 @@ export const scenes = {
       area: "Operaciones y logística",
       title: "Un plan de entregas con alertas",
       action:
-        "La IA cruza pedidos y horarios de entrega para señalar qué compromisos requieren atención.",
+        "El camión está por salir. La IA cruza el plan de entregas con los horarios de recepción y te avisa qué paradas conviene reprogramar.",
       sample:
         "18 entregas programadas. 16 dentro del horario y 2 en riesgo. Una entrega prevista a las 14.30 tiene recepción hasta las 14.",
       human:
@@ -135,7 +135,7 @@ export const scenes = {
       area: "Operations & Logistics",
       title: "A delivery plan with early warnings",
       action:
-        "AI compares orders with delivery windows and flags commitments that need attention.",
+        "The truck is about to leave. AI checks the route against receiving hours and flags stops you may need to reschedule before dispatch.",
       sample:
         "18 planned deliveries. 16 on schedule and 2 at risk. One arrival is expected at 2:30 p.m., but the receiving window ends at 2 p.m.",
       human:
@@ -153,7 +153,7 @@ export const scenes = {
       area: "Atención al cliente",
       title: "Una bandeja de consultas organizada",
       action:
-        "La IA agrupa las consultas por motivo y prepara respuestas basadas en procedimientos aprobados.",
+        "Entre las consultas de hoy hay un pedido de reintegro. La IA prepara respuestas con los criterios de tu empresa y separa los casos que necesitan autorización.",
       sample:
         "15 consultas. 12 borradores listos y 3 casos que requieren revisión. Un pedido de reintegro queda asignado al responsable.",
       human: "El equipo valida la respuesta antes de enviarla.",
@@ -168,7 +168,7 @@ export const scenes = {
       area: "Customer Support",
       title: "An organized support inbox",
       action:
-        "AI groups requests by topic and drafts replies using approved procedures.",
+        "There’s a refund request in today’s inbox. AI drafts replies using your team’s policies and sets aside cases that need approval.",
       sample:
         "15 requests. 12 drafts ready and 3 cases requiring review. A refund request is assigned to a supervisor.",
       human: "The team reviews each reply before sending it.",
@@ -185,7 +185,7 @@ export const scenes = {
       area: "Dirección y estrategia",
       title: "Un informe ejecutivo para la reunión semanal",
       action:
-        "La IA consolida los indicadores de cada área y destaca preguntas para la próxima reunión.",
+        "Vendiste más, pero bajó el margen. Antes de la reunión, la IA reúne los indicadores y te ayuda a identificar qué preguntas llevar a la mesa.",
       sample: "Las ventas crecieron un 12 % y el margen pasó del 24 % al 21 %.",
       human:
         "¿Qué canal explica la caída de 3 puntos porcentuales? Dirección decide dónde profundizar antes de cambiar la estrategia.",
@@ -200,7 +200,7 @@ export const scenes = {
       area: "Management & Strategy",
       title: "An executive brief for the weekly meeting",
       action:
-        "AI brings together team metrics and highlights questions for the next meeting.",
+        "Sales grew, but margins fell. Before the meeting, AI brings the numbers together and helps you decide which questions to ask.",
       sample: "Sales rose 12% while margin fell from 24% to 21%.",
       human:
         "Which channel accounts for the 3 percentage point decline? Management decides what to investigate before changing strategy.",

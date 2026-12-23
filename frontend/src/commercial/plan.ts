@@ -71,11 +71,11 @@ export function copy(lang: Language) {
       : "Simulation with sample data. Your accounts are not connected.",
     decision: es ? "La decisión de tu equipo" : "Your team’s decision",
     heading: es
-      ? "Así podría llevarlo a tu empresa"
-      : "How I could bring this to your business",
+      ? "Probémoslo con una tarea de tu empresa"
+      : "Let’s test this on a task your team handles",
     intro: es
-      ? "Trabajo con tu equipo para adaptar este proceso a las herramientas que ya usan, definir qué información necesita la IA y acordar qué decisiones quedan en sus manos."
-      : "I work with your team to adapt the process to your existing tools, define what information the AI needs and agree on which decisions stay with your team.",
+      ? "Elegimos un caso que tu equipo conozca bien. Acordamos qué debería resolver la herramienta, qué necesita revisión y cómo medir si vale la pena implementarla."
+      : "We’ll pick a familiar task, agree on what the tool should handle and decide what needs human review. Then we’ll define how to tell whether it’s worth implementing.",
     expand: es ? "Ver propuesta completa" : "View full plan",
     collapse: es ? "Ocultar propuesta" : "Hide plan",
     implementation: es

@@ -226,11 +226,8 @@ for (const lang of ["es", "en"]) {
       const h1 = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1];
       const parts =
         lang === "es"
-          ? [
-              "Transformo tu empresa con",
-              "tecnología e inteligencia artificial.",
-            ]
-          : ["I transform your business with", "technology and AI."];
+          ? ["Automatizá con IA", "lo que frena a tu equipo."]
+          : ["Use AI to automate", "the work that slows your team down."];
       assert.equal(textContent(h1), parts.join(" "));
       assert.equal(
         textContent(h1.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)[1]),
@@ -272,8 +269,8 @@ for (const lang of ["es", "en"]) {
       const heading = experience.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/)[1];
       const parts =
         lang === "es"
-          ? ["De los problemas cotidianos a", "las soluciones que desarrollé."]
-          : ["From everyday challenges to", "the solutions I built."];
+          ? ["¿Qué pasa cuando", "hacerlo a mano deja de ser viable?"]
+          : ["What happens when", "manual work can’t keep up?"];
       assert.equal(textContent(heading), parts.join(" "));
       assert.equal(
         textContent(heading.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)[1]),
