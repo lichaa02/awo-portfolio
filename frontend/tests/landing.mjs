@@ -226,23 +226,63 @@ for (const lang of ["es", "en"]) {
       const h1 = hero.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1];
       const parts =
         lang === "es"
-          ? ["Automatizá con IA", "lo que frena a tu equipo."]
-          : ["Use AI to automate", "the work that slows your team down."];
+          ? [
+              "Automatizá tu empresa con",
+              "tecnología e Inteligencia Artificial.",
+            ]
+          : [
+              "Automate your business with",
+              "technology and artificial intelligence.",
+            ];
+      assert.deepEqual(data.headline, parts);
       assert.equal(textContent(h1), parts.join(" "));
       assert.equal(
         textContent(h1.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)[1]),
         parts[1],
       );
-      assert.ok(textContent(hero).includes(data.identity));
+      assert.ok(textContent(hero).includes(data.status));
       const actions = links(hero);
       assert.deepEqual(
         actions.map(([, href]) => href),
-        ["#lab", "#proyectos"],
+        ["#lab", "#proyectos", "#sobre-mi"],
       );
       assert.match(actions[0][0], /class="[^"]*\bprimary\b/);
+      assert.equal(data.actions[0], data.actions[2]);
       for (const label of [data.actions[0], data.actions[2]])
         assert.ok(textContent(actions[0][2]).includes(label), label);
       assert.equal(textContent(actions[1][2]), data.actions[1]);
+    },
+  );
+  test(
+    lang + " introduces the professional once after the main actions",
+    () => {
+      const hero = section("inicio");
+      const [, projects, about] = links(hero);
+      const profile = hero.slice(
+        projects.index + projects[0].length,
+        about.index,
+      );
+      assert.equal(textContent(hero).split("Lisandro Islas").length - 1, 1);
+      assert.ok(textContent(profile).includes(data.identity));
+      const summary =
+        lang === "es"
+          ? [
+              "Empecé a desarrollar herramientas para resolver problemas que yo mismo enfrentaba en mi trabajo, desde gestionar miles de publicaciones hasta coordinar procesos entre distintas áreas de una empresa.",
+              "Hoy combino esa experiencia operativa con el desarrollo tecnológico y la inteligencia artificial para construir soluciones adaptadas a la realidad de cada negocio.",
+            ]
+          : [
+              "I started building tools to solve problems I faced firsthand, from managing thousands of listings to coordinating work across departments.",
+              "Today, I combine that experience in operations with software development and AI to build solutions that fit the way each business works.",
+            ];
+      const paragraphs = [...profile.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)];
+      assert.deepEqual(data.hero.summary, summary);
+      assert.deepEqual(
+        paragraphs.slice(-2).map(([, inner]) => textContent(inner)),
+        summary,
+      );
+      const label = lang === "es" ? "Conocé más sobre mí" : "More about me";
+      assert.equal(data.hero.aboutLink, label);
+      assert.equal(textContent(about[2]), label);
     },
   );
   test(lang + " links each service to the intended example", () => {
@@ -458,6 +498,20 @@ for (const lang of ["es", "en"]) {
       }
     },
   );
+  test(lang + " explains when pricing applied a change in phase 04", () => {
+    const expected =
+      lang === "es"
+        ? "El sistema comparaba nuestras ofertas con las de la competencia y determinaba el precio necesario para competir por la posición destacada en el catálogo de Mercado Libre. Cuando ese precio respetaba las reglas comerciales y la rentabilidad mínima definida por el equipo, lo aplicaba automáticamente."
+        : "The system compared our offers against competitors’ and identified the price needed to compete for the featured spot in Mercado Libre’s catalog. When that price met the team’s business rules and minimum margin requirements, the system applied it automatically.";
+    const implementation = section("metodo")
+      .split('id="metodo-implementacion"')[1]
+      .split("</section>")[0];
+    assert.equal(data.phases[3].body, expected);
+    assert.equal(
+      textContent(implementation.match(/<p\b[^>]*>([\s\S]*?)<\/p>/)[1]),
+      expected,
+    );
+  });
   test(
     lang + " distinguishes daily listing checks from automatic price changes",
     () => {

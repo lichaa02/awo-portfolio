@@ -6,16 +6,26 @@
   ],
   "identity": "Lisandro Islas · Analista de negocio y diseñador de soluciones tecnológicas",
   "status": "Argentina · Disponible para trabajo remoto y proyectos independientes",
-  "headline": ["Automatizá con IA", "lo que frena a tu equipo."],
+  "headline": [
+    "Automatizá tu empresa con",
+    "tecnología e Inteligencia Artificial."
+  ],
   "intro": [
     "Si mañana se duplica la demanda, ¿qué se atrasa primero en tu empresa?",
-    "Un presupuesto que llega tarde puede costarte una venta. Trabajo con tu equipo para identificar dónde se demora el proceso, conectar los sistemas que ya usás y automatizar las tareas que limitan tu capacidad de respuesta."
+    "Trabajo con tu equipo para identificar oportunidades de mejora, conectar los sistemas que ya utilizás y automatizar los procesos que limitan tu capacidad de crecimiento."
   ],
   "actions": [
     "Ver qué puedo automatizar",
     "Ver proyectos reales",
     "Ver qué puedo automatizar"
   ],
+  "hero": {
+    "summary": [
+      "Empecé a desarrollar herramientas para resolver problemas que yo mismo enfrentaba en mi trabajo, desde gestionar miles de publicaciones hasta coordinar procesos entre distintas áreas de una empresa.",
+      "Hoy combino esa experiencia operativa con el desarrollo tecnológico y la inteligencia artificial para construir soluciones adaptadas a la realidad de cada negocio."
+    ],
+    "aboutLink": "Conocé más sobre mí"
+  },
   "experience": {
     "label": "EXPERIENCIA Y RESULTADOS",
     "title": ["¿Qué pasa cuando", "hacerlo a mano deja de ser viable?"],
@@ -95,7 +105,7 @@
     },
     {
       "name": "04 Implementación tecnológica",
-      "body": "Diseñé un sistema que comparaba nuestras ofertas con las de la competencia y ajustaba los precios para competir por la posición destacada en el catálogo de Mercado Libre. Solo aplicaba cambios que respetaban las reglas comerciales y la rentabilidad mínima definida por el equipo."
+      "body": "El sistema comparaba nuestras ofertas con las de la competencia y determinaba el precio necesario para competir por la posición destacada en el catálogo de Mercado Libre. Cuando ese precio respetaba las reglas comerciales y la rentabilidad mínima definida por el equipo, lo aplicaba automáticamente."
     }
   ],
   "projects": [

@@ -6,12 +6,26 @@
   ],
   "identity": "Lisandro Islas · Business Analyst & Technology Solutions Designer",
   "status": "Based in Argentina · Open to remote roles and freelance projects",
-  "headline": ["Use AI to automate", "the work that slows your team down."],
+  "headline": [
+    "Automate your business with",
+    "technology and artificial intelligence."
+  ],
   "intro": [
     "If demand doubled tomorrow, where would your team fall behind first?",
-    "A late quote can cost you a sale. I work with your team to pinpoint delays, connect the systems you already use and automate the tasks that keep you from responding quickly."
+    "I work with your team to find opportunities for improvement, connect the systems you already use and automate the processes that limit your ability to grow."
   ],
-  "actions": ["See what I can automate", "See real projects", "See what I can automate"],
+  "actions": [
+    "See what I can automate",
+    "See real projects",
+    "See what I can automate"
+  ],
+  "hero": {
+    "summary": [
+      "I started building tools to solve problems I faced firsthand, from managing thousands of listings to coordinating work across departments.",
+      "Today, I combine that experience in operations with software development and AI to build solutions that fit the way each business works."
+    ],
+    "aboutLink": "More about me"
+  },
   "experience": {
     "label": "EXPERIENCE AND RESULTS",
     "title": ["What happens when", "manual work can’t keep up?"],
@@ -91,7 +105,7 @@
     },
     {
       "name": "04 Technical implementation",
-      "body": "I designed a system that compared our offers with competing listings and adjusted prices to compete for the featured spot in Mercado Libre’s catalog. It applied changes only when they met the team’s business rules and minimum margin requirements."
+      "body": "The system compared our offers against competitors’ and identified the price needed to compete for the featured spot in Mercado Libre’s catalog. When that price met the team’s business rules and minimum margin requirements, the system applied it automatically."
     }
   ],
   "projects": [

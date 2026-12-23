@@ -62,11 +62,8 @@ blockquote,
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(42px, 4.28vw, 63px);
-  letter-spacing: -0.059em;
+  letter-spacing: -0.052em;
   line-height: 1.075;
-  margin: 20px 0 26px;
-  text-wrap: balance;
 }
 h1 > span,
 h1 em {
@@ -253,24 +250,23 @@ a:hover .link svg,
   background: var(--accent);
 }
 .intro {
+  overflow: clip;
   background:
-    radial-gradient(ellipse 45% 62% at 77% 43%, #ece8ff, transparent),
-    linear-gradient(#fdfdff, #fff);
+    radial-gradient(ellipse 36% 72% at 81% 32%, #ece8ff, transparent),
+    linear-gradient(115deg, #fff 35%, #faf9ff);
 }
 .hero {
   display: grid;
-  grid-template-columns: 1.24fr 1fr;
-  gap: 6%;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  gap: clamp(68px, 8vw, 116px);
   align-items: center;
-  padding-block: clamp(55px, 5vw, 88px);
-  padding-bottom: clamp(40px, 3.8vw, 60px);
+  padding-block: clamp(48px, 4.6vw, 74px);
 }
 .status {
   gap: 11px;
   font-size: 13px;
   color: #424d63;
   font-weight: 530;
-  margin-bottom: 21px;
 }
 .status i {
   width: 8px;
@@ -281,11 +277,150 @@ a:hover .link svg,
   flex: none;
   border-radius: 50%;
 }
-.identity {
-  font-size: 14px;
+.hero-pitch {
+  container-type: inline-size;
+}
+.hero h1 {
+  font-size: clamp(36px, 9.3cqw, 59px);
+  margin: 22px 0 24px;
+}
+.hero .lead {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+  max-width: 57ch;
+}
+.hero h1 + .lead {
+  font:
+    700 clamp(19px, 1.55vw, 23px)/1.36 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--ink);
-  font-weight: 660;
-  line-height: 1.5;
+  margin: 0 0 12px;
+}
+.hero .actions {
+  margin-top: 26px;
+  gap: 12px;
+}
+.hero .btn {
+  min-height: 46px;
+}
+@container (width < 486px) {
+  .hero .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+.hero-profile {
+  position: relative;
+}
+.hero-profile::before {
+  content: "";
+  position: absolute;
+  left: clamp(-58px, -4vw, -34px);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #d6d0ef 18% 82%, transparent);
+}
+.identity {
+  margin-top: 20px;
+}
+.identity h2 {
+  font-size: clamp(26px, 2.35vw, 34px);
+}
+.identity p {
+  color: #493394;
+  margin-top: 6px;
+  font-weight: 610;
+  line-height: 1.45;
+  max-width: 38ch;
+  text-wrap: balance;
+}
+.hero-profile > p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+.hero-signature + p {
+  margin-top: 21px;
+}
+.hero-profile .link {
+  min-height: 44px;
+  margin: 9px 0 -8px;
+}
+@media (min-width: 760px) and (max-width: 1000px) {
+  .intro .hero {
+    width: 91%;
+    grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+    gap: 7%;
+  }
+  .hero-profile::before {
+    left: -7.8%;
+  }
+  .status {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .hero-profile > p,
+  .identity p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 759px) {
+  .intro {
+    background:
+      radial-gradient(ellipse 86% 38% at 78% 50%, #f0edff, transparent),
+      linear-gradient(white 30%, #f9f8ff);
+  }
+  .hero {
+    display: block;
+    padding-block: 30px;
+  }
+  .hero h1 {
+    font-size: clamp(29px, 10.15cqw, 51px);
+    margin: 17px 0;
+  }
+  .hero h1 + .lead {
+    font-size: clamp(18px, 4.7vw, 21px);
+    margin-bottom: 8px;
+  }
+  .hero .lead {
+    line-height: 1.55;
+  }
+  .hero .actions {
+    margin-top: 19px;
+  }
+  .hero-profile {
+    margin-top: 28px;
+    border-top: 1px solid #dcd6f3;
+    padding-top: 25px;
+  }
+  .hero-profile::before {
+    display: none;
+  }
+  .hero-signature {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 4.2vw, 22px);
+  }
+  .identity {
+    margin: 0;
+  }
+  .identity h2 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+  .identity p {
+    font-size: clamp(14px, 3.55vw, 16px);
+    margin-top: 4px;
+  }
+  .hero-signature + p {
+    margin-top: 17px;
+  }
+  .hero-profile .link {
+    margin-top: 6px;
+  }
 }
 .lead {
   font-size: clamp(16px, 1.2vw, 18px);
@@ -377,34 +512,6 @@ a:hover .link svg,
 }
 .evidence a:hover b {
   color: var(--accent);
-}
-.statement {
-  container-type: inline-size;
-  border-left: 2px solid #d9cfff;
-  padding-left: clamp(24px, 2.5vw, 38px);
-}
-.statement p:first-child {
-  margin-top: 0;
-}
-.hero h1 {
-  margin-bottom: 0;
-}
-.hero .actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  max-width: 460px;
-}
-.cta-short {
-  display: none;
-}
-@container (width < 395px) {
-  .cta-full {
-    display: none;
-  }
-  .cta-short {
-    display: inline;
-  }
 }
 .journey,
 .step,
@@ -758,10 +865,6 @@ blockquote {
   .evidence a + a {
     padding-left: 20px;
   }
-  .hero {
-    gap: 4%;
-    grid-template-columns: 1.15fr 1fr;
-  }
   .btn {
     padding: 13px 15px;
   }
@@ -851,21 +954,11 @@ blockquote {
   html:not(.enhanced) .mast {
     position: static;
   }
-  .hero,
   .experience,
   .evidence,
   .track,
   .about {
     display: block;
-  }
-  .hero {
-    padding: 44px 0 30px;
-  }
-  h1 {
-    font-size: clamp(34px, 8.5vw, 52px);
-  }
-  .identity {
-    font-size: 13px;
   }
   .status {
     font-size: 12px;
@@ -881,11 +974,6 @@ blockquote {
   .evidence a + a {
     padding: 22px 0;
     gap: 12px;
-  }
-  .statement {
-    border: 0;
-    padding: 0;
-    margin-top: 24px;
   }
   .brief {
     display: block;
@@ -1052,10 +1140,5 @@ blockquote {
 @media (max-width: 800px) {
   .guide {
     padding-inline: 5px;
-  }
-}
-@media (max-width: 370px) {
-  h1 {
-    font-size: 30px;
   }
 }
