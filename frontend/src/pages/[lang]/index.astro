@@ -1,4 +1,5 @@
 ---
+import HeroPortrait from "../../components/HeroPortrait.astro";
 import LabEntry from "../../components/LabEntry.astro";
 import Site from "../../layouts/Site.astro";
 import Journey from "../../components/Journey.astro";
@@ -22,17 +23,17 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const c = content[lang];
 const { contactActions, consultation } = c;
+const [name, role] = c.identity.split(" · ");
 ---
 
 <Site lang={lang}>
   <section id="inicio" tabindex="-1" class="intro" data-main>
     <div class="wrap hero">
-      <div>
+      <div class="hero-pitch">
         <div class="status">
           <i></i>
           {c.status}
         </div>
-        <p class="identity">{c.identity}</p>
         <h1>
           {c.headline.map((part, i) => {
             const Part = i === 0 ? "span" : "em";
@@ -51,22 +52,39 @@ const { contactActions, consultation } = c;
             );
           })}
         </h1>
-      </div>
-      <div class="statement">
         {c.intro.map((x) => (
           <p class="lead">{x}</p>
         ))}
         <div class="actions">
           <a class="btn primary" href="#lab">
             <Sparkles size={18} aria-hidden="true" />
-            <span class="cta-full">{c.actions[0]}</span>
-            <span class="cta-short">{c.actions[2]}</span>
+            {c.actions[0]}
           </a>
           <a class="btn" href="#proyectos">
             {c.actions[1]}
             <ArrowRight size={18} />
           </a>
         </div>
+      </div>
+      <div class="hero-profile">
+        <div class="hero-signature">
+          <HeroPortrait />
+          <div class="identity">
+            <h2>{name}</h2>
+            <span class="sr-only" aria-hidden="true">
+              {" "}
+              ·{" "}
+            </span>
+            <p>{role}</p>
+          </div>
+        </div>
+        {c.hero.summary.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <a class="link" href="#sobre-mi">
+          {c.hero.aboutLink}
+          <ArrowDownRight size={17} aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>

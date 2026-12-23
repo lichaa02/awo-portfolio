@@ -26,6 +26,12 @@ Open `/es/` or `/en/` at the printed origin. The root redirects to Spanish. Use 
 - Lab edits stay in memory per area. A one-use handoff in session storage restores panels, fields and drafts on the requested language switch for up to 15 seconds. Reloads start with sample data. The PDF generator and fonts load on demand.
 - The free consultation action opens an email request. Only set calendarBookingUrl in src/contact.ts after verifying a public Google Calendar booking page offers real 30-minute slots without access to the private calendar.
 
+## Optional hero portrait
+
+Both languages use a single local file at `frontend/src/assets/lisandro-islas.jpg`. Create `src/assets` inside `frontend` if needed. A square JPEG of 800 × 800 px or larger is recommended. Keep the face and hair inside the central circle, with space around the head. Remove private metadata before committing the original to this public repository.
+
+Add or replace the JPEG and run `npm run build` in `frontend`. The build generates a 360 px WebP for the circular frame. To change the crop, adjust `--portrait-focus` in `src/components/HeroPortrait.astro`. The two percentages set horizontal and vertical position. Decrease the second value to show more of the top of a tall image. For a square image, adjust the source framing instead. Without the JPEG, the next build displays the LI monogram in the same space.
+
 ## Publication
 
 Only the Pages build of main sets `PORTFOLIO_PRODUCTION=true` to allow indexing of the public pages. Local and preview builds retain `noindex`. GitHub Pages deploys `frontend/dist` from `main` via the manual `pages.yml` workflow. Keep the custom domain in Pages settings and Astro's base at `/`, including during rollbacks. Verify both language URLs, the root redirect and the redirect from `www` after deployment.

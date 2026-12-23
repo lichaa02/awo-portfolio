@@ -116,7 +116,9 @@ h1 .word {
   }
   .opening .bar,
   .opening .status,
-  .opening .identity,
+  .opening .hero-signature,
+  .opening .hero-profile > p,
+  .opening .hero-profile .link:not(:focus-visible),
   .opening .lead,
   .opening .hero .actions {
     animation: settle 0.43s var(--ease) backwards;
@@ -127,8 +129,24 @@ h1 .word {
   .opening .status {
     animation-duration: 0.24s;
   }
-  .opening .identity {
-    animation-delay: 80ms;
+  .opening .hero-signature {
+    animation-delay: 0.29s;
+  }
+  .opening .signature-lines {
+    transform-origin: 20% center;
+    animation: trace-signature 0.72s var(--ease) 0.32s backwards;
+  }
+  .opening .hero-profile > p {
+    animation-delay: 0.45s;
+  }
+  .opening .hero-profile > p + p {
+    animation-delay: 0.53s;
+  }
+  .opening .hero-profile .link:not(:focus-visible) {
+    animation-delay: 0.61s;
+  }
+  .opening .hero .actions:focus-within {
+    animation: none;
   }
   .opening .status i:after {
     content: "";
@@ -283,6 +301,12 @@ h1 .word {
   }
   to {
     transform: translateX(100%);
+  }
+}
+@keyframes trace-signature {
+  from {
+    opacity: 0;
+    transform: scaleX(0.72);
   }
 }
 @keyframes glint {
