@@ -9,9 +9,9 @@
   "headline": ["Use AI to automate", "the work that slows your team down."],
   "intro": [
     "If demand doubled tomorrow, where would your team fall behind first?",
-    "A late quote can cost you a sale. Connect the tools you already use and automate the work that holds up customer replies, routine checks and deliveries."
+    "A late quote can cost you a sale. I work with your team to pinpoint delays, connect the systems you already use and automate the tasks that keep you from responding quickly."
   ],
-  "actions": ["See what I can automate", "See real projects", "Try the Lab"],
+  "actions": ["See what I can automate", "See real projects", "See what I can automate"],
   "experience": {
     "label": "EXPERIENCE AND RESULTS",
     "title": ["What happens when", "manual work can’t keep up?"],
@@ -56,11 +56,11 @@
       },
       {
         "title": "PROCESS AUTOMATION",
-        "body": "As volume grows, checking everything by hand can become impractical. Automate routine checks so your team can focus on exceptions."
+        "body": "As your workload grows, checking everything by hand can become impractical. I automate routine checks so your team can focus on exceptions and make timely decisions."
       },
       {
         "title": "SYSTEMS INTEGRATION",
-        "body": "Does your team enter the same information twice? Connect the tools you already use so the right team gets the data it needs."
+        "body": "Does your team enter the same information twice? I connect the tools you already use so the right people get the information automatically."
       },
       {
         "title": "BUSINESS ANALYSIS AND CUSTOM TOOLS",
@@ -134,8 +134,8 @@
     }
   ],
   "lab": [
-    "Where does your team spend the most time?",
-    "Choose the team you had in mind. See how AI could change one task, which decisions would stay with your team and how much time you could save at your current workload."
+    "What could your team do with more capacity?",
+    "Choose an area of your business and see how AI could help your team save time, run more checks and handle a larger workload."
   ],
   "about": [
     "From managing sales to building the tools I needed",
@@ -149,9 +149,9 @@
     "Before choosing a technology, I walk through the current process with the team. We look at who handles each task, what challenges they face and where bottlenecks occur. From there, we design a solution and choose the tools best suited to the work we want to simplify or automate."
   ],
   "contact": [
-    "What would you like to stop doing by hand?",
-    "Tell me about the last time your team fell behind. One example is enough.",
-    "In 30 minutes, we’ll pinpoint the bottleneck, look at what’s worth automating and decide how to measure the impact.",
+    "What would you like your team to do that they don’t have time for today?",
+    "Tell me about a task that takes too much time, a process that keeps getting delayed or a check you’d like to run more often. One example is enough.",
+    "In 30 minutes, we’ll look at what we could automate, how it could affect your day-to-day operations and how to tell whether it’s worth implementing.",
     "Available for freelance projects and remote roles."
   ],
   "consultation": {

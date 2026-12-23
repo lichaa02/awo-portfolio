@@ -9,12 +9,12 @@
   "headline": ["Automatizá con IA", "lo que frena a tu equipo."],
   "intro": [
     "Si mañana se duplica la demanda, ¿qué se atrasa primero en tu empresa?",
-    "Un presupuesto que llega tarde puede costarte una venta. Conectá los sistemas que ya usás y automatizá las tareas que demoran las respuestas, los controles y las entregas."
+    "Un presupuesto que llega tarde puede costarte una venta. Trabajo con tu equipo para identificar dónde se demora el proceso, conectar los sistemas que ya usás y automatizar las tareas que limitan tu capacidad de respuesta."
   ],
   "actions": [
     "Ver qué puedo automatizar",
     "Ver proyectos reales",
-    "Probar el Lab"
+    "Ver qué puedo automatizar"
   ],
   "experience": {
     "label": "EXPERIENCIA Y RESULTADOS",
@@ -60,11 +60,11 @@
       },
       {
         "title": "Automatización de procesos",
-        "body": "Cuando el volumen crece, revisar todo a mano puede volverse inviable. Automatizá los controles de rutina para que tu equipo se concentre en las excepciones."
+        "body": "Cuando el volumen crece, revisar todo a mano puede volverse inviable. Automatizo los controles de rutina para que tu equipo pueda concentrarse en las excepciones y tomar decisiones a tiempo."
       },
       {
         "title": "Integración de sistemas",
-        "body": "¿Tu equipo carga el mismo dato dos veces? Conectá las herramientas que ya usás para que la información llegue al área que la necesita."
+        "body": "¿Tu equipo carga el mismo dato dos veces? Conecto las herramientas que ya usás para que la información llegue automáticamente a quienes la necesitan."
       },
       {
         "title": "Análisis y herramientas de negocio",
@@ -138,8 +138,8 @@
     }
   ],
   "lab": [
-    "¿Qué tarea le lleva más tiempo a tu equipo?",
-    "Elegí el área que tenías en mente. Vas a ver cómo cambiaría una tarea con IA, qué seguiría decidiendo tu equipo y cuánto tiempo podrías recuperar con tu volumen de trabajo."
+    "¿Qué podría hacer tu equipo con más capacidad?",
+    "Elegí un área de tu empresa y descubrí cómo la inteligencia artificial podría ayudarte a reducir tiempos, ampliar tus controles y asumir un mayor volumen de trabajo."
   ],
   "about": [
     "De gestionar ventas a diseñar las herramientas que necesitaba",
@@ -153,9 +153,9 @@
     "Antes de elegir una tecnología, reviso con el equipo cómo funciona el proceso actual. Identificamos quién se ocupa de cada tarea, qué dificultades encuentra y dónde se generan cuellos de botella. A partir de ahí, diseñamos la solución y elegimos las herramientas que mejor se adaptan a lo que queremos simplificar o automatizar."
   ],
   "contact": [
-    "¿Qué tarea te gustaría dejar de hacer a mano?",
-    "Contame qué pasó la última vez que tu equipo se atrasó. Con un ejemplo alcanza.",
-    "En 30 minutos revisamos dónde se trabó el proceso, qué parte convendría automatizar y cómo podrías comprobar si el cambio vale la pena.",
+    "¿Qué te gustaría que tu equipo pudiera hacer y hoy no llega a hacer?",
+    "Contame qué tarea les consume demasiado tiempo, qué proceso se demora o qué control les gustaría realizar con mayor frecuencia. Con un ejemplo alcanza.",
+    "En 30 minutos evaluamos juntos qué podríamos automatizar, qué impacto tendría en tu operación y cómo comprobar si vale la pena implementarlo.",
     "Disponible para proyectos independientes y oportunidades laborales remotas."
   ],
   "consultation": {
